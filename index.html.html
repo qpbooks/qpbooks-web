@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>큐피북스 (QP-BOOKS) - 가장 빠른 수험서 거래소</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Webfont -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#111111',
+              border: '#333333',
+              green: '#00B247',
+              greenDark: '#00963C',
+              bg: '#F8F9F6',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F9F6;
+      color: #111111;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Home sketch card: pure white, bold border, no shadow, clean hover */
+    .sketch-card {
+      background-color: #FFFFFF;
+      border: 2px solid #333333;
+      min-height: 460px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .sketch-card:hover {
+      transform: translateY(-4px);
+      border-color: #00B247;
+    }
+
+    /* Book card hover */
+    .book-card {
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      border-color: #00B247;
+      box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Modal & Toast animations */
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate { animation: modalFadeIn 0.2s ease-out forwards; }
+
+    @keyframes toastSlideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate { animation: toastSlideUp 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F8F9F6]">
+
+  <!-- ==================== 1. HOME ULTRA-MINIMAL HEADER ==================== -->
+  <header id="header-home" class="sticky top-0 z-40 bg-[#F8F9F6]/95 backdrop-blur border-b border-gray-200/80">
+    <div class="max-w-[1320px] mx-auto px-8 h-[80px] flex items-center justify-between">
+      <!-- Left: 큐피북스 Wordmark -->
+      <button onclick="navigate('home')" class="flex flex-col items-start text-left focus:outline-none group cursor-pointer">
+        <div class="text-[28px] font-extrabold tracking-tight leading-none">
+          <span class="text-[#111111]">큐</span><span class="text-[#00B247] group-hover:text-[#00963C] transition-colors">피</span><span class="text-[#111111]">북스</span>
+        </div>
+        <span class="text-[11px] font-medium text-gray-500 tracking-tight mt-1">가장 빠른 수험서 거래소</span>
+      </button>
+
+      <!-- Far Right: ONLY 마이페이지 -->
+      <button onclick="navigate('mypage')" class="px-5 py-2.5 rounded-lg border-2 border-[#333333] bg-white text-[14px] font-bold text-[#111111] hover:border-[#00B247] hover:text-[#00B247] transition-colors cursor-pointer">
+        마이페이지
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. APP HEADER (EXPLORE / SELL / MYPAGE) ==================== -->
+  <header id="header-app" class="hidden sticky top-0 z-40 bg-white border-b border-gray-200">
+    <div class="max-w-[1320px] mx-auto px-6 lg:px-8 h-[76px] flex items-center justify-between gap-6">
+      <!-- Left: Logo -->
+      <button onclick="navigate('home')" class="flex flex-col items-start text-left focus:outline-none group shrink-0 cursor-pointer">
+        <div class="text-[25px] font-extrabold tracking-tight leading-none">
+          <span class="text-[#111111]">큐</span><span class="text-[#00B247] group-hover:text-[#00963C] transition-colors">피</span><span class="text-[#111111]">북스</span>
+        </div>
+        <span class="text-[10px] font-medium text-gray-500 tracking-tight mt-0.5">가장 빠른 수험서 거래소</span>
+      </button>
+
+      <!-- Center: Wide Rounded Search Bar -->
+      <div class="flex-1 max-w-[540px] relative">
+        <input
+          id="appSearchInput"
+          type="text"
+          placeholder="수험서, 모의고사, 학원·강사명, 자격증 줄임말 검색"
+          oninput="handleSearch(this.value)"
+          class="w-full h-[44px] pl-5 pr-11 rounded-full bg-[#F8F9F6] border border-gray-300 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#00B247] transition-colors"
+        />
+        <svg class="w-4 h-4 text-gray-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+      </div>
+
+      <!-- Right: 탐색, 판매등록, 마이페이지 -->
+      <nav class="flex items-center gap-2 shrink-0">
+        <button onclick="navigate('explore')" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#111111] hover:text-[#00B247] transition-colors cursor-pointer">
+          탐색
+        </button>
+        <button onclick="navigate('sell')" class="px-4 py-2 rounded-lg bg-[#00B247] hover:bg-[#00963C] text-white text-sm font-bold transition-colors cursor-pointer">
+          판매등록
+        </button>
+        <button onclick="navigate('mypage')" class="px-4 py-2 rounded-lg border-2 border-[#333333] bg-white text-[#111111] hover:border-[#00B247] hover:text-[#00B247] text-sm font-bold transition-colors cursor-pointer">
+          마이페이지
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW 1: HOME (4-CARD SKETCH LAYOUT) ==================== -->
+    <section id="view-home" class="max-w-[1320px] mx-auto px-8 py-14 flex items-center justify-center min-h-[calc(100vh-81px)]">
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- 1. 자격증 -->
+        <button onclick="openCategory('자격증')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
+          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
+            자격증
+          </h2>
+          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
+            기사 · 공인중개사 · 한능검
+          </p>
+        </button>
+
+        <!-- 2. 국가고시 -->
+        <button onclick="openCategory('국가고시')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
+          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
+            국가고시
+          </h2>
+          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
+            변호사 · CPA · 세무사
+          </p>
+        </button>
+
+        <!-- 3. 공무원 -->
+        <button onclick="openCategory('공무원')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
+          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
+            공무원
+          </h2>
+          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
+            5급 · 7급 · 9급 · 경찰
+          </p>
+        </button>
+
+        <!-- 4. 수능 -->
+        <button onclick="openCategory('수능')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
+          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
+            수능
+          </h2>
+          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
+            국어 · 수학 · 영어 · 탐구
+          </p>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: EXPLORE VIEW ==================== -->
+    <section id="view-explore" class="hidden max-w-[1320px] mx-auto px-6 lg:px-8 py-8">
+      <!-- 1st-level Main Category Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div class="flex flex-wrap items-center gap-2" id="categoryPills"></div>
+        <div class="text-sm font-semibold text-gray-500">
+          검색 결과 <span id="exploreCount" class="text-[#00B247] font-extrabold">0</span>권
+        </div>
+      </div>
+
+      <!-- 1st-level Sub-category Pills (Dynamic) -->
+      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">세부 과목</span>
+          <div class="flex flex-wrap items-center gap-2" id="subCategoryTabs"></div>
+        </div>
+      </div>
+
+      <!-- 2nd-level Filters (NO condition grade filter) -->
+      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 space-y-3">
+        <!-- 연도 체제 -->
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">연도 체제</span>
+          <div class="flex flex-wrap items-center gap-2" id="yearFilterRow"></div>
+        </div>
+        <!-- 교재 유형 (N제) -->
+        <div class="flex items-center gap-3 flex-wrap pt-2.5 border-t border-gray-100">
+          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">교재 유형</span>
+          <div class="flex flex-wrap items-center gap-2" id="typeFilterRow"></div>
+        </div>
+        <!-- 학원 (Independent filter, dynamic per category) -->
+        <div class="flex items-center gap-3 flex-wrap pt-2.5 border-t border-gray-100">
+          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">학원</span>
+          <div class="flex flex-wrap items-center gap-2" id="academyFilterRow"></div>
+        </div>
+        <!-- 강사 (Independent filter, dynamic per category) -->
+        <div class="flex items-center justify-between gap-3 flex-wrap pt-2.5 border-t border-gray-100">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">강사</span>
+            <div class="flex flex-wrap items-center gap-2" id="instructorFilterRow"></div>
+          </div>
+          <button onclick="resetFilters()" class="text-xs font-bold text-gray-500 hover:text-[#111111] underline underline-offset-2 cursor-pointer">
+            필터 초기화
+          </button>
+        </div>
+      </div>
+
+      <!-- Certificate Alias Match Banner -->
+      <div id="aliasMatchBanner" class="hidden mb-6 px-4 py-3 rounded-lg bg-[#E6F7EE] border border-[#00B247]/40 text-sm text-[#111111] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#00B247] text-white text-xs font-extrabold">✓</span>
+          <span id="aliasMatchText" class="font-semibold"></span>
+        </div>
+        <button onclick="clearSearch()" class="text-xs font-bold text-[#00963C] hover:underline shrink-0 cursor-pointer">검색어 지우기</button>
+      </div>
+
+      <!-- 4-Column Textbook Grid -->
+      <div id="exploreGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: SELL REGISTRATION VIEW ==================== -->
+    <section id="view-sell" class="hidden max-w-[820px] mx-auto px-6 py-10">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#111111] tracking-tight">판매 호가 등록</h2>
+          <p class="text-sm text-gray-500 mt-1">등록한 수험서는 탐색 카탈로그와 실시간 호가창에 즉시 노출됩니다.</p>
+        </div>
+        <button onclick="navigate('explore')" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:border-[#111111] cursor-pointer">
+          탐색으로
+        </button>
+      </div>
+
+      <form onsubmit="submitSellListing(event)" class="bg-white rounded-lg border-2 border-[#333333] p-8 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">대분류 *</label>
+            <select id="sellCategory" required onchange="updateSellDropdowns()" class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
+              <option value="자격증">자격증</option>
+              <option value="국가고시">국가고시</option>
+              <option value="공무원">공무원</option>
+              <option value="수능">수능</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">세부 과목 / 종목 *</label>
+            <select id="sellSubCategory" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">학원 / 출판사 *</label>
+            <select id="sellAcademy" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">강사 / 저자 *</label>
+            <select id="sellInstructor" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#111111] mb-1.5">수험서 / 모의고사명 *</label>
+          <input id="sellTitle" type="text" required placeholder="예: 2027 대비 시대인재 서바이벌 수학 실전모의고사" class="w-full h-11 px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">연도 체제 *</label>
+            <select id="sellYearTag" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
+              <option value="2027 대비">2027 대비</option>
+              <option value="2026 대비">2026 대비</option>
+              <option value="2025 이하">2025 이하</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">교재 유형 *</label>
+            <select id="sellTypeTag" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
+              <option value="기출">기출</option>
+              <option value="실모·모의고사">실모·모의고사</option>
+              <option value="N제">N제</option>
+              <option value="개념서">개념서</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#111111] mb-1.5">판매 희망가 (원) *</label>
+            <input id="sellPrice" type="number" min="1000" step="500" required placeholder="예: 28000" class="w-full h-11 px-3.5 rounded-lg border border-gray-300 text-sm font-bold focus:outline-none focus:border-[#00B247]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-[#111111] mb-1.5">참고 메모 (선택)</label>
+          <textarea id="sellNote" rows="2" placeholder="예: 미기입 새상품급, 해설지 포함, 사진 검수 완료" class="w-full p-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]"></textarea>
+        </div>
+
+        <div class="p-4 rounded-lg bg-[#F8F9F6] border border-gray-200 text-xs text-gray-600 leading-relaxed">
+          <div class="font-bold text-[#111111] mb-1">직배송 · 사진 검수 · 미발송 페널티 정책</div>
+          체결 후 48시간 내 미발송 또는 등록 사진과 실제 교재가 다를 경우 거래 취소 및 페널티가 부과됩니다.
+        </div>
+
+        <button type="submit" class="w-full h-12 rounded-lg bg-[#00B247] hover:bg-[#00963C] text-white text-sm font-extrabold transition-colors cursor-pointer">
+          판매 등록하고 탐색 목록에 게시하기
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== VIEW 4: MY PAGE VIEW ==================== -->
+    <section id="view-mypage" class="hidden max-w-[1120px] mx-auto px-6 lg:px-8 py-10">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#111111] tracking-tight">마이페이지</h2>
+          <p class="text-sm text-gray-500 mt-1">익명 호가 거래 내역 및 직배송 · 페널티 상태 관리</p>
+        </div>
+        <button onclick="navigate('explore')" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:border-[#111111] cursor-pointer">
+          탐색으로 돌아가기
+        </button>
+      </div>
+
+      <!-- Profile Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="p-5 rounded-lg border-2 border-[#333333] bg-white">
+          <div class="text-xs font-semibold text-gray-500 mb-1">회원 상태</div>
+          <div class="text-xl font-extrabold text-[#111111]">익명 인증회원</div>
+        </div>
+        <div class="p-5 rounded-lg border border-gray-200 bg-white">
+          <div class="text-xs font-semibold text-gray-500 mb-1">체결·거래 내역</div>
+          <div class="text-xl font-extrabold text-[#111111]" id="statTradesCount">0건</div>
+        </div>
+        <div class="p-5 rounded-lg border border-gray-200 bg-white">
+          <div class="text-xs font-semibold text-gray-500 mb-1">판매 등록 내역</div>
+          <div class="text-xl font-extrabold text-[#111111]" id="statListingsCount">0건</div>
+        </div>
+        <div class="p-5 rounded-lg border border-gray-200 bg-white">
+          <div class="text-xs font-semibold text-gray-500 mb-1">페널티 상태</div>
+          <div class="text-lg font-extrabold text-[#00B247]">페널티 없음 · 정상</div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 border-b border-gray-200 mb-6">
+        <button onclick="setMypageTab('trades')" id="mpTabTrades" class="px-5 py-3 text-sm font-bold border-b-2 border-[#111111] text-[#111111] cursor-pointer">
+          체결·거래 내역
+        </button>
+        <button onclick="setMypageTab('listings')" id="mpTabListings" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-[#111111] cursor-pointer">
+          판매 등록 내역
+        </button>
+      </div>
+
+      <!-- Trades Table -->
+      <div id="mpPanelTrades" class="bg-white rounded-lg border border-gray-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm min-w-[640px]">
+          <thead>
+            <tr class="bg-[#F8F9F6] border-b border-gray-200 text-xs font-bold text-gray-500">
+              <th class="py-3.5 px-5">교재명</th>
+              <th class="py-3.5 px-4">구분</th>
+              <th class="py-3.5 px-4">체결/입찰가</th>
+              <th class="py-3.5 px-4">일시</th>
+              <th class="py-3.5 px-5 text-right">상태</th>
+            </tr>
+          </thead>
+          <tbody id="tradesTableBody" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+
+      <!-- Listings Table -->
+      <div id="mpPanelListings" class="hidden bg-white rounded-lg border border-gray-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm min-w-[640px]">
+          <thead>
+            <tr class="bg-[#F8F9F6] border-b border-gray-200 text-xs font-bold text-gray-500">
+              <th class="py-3.5 px-5">교재명</th>
+              <th class="py-3.5 px-4">카테고리 · 연도</th>
+              <th class="py-3.5 px-4">판매 희망가</th>
+              <th class="py-3.5 px-4">등록일</th>
+              <th class="py-3.5 px-5 text-right">상태</th>
+            </tr>
+          </thead>
+          <tbody id="listingsTableBody" class="divide-y divide-gray-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ORDERBOOK MODAL ==================== -->
+  <div id="orderbookModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeOrderbook()">
+    <div class="modal-animate bg-white w-full max-w-[960px] max-h-[90vh] overflow-y-auto rounded-lg border-2 border-[#333333] p-6 sm:p-8 relative">
+      <button onclick="closeOrderbook()" class="absolute top-5 right-5 w-9 h-9 rounded-md border border-gray-300 hover:border-[#111111] flex items-center justify-center text-gray-600 cursor-pointer" aria-label="닫기">
+        ✕
+      </button>
+      <div id="orderbookModalContent" class="grid grid-cols-1 md:grid-cols-12 gap-8"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-lg bg-[#111111] text-white text-sm font-bold shadow-lg flex items-center gap-2 toast-animate">
+    <span class="w-2 h-2 rounded-full bg-[#00B247]"></span>
+    <span id="toastMessage">처리되었습니다.</span>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const MAIN_CATEGORIES = ['자격증', '국가고시', '공무원', '수능'];
+
+    // 1st-level Sub-categories
+    const SUB_CATEGORIES = {
+      '자격증': ['전체', '정보처리기사', '전기기사', '산업안전기사', '컴퓨터시스템기사', '프로그래밍기능사', '공인중개사', '사회복지사 1급', '한국사능력검정시험', '컴퓨터활용능력'],
+      '국가고시': ['전체', '변호사시험', '법무사', '공인회계사(CPA)', '세무사(CTA)', '변리사', '공인노무사', '감정평가사', '관세사'],
+      '공무원': ['전체', '5급 공채', '7급 공채', '9급 공채', '경찰', '소방'],
+      '수능': ['전체', '국어', '수학', '영어', '한국사', '사탐', '과탐', '직탐']
+    };
+
+    // 2nd-level Filters
+    const YEAR_TAGS = ['전체', '2027 대비', '2026 대비', '2025 이하'];
+    const TYPE_TAGS = ['전체', '기출', '실모·모의고사', 'N제', '개념서'];
+
+    // Independent Academy Filter per Main Category
+    const ACADEMIES_BY_CATEGORY = {
+      '자격증': ['전체', '시나공', '이기적', '에듀윌', '해커스'],
+      '국가고시': ['전체', '해커스', '메가변호사', '나무경영', '우리경영', '합격의법학원'],
+      '공무원': ['전체', '공단기', '해커스공무원', '메가공무원', '에듀윌', '박문각'],
+      '수능': ['전체', '시대인재', '대성', '메가스터디', '이투스', 'EBS']
+    };
+
+    // Independent Instructor Filter per Main Category
+    const INSTRUCTORS_BY_CATEGORY = {
+      '자격증': ['전체', '자체/강사 없음', '최태성(큰별쌤)', '박문각 강사진', '길벗 편집부', '영진닷컴'],
+      '국가고시': ['전체', '자체/강사 없음', '김기동', '이철재', '정인국', '김형상', '윤성봉'],
+      '공무원': ['전체', '자체/강사 없음', '전한길', '이선재', '이동훈', '써니(박준철)', '김중규'],
+      '수능': ['전체', '자체/강사 없음', '현우진', '강민철', '김동욱', '이명학', '오지훈']
+    };
+
+    // Certificate Alias / Synonym Search Mapping Rules
+    const ALIAS_RULES = [
+      { keywords: ['정처기'], target: '정보처리기사', note: "검색어 '정처기' → '정보처리기사' 매핑 결과" },
+      { keywords: ['산안기'], target: '산업안전기사', note: "검색어 '산안기' → '산업안전기사' 매핑 결과" },
+      { keywords: ['컴활', '컴활1급', '컴활2급'], target: '컴퓨터활용능력', note: "줄임말 매핑 → '컴퓨터활용능력' 검색 결과" },
+      { keywords: ['한능검'], target: '한국사능력검정시험', note: "검색어 '한능검' → '한국사능력검정시험' 매핑 결과" },
+      { keywords: ['정보처리기능사'], target: '프로그래밍기능사', note: "구명칭 통합 매핑: '정보처리기능사' → '프로그래밍기능사'" },
+      { keywords: ['전자계산기조직응용기사', '전자계산기기사'], target: '컴퓨터시스템기사', note: "구명칭 통합 매핑 → '컴퓨터시스템기사'" }
+    ];
+
+    // Sample Textbook Dataset (each item has BOTH academy and instructor)
+    const BOOKS = [
+      // 자격증
+      { id: 1, title: '2026 시나공 정보처리기사 필기 기출문제집', category: '자격증', subCategory: '정보처리기사', yearTag: '2026 대비', typeTag: '기출', academy: '시나공', instructor: '길벗 편집부', instantBuy: 19500, instantSell: 16500, recentPrice: 19000, trades: 64, asks: [{ price: 21000, qty: 3 }, { price: 20000, qty: 2 }, { price: 19500, qty: 5 }], bids: [{ price: 16500, qty: 4 }, { price: 16000, qty: 3 }] },
+      { id: 2, title: '2026 에듀윌 산업안전기사 필기 한권끝장', category: '자격증', subCategory: '산업안전기사', yearTag: '2026 대비', typeTag: '개념서', academy: '에듀윌', instructor: '박문각 강사진', instantBuy: 24500, instantSell: 21000, recentPrice: 24000, trades: 41, asks: [{ price: 26000, qty: 2 }, { price: 25000, qty: 4 }, { price: 24500, qty: 2 }], bids: [{ price: 21000, qty: 3 }, { price: 20000, qty: 2 }] },
+      { id: 3, title: '2027 대비 이기적 컴퓨터활용능력 1급 실기', category: '자격증', subCategory: '컴퓨터활용능력', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '이기적', instructor: '영진닷컴', instantBuy: 18000, instantSell: 15000, recentPrice: 17500, trades: 78, asks: [{ price: 19500, qty: 3 }, { price: 18500, qty: 2 }, { price: 18000, qty: 4 }], bids: [{ price: 15000, qty: 6 }, { price: 14500, qty: 3 }] },
+      { id: 4, title: '2026 큰별쌤 최태성 한국사능력검정시험 심화 기출', category: '자격증', subCategory: '한국사능력검정시험', yearTag: '2026 대비', typeTag: '기출', academy: '해커스', instructor: '최태성(큰별쌤)', instantBuy: 15500, instantSell: 12500, recentPrice: 15000, trades: 92, asks: [{ price: 17000, qty: 2 }, { price: 16000, qty: 5 }, { price: 15500, qty: 4 }], bids: [{ price: 12500, qty: 5 }, { price: 12000, qty: 4 }] },
+      { id: 5, title: '2027 대비 시나공 프로그래밍기능사 필기·실기 통합본', category: '자격증', subCategory: '프로그래밍기능사', yearTag: '2027 대비', typeTag: '개념서', academy: '시나공', instructor: '길벗 편집부', instantBuy: 21000, instantSell: 17500, recentPrice: 20500, trades: 29, asks: [{ price: 22500, qty: 2 }, { price: 21500, qty: 2 }, { price: 21000, qty: 3 }], bids: [{ price: 17500, qty: 3 }, { price: 17000, qty: 2 }] },
+      { id: 6, title: '2027 대비 컴퓨터시스템기사 필기 핵심+기출', category: '자격증', subCategory: '컴퓨터시스템기사', yearTag: '2027 대비', typeTag: '기출', academy: '이기적', instructor: '영진닷컴', instantBuy: 26000, instantSell: 22000, recentPrice: 25500, trades: 18, asks: [{ price: 28000, qty: 1 }, { price: 27000, qty: 2 }, { price: 26000, qty: 3 }], bids: [{ price: 22000, qty: 2 }, { price: 21000, qty: 3 }] },
+      { id: 7, title: '2026 해커스 공인중개사 1차 부동산학개론', category: '자격증', subCategory: '공인중개사', yearTag: '2026 대비', typeTag: '개념서', academy: '해커스', instructor: '박문각 강사진', instantBuy: 28000, instantSell: 24000, recentPrice: 27500, trades: 34, asks: [{ price: 30000, qty: 2 }, { price: 29000, qty: 2 }, { price: 28000, qty: 3 }], bids: [{ price: 24000, qty: 3 }, { price: 23000, qty: 2 }] },
+      // 국가고시
+      { id: 8, title: '2026 메가변호사 공법 사례형 기출해설집', category: '국가고시', subCategory: '변호사시험', yearTag: '2026 대비', typeTag: '기출', academy: '메가변호사', instructor: '정인국', instantBuy: 48000, instantSell: 43000, recentPrice: 47000, trades: 21, asks: [{ price: 50000, qty: 1 }, { price: 49000, qty: 2 }, { price: 48000, qty: 2 }], bids: [{ price: 43000, qty: 2 }, { price: 42000, qty: 2 }] },
+      { id: 9, title: '2027 대비 나무경영 CPA 1차 객관식 재무회계', category: '국가고시', subCategory: '공인회계사(CPA)', yearTag: '2027 대비', typeTag: 'N제', academy: '나무경영', instructor: '김기동', instantBuy: 45000, instantSell: 40000, recentPrice: 44500, trades: 33, asks: [{ price: 47000, qty: 2 }, { price: 46000, qty: 3 }, { price: 45000, qty: 2 }], bids: [{ price: 40000, qty: 3 }, { price: 39000, qty: 2 }] },
+      { id: 10, title: '2026 우리경영 세무사 세법학 핵심 요약집', category: '국가고시', subCategory: '세무사(CTA)', yearTag: '2026 대비', typeTag: '개념서', academy: '우리경영', instructor: '이철재', instantBuy: 36000, instantSell: 31500, recentPrice: 35000, trades: 26, asks: [{ price: 38000, qty: 2 }, { price: 37000, qty: 2 }, { price: 36000, qty: 2 }], bids: [{ price: 31500, qty: 3 }, { price: 30000, qty: 2 }] },
+      { id: 11, title: '2025 합격의법학원 변리사 1차 특허법 기출', category: '국가고시', subCategory: '변리사', yearTag: '2025 이하', typeTag: '기출', academy: '합격의법학원', instructor: '윤성봉', instantBuy: 22000, instantSell: 18500, recentPrice: 21500, trades: 14, asks: [{ price: 24000, qty: 1 }, { price: 23000, qty: 2 }, { price: 22000, qty: 3 }], bids: [{ price: 18500, qty: 2 }, { price: 18000, qty: 1 }] },
+      // 공무원
+      { id: 12, title: '2027 대비 공단기 9급 행정법총론 기출문제집', category: '공무원', subCategory: '9급 공채', yearTag: '2027 대비', typeTag: '기출', academy: '공단기', instructor: '써니(박준철)', instantBuy: 24000, instantSell: 20500, recentPrice: 23500, trades: 47, asks: [{ price: 26000, qty: 2 }, { price: 25000, qty: 3 }, { price: 24000, qty: 4 }], bids: [{ price: 20500, qty: 4 }, { price: 20000, qty: 3 }] },
+      { id: 13, title: '2026 공단기 이선재 국어 마무리 N제', category: '공무원', subCategory: '9급 공채', yearTag: '2026 대비', typeTag: 'N제', academy: '공단기', instructor: '이선재', instantBuy: 20500, instantSell: 17500, recentPrice: 20000, trades: 55, asks: [{ price: 22000, qty: 2 }, { price: 21000, qty: 3 }, { price: 20500, qty: 4 }], bids: [{ price: 17500, qty: 4 }, { price: 17000, qty: 2 }] },
+      { id: 14, title: '2026 해커스공무원 7급 PSAT 상황판단 실모', category: '공무원', subCategory: '7급 공채', yearTag: '2026 대비', typeTag: '실모·모의고사', academy: '해커스공무원', instructor: '김중규', instantBuy: 21500, instantSell: 18500, recentPrice: 21000, trades: 29, asks: [{ price: 23000, qty: 2 }, { price: 22000, qty: 2 }, { price: 21500, qty: 3 }], bids: [{ price: 18500, qty: 3 }, { price: 18000, qty: 2 }] },
+      { id: 15, title: '2026 메가공무원 전한길 한국사 필기노트', category: '공무원', subCategory: '경찰', yearTag: '2026 대비', typeTag: '개념서', academy: '메가공무원', instructor: '전한길', instantBuy: 19000, instantSell: 16000, recentPrice: 18500, trades: 61, asks: [{ price: 21000, qty: 2 }, { price: 20000, qty: 3 }, { price: 19000, qty: 2 }], bids: [{ price: 16000, qty: 3 }, { price: 15500, qty: 2 }] },
+      // 수능
+      { id: 16, title: '2027 대비 시대인재 서바이벌 국어 실전모의고사', category: '수능', subCategory: '국어', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '시대인재', instructor: '자체/강사 없음', instantBuy: 32000, instantSell: 28500, recentPrice: 31500, trades: 84, asks: [{ price: 34000, qty: 2 }, { price: 33000, qty: 4 }, { price: 32000, qty: 3 }], bids: [{ price: 28500, qty: 5 }, { price: 28000, qty: 2 }] },
+      { id: 17, title: '2027 대비 메가스터디 현우진 킬링캠프 수학 시즌2', category: '수능', subCategory: '수학', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '메가스터디', instructor: '현우진', instantBuy: 29000, instantSell: 25000, recentPrice: 28500, trades: 112, asks: [{ price: 31000, qty: 3 }, { price: 30000, qty: 2 }, { price: 29000, qty: 5 }], bids: [{ price: 25000, qty: 4 }, { price: 24500, qty: 3 }] },
+      { id: 18, title: '2026 대성 이명학 리드앤로직 영어 구문 N제', category: '수능', subCategory: '영어', yearTag: '2026 대비', typeTag: 'N제', academy: '대성', instructor: '이명학', instantBuy: 19500, instantSell: 16000, recentPrice: 19000, trades: 45, asks: [{ price: 21000, qty: 2 }, { price: 20000, qty: 3 }, { price: 19500, qty: 2 }], bids: [{ price: 16000, qty: 4 }, { price: 15500, qty: 2 }] },
+      { id: 19, title: '2026 시대인재 오지훈 OZ 지구과학Ⅰ N제', category: '수능', subCategory: '과탐', yearTag: '2026 대비', typeTag: 'N제', academy: '시대인재', instructor: '오지훈', instantBuy: 23500, instantSell: 20000, recentPrice: 23000, trades: 52, asks: [{ price: 25000, qty: 2 }, { price: 24000, qty: 3 }, { price: 23500, qty: 2 }], bids: [{ price: 20000, qty: 3 }, { price: 19500, qty: 2 }] },
+      { id: 20, title: '2027 대비 메가스터디 김동욱 반응하는 국어 기출', category: '수능', subCategory: '국어', yearTag: '2027 대비', typeTag: '기출', academy: '메가스터디', instructor: '김동욱', instantBuy: 22000, instantSell: 18500, recentPrice: 21500, trades: 39, asks: [{ price: 24000, qty: 2 }, { price: 23000, qty: 2 }, { price: 22000, qty: 3 }], bids: [{ price: 18500, qty: 4 }, { price: 18000, qty: 2 }] }
+    ];
+
+    let tradeHistory = [
+      { title: '2027 대비 시대인재 서바이벌 국어 실전모의고사', type: '즉시 구매', price: 32000, date: '2026.12.18 16:42', status: '직배송 준비중' },
+      { title: '2026 시나공 정보처리기사 필기 기출문제집', type: '즉시 판매', price: 16500, date: '2026.12.12 11:28', status: '정산 완료' }
+    ];
+
+    let sellListings = [
+      { title: '2027 대비 공단기 9급 행정법총론 기출문제집', category: '공무원', yearTag: '2027 대비', price: 24000, date: '2026.12.18', status: '사진 검수중' }
+    ];
+
+    // State
+    let selectedCategory = '자격증';
+    let selectedSubCategory = '전체';
+    let selectedYear = '전체';
+    let selectedType = '전체';
+    let selectedAcademy = '전체';
+    let selectedInstructor = '전체';
+    let searchQuery = '';
+    let currentBookId = null;
+    let activeOrderTab = 'buy';
+
+    const formatKRW = (n) => Number(n).toLocaleString('ko-KR') + '원';
+
+    function navigate(view) {
+      const isHome = view === 'home';
+      document.getElementById('header-home').classList.toggle('hidden', !isHome);
+      document.getElementById('header-app').classList.toggle('hidden', isHome);
+      ['home', 'explore', 'sell', 'mypage'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      if (view === 'explore') renderExplore();
+      if (view === 'sell') updateSellDropdowns();
+      if (view === 'mypage') renderMypage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCategory(cat) {
+      selectedCategory = cat;
+      selectedSubCategory = '전체';
+      selectedYear = '전체';
+      selectedType = '전체';
+      selectedAcademy = '전체';
+      selectedInstructor = '전체';
+      searchQuery = '';
+      document.getElementById('appSearchInput').value = '';
+      navigate('explore');
+    }
+
+    function selectMainCategory(cat) {
+      selectedCategory = cat;
+      selectedSubCategory = '전체';
+      selectedAcademy = '전체';
+      selectedInstructor = '전체';
+      renderExplore();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      if (document.getElementById('view-explore').classList.contains('hidden')) {
+        navigate('explore');
+      } else {
+        renderExplore();
+      }
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('appSearchInput').value = '';
+      renderExplore();
+    }
+
+    function resetFilters() {
+      selectedSubCategory = '전체';
+      selectedYear = '전체';
+      selectedType = '전체';
+      selectedAcademy = '전체';
+      selectedInstructor = '전체';
+      searchQuery = '';
+      document.getElementById('appSearchInput').value = '';
+      renderExplore();
+    }
+
+    function renderExplore() {
+      // Main Category Tabs
+      document.getElementById('categoryPills').innerHTML = MAIN_CATEGORIES.map(c => `
+        <button onclick="selectMainCategory('${c}')"
+          class="px-4 py-2 rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
+            selectedCategory === c
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-gray-700 border-gray-300 hover:border-[#00B247] hover:text-[#00B247]'
+          }">
+          ${c}
+        </button>
+      `).join('');
+
+      // Sub-category Tabs
+      const subs = SUB_CATEGORIES[selectedCategory] || ['전체'];
+      document.getElementById('subCategoryTabs').innerHTML = subs.map(s => `
+        <button onclick="selectedSubCategory='${s}'; renderExplore();"
+          class="px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
+            selectedSubCategory === s
+              ? 'bg-[#00B247] text-white'
+              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+          }">
+          ${s}
+        </button>
+      `).join('');
+
+      // Year Filter
+      document.getElementById('yearFilterRow').innerHTML = YEAR_TAGS.map(y => `
+        <button onclick="selectedYear='${y}'; renderExplore();"
+          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
+            selectedYear === y
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
+          }">
+          ${y}
+        </button>
+      `).join('');
+
+      // Type Filter (N제)
+      document.getElementById('typeFilterRow').innerHTML = TYPE_TAGS.map(t => `
+        <button onclick="selectedType='${t}'; renderExplore();"
+          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
+            selectedType === t
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
+          }">
+          ${t}
+        </button>
+      `).join('');
+
+      // Independent Academy Filter (dynamic per selected main category)
+      const academies = ACADEMIES_BY_CATEGORY[selectedCategory] || ['전체'];
+      document.getElementById('academyFilterRow').innerHTML = academies.map(a => `
+        <button onclick="selectedAcademy='${a}'; renderExplore();"
+          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
+            selectedAcademy === a
+              ? 'bg-[#111111] text-white border-[#111111]'
+              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
+          }">
+          ${a}
+        </button>
+      `).join('');
+
+      // Independent Instructor Filter (dynamic per selected main category)
+      const instructors = INSTRUCTORS_BY_CATEGORY[selectedCategory] || ['전체'];
+      document.getElementById('instructorFilterRow').innerHTML = instructors.map(i => `
+        <button onclick="selectedInstructor='${i}'; renderExplore();"
+          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
+            selectedInstructor === i
+              ? 'bg-[#00B247] text-white border-[#00B247]'
+              : 'bg-white text-gray-600 border-gray-300 hover:border-[#00B247] hover:text-[#00B247]'
+          }">
+          ${i}
+        </button>
+      `).join('');
+
+      // Search + Certificate Alias Mapping
+      const q = searchQuery.toLowerCase();
+      let aliasMatch = null;
+      let effectiveQuery = q;
+      if (q) {
+        aliasMatch = ALIAS_RULES.find(r => r.keywords.some(k => k.toLowerCase() === q || (q.length >= 2 && k.toLowerCase().includes(q))));
+        if (aliasMatch) effectiveQuery = aliasMatch.target.toLowerCase();
+      }
+
+      const aliasBanner = document.getElementById('aliasMatchBanner');
+      if (aliasMatch) {
+        document.getElementById('aliasMatchText').textContent = aliasMatch.note;
+        aliasBanner.classList.remove('hidden');
+      } else {
+        aliasBanner.classList.add('hidden');
+      }
+
+      const filtered = BOOKS.filter(b => {
+        if (q && aliasMatch) {
+          return b.subCategory.toLowerCase().includes(effectiveQuery) || b.title.toLowerCase().includes(effectiveQuery);
+        }
+        const matchCat = b.category === selectedCategory;
+        const matchSub = selectedSubCategory === '전체' || b.subCategory === selectedSubCategory;
+        const matchYear = selectedYear === '전체' || b.yearTag === selectedYear;
+        const matchType = selectedType === '전체' || b.typeTag === selectedType;
+        const matchAcademy = selectedAcademy === '전체' || b.academy === selectedAcademy;
+        const matchInstructor = selectedInstructor === '전체' || b.instructor === selectedInstructor;
+        const matchSearch = !q ||
+          b.title.toLowerCase().includes(q) ||
+          b.subCategory.toLowerCase().includes(q) ||
+          b.academy.toLowerCase().includes(q) ||
+          b.instructor.toLowerCase().includes(q);
+        return matchCat && matchSub && matchYear && matchType && matchAcademy && matchInstructor && matchSearch;
+      });
+
+      document.getElementById('exploreCount').textContent = filtered.length;
+      const grid = document.getElementById('exploreGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-20 text-center border border-gray-200 rounded-lg bg-white">
+            <p class="text-base font-bold text-[#111111] mb-1">일치하는 수험서가 없습니다.</p>
+            <p class="text-xs text-gray-500">학원·강사 필터를 조정하거나 자격증 줄임말(정처기, 산안기, 컴활, 한능검)로 검색해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => `
+        <button onclick="openOrderbook(${b.id})" class="book-card text-left bg-white rounded-lg border border-gray-200 p-5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <!-- Clean Typographic Book Cover Thumbnail -->
+            <div class="w-full h-36 rounded-md bg-[#F8F9F6] border border-gray-200 mb-4 p-3.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-1 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-white border border-gray-200 text-[10px] font-extrabold text-[#111111]">${b.yearTag}</span>
+                <span class="px-2 py-0.5 rounded bg-[#E6F7EE] text-[10px] font-bold text-[#00B247]">${b.typeTag}</span>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold text-gray-400 truncate mb-1">${b.category} · ${b.subCategory}</div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded bg-white border border-gray-300 text-[10px] font-bold text-[#111111]">${b.academy}</span>
+                  ${b.instructor === '자체/강사 없음'
+                    ? `<span class="px-2 py-0.5 rounded bg-gray-200/80 text-[10px] font-bold text-gray-600">자체 제작</span>`
+                    : `<span class="px-2 py-0.5 rounded bg-[#111111] text-[10px] font-bold text-white">${b.instructor}</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <h3 class="text-[15px] font-extrabold text-[#111111] leading-snug mb-2">${b.title}</h3>
+            <div class="text-[11px] font-medium text-gray-400 mb-4">최근 체결 ${b.trades}건</div>
+          </div>
+
+          <div class="pt-3.5 border-t border-gray-100 grid grid-cols-2 gap-2">
+            <div>
+              <div class="text-[10px] font-semibold text-gray-400">즉시 구매가</div>
+              <div class="text-[15px] font-extrabold text-[#111111]">${formatKRW(b.instantBuy)}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-semibold text-gray-400">즉시 판매가</div>
+              <div class="text-[15px] font-extrabold text-[#00B247]">${formatKRW(b.instantSell)}</div>
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // Orderbook Modal
+    function openOrderbook(id) {
+      currentBookId = id;
+      activeOrderTab = 'buy';
+      renderOrderbookModal();
+      document.getElementById('orderbookModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function setOrderTab(tab) {
+      activeOrderTab = tab;
+      renderOrderbookModal();
+    }
+
+    function renderOrderbookModal() {
+      const b = BOOKS.find(item => item.id === currentBookId);
+      if (!b) return;
+      const isBuy = activeOrderTab === 'buy';
+
+      document.getElementById('orderbookModalContent').innerHTML = `
+        <div class="md:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="w-full h-44 rounded-lg bg-[#F8F9F6] border border-gray-200 p-5 flex flex-col justify-between mb-5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded bg-white border border-gray-300 text-xs font-extrabold text-[#111111]">${b.yearTag}</span>
+                <span class="px-2.5 py-0.5 rounded bg-[#E6F7EE] text-xs font-bold text-[#00B247]">${b.typeTag}</span>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-gray-500 mb-1.5">${b.category} · ${b.subCategory}</div>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded bg-white border border-gray-300 text-xs font-bold text-[#111111]">${b.academy}</span>
+                  ${b.instructor === '자체/강사 없음'
+                    ? `<span class="px-2.5 py-0.5 rounded bg-gray-200/80 text-xs font-bold text-gray-600">자체 제작</span>`
+                    : `<span class="px-2.5 py-0.5 rounded bg-[#111111] text-xs font-bold text-white">${b.instructor}</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <h2 class="text-xl font-extrabold text-[#111111] leading-snug">${b.title}</h2>
+
+            <div class="mt-5 p-4 rounded-lg bg-[#F8F9F6] border border-gray-200 text-xs text-gray-600 leading-relaxed">
+              <div class="font-bold text-[#111111] mb-1">✓ 직배송 · 사진 검수 · 미발송 페널티 정책</div>
+              검수센터 대기 없이 판매자 사진 검수 후 체결 즉시 직배송됩니다. 48시간 초과 미발송 또는 허위 사진 등록 시 거래가 취소되며 페널티가 부과됩니다.
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-gray-200 flex items-end justify-between">
+            <div>
+              <div class="text-xs font-bold text-gray-400 mb-0.5">최근 체결가</div>
+              <div class="text-2xl font-extrabold text-[#111111]">${formatKRW(b.recentPrice)}</div>
+            </div>
+            <div class="text-xs font-semibold text-gray-500">누적 체결 ${b.trades}건</div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 flex flex-col">
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-lg bg-gray-100 mb-5">
+            <button onclick="setOrderTab('buy')" class="py-2.5 rounded-md text-sm font-extrabold transition-colors cursor-pointer ${isBuy ? 'bg-[#111111] text-white' : 'text-gray-600 hover:text-[#111111]'}">
+              즉시 구매 / 구매 입찰
+            </button>
+            <button onclick="setOrderTab('sell')" class="py-2.5 rounded-md text-sm font-extrabold transition-colors cursor-pointer ${!isBuy ? 'bg-[#00B247] text-white' : 'text-gray-600 hover:text-[#111111]'}">
+              즉시 판매 / 판매 입찰
+            </button>
+          </div>
+
+          <!-- Orderbook Table -->
+          <div class="rounded-lg border border-gray-200 overflow-hidden mb-5">
+            <div class="bg-[#F8F9F6] px-4 py-2 text-xs font-bold text-gray-500 grid grid-cols-3 border-b border-gray-200">
+              <span>구분</span>
+              <span class="text-center">호가</span>
+              <span class="text-right">수량</span>
+            </div>
+            <div class="divide-y divide-gray-100 text-sm">
+              ${b.asks.map(a => `
+                <div class="px-4 py-2.5 grid grid-cols-3 items-center">
+                  <span class="text-xs font-bold text-gray-700">매도 호가</span>
+                  <span class="text-center font-extrabold text-[#111111]">${formatKRW(a.price)}</span>
+                  <span class="text-right text-gray-500 font-semibold">${a.qty}권</span>
+                </div>
+              `).join('')}
+              ${b.bids.map(bid => `
+                <div class="px-4 py-2.5 grid grid-cols-3 items-center bg-[#F8FDF9]">
+                  <span class="text-xs font-bold text-[#00B247]">매수 호가</span>
+                  <span class="text-center font-extrabold text-[#00B247]">${formatKRW(bid.price)}</span>
+                  <span class="text-right text-gray-500 font-semibold">${bid.qty}권</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <button onclick="placeOrder('${isBuy ? 'buy' : 'sell'}', ${isBuy ? b.instantBuy : b.instantSell})"
+            class="w-full h-14 rounded-lg ${isBuy ? 'bg-[#111111] hover:bg-black' : 'bg-[#00B247] hover:bg-[#00963C]'} text-white px-5 flex items-center justify-between mb-3 cursor-pointer">
+            <span class="text-sm font-bold">${isBuy ? '즉시 구매 체결하기' : '즉시 판매 체결하기'}</span>
+            <span class="text-lg font-extrabold">${formatKRW(isBuy ? b.instantBuy : b.instantSell)}</span>
+          </button>
+
+          <div class="flex gap-2">
+            <input id="customBidPrice" type="number" step="500" placeholder="${isBuy ? '원하는 구매 입찰가 입력 (원)' : '원하는 판매 입찰가 입력 (원)'}" class="flex-1 h-11 px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]" />
+            <button onclick="placeCustomBid('${isBuy ? 'buy' : 'sell'}')" class="px-5 h-11 rounded-lg border-2 border-[#333333] bg-white hover:border-[#00B247] hover:text-[#00B247] text-sm font-bold cursor-pointer">
+              입찰 등록
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeOrderbook() {
+      document.getElementById('orderbookModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function placeOrder(type, price) {
+      const b = BOOKS.find(item => item.id === currentBookId);
+      if (!b) return;
+      b.trades += 1;
+      b.recentPrice = price;
+      tradeHistory.unshift({
+        title: b.title,
+        type: type === 'buy' ? '즉시 구매' : '즉시 판매',
+        price,
+        date: '2026.12.18 방금 전',
+        status: type === 'buy' ? '직배송 준비중' : '발송 대기'
+      });
+      showToast(`${type === 'buy' ? '즉시 구매' : '즉시 판매'}가 ${formatKRW(price)}에 체결되었습니다.`);
+      renderOrderbookModal();
+    }
+
+    function placeCustomBid(type) {
+      const input = document.getElementById('customBidPrice');
+      const price = Number(input.value);
+      const b = BOOKS.find(item => item.id === currentBookId);
+      if (!b || !price || price < 1000) {
+        showToast('1,000원 이상의 올바른 호가를 입력해 주세요.');
+        return;
+      }
+      if (type === 'buy') b.bids.unshift({ price, qty: 1 });
+      else b.asks.push({ price, qty: 1 });
+
+      tradeHistory.unshift({
+        title: b.title,
+        type: type === 'buy' ? '구매 입찰' : '판매 입찰',
+        price,
+        date: '2026.12.18 방금 전',
+        status: '매칭 대기'
+      });
+      input.value = '';
+      showToast(`${formatKRW(price)} ${type === 'buy' ? '구매' : '판매'} 입찰이 등록되었습니다.`);
+      renderOrderbookModal();
+    }
+
+    // Sell Registration
+    function updateSellDropdowns() {
+      const cat = document.getElementById('sellCategory').value;
+      const subs = (SUB_CATEGORIES[cat] || []).filter(s => s !== '전체');
+      document.getElementById('sellSubCategory').innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join('');
+      const acads = (ACADEMIES_BY_CATEGORY[cat] || []).filter(a => a !== '전체');
+      document.getElementById('sellAcademy').innerHTML = acads.map(a => `<option value="${a}">${a}</option>`).join('');
+      const insts = (INSTRUCTORS_BY_CATEGORY[cat] || []).filter(i => i !== '전체');
+      document.getElementById('sellInstructor').innerHTML = insts.map(i => `<option value="${i}">${i}</option>`).join('');
+    }
+
+    function submitSellListing(e) {
+      e.preventDefault();
+      const category = document.getElementById('sellCategory').value;
+      const subCategory = document.getElementById('sellSubCategory').value;
+      const academy = document.getElementById('sellAcademy').value;
+      const instructor = document.getElementById('sellInstructor').value;
+      const title = document.getElementById('sellTitle').value.trim();
+      const yearTag = document.getElementById('sellYearTag').value;
+      const typeTag = document.getElementById('sellTypeTag').value;
+      const price = Number(document.getElementById('sellPrice').value);
+
+      BOOKS.unshift({
+        id: Date.now(),
+        title,
+        category,
+        subCategory,
+        yearTag,
+        typeTag,
+        academy,
+        instructor,
+        instantBuy: price,
+        instantSell: Math.max(1000, price - 2500),
+        recentPrice: price,
+        trades: 0,
+        asks: [{ price, qty: 1 }],
+        bids: [{ price: Math.max(1000, price - 2500), qty: 1 }]
+      });
+
+      sellListings.unshift({
+        title,
+        category,
+        yearTag,
+        price,
+        date: '2026.12.18',
+        status: '판매 등록됨'
+      });
+
+      e.target.reset();
+      updateSellDropdowns();
+      showToast(`'${title}'이(가) 탐색 카탈로그에 등록되었습니다.`);
+      openCategory(category);
+    }
+
+    // My Page
+    function setMypageTab(tab) {
+      ['trades', 'listings'].forEach(t => {
+        const panel = document.getElementById('mpPanel' + t.charAt(0).toUpperCase() + t.slice(1));
+        const btn = document.getElementById('mpTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        const active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        btn.className = active
+          ? 'px-5 py-3 text-sm font-bold border-b-2 border-[#111111] text-[#111111] cursor-pointer'
+          : 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-[#111111] cursor-pointer';
+      });
+    }
+
+    function renderMypage() {
+      document.getElementById('statTradesCount').textContent = tradeHistory.length + '건';
+      document.getElementById('statListingsCount').textContent = sellListings.length + '건';
+
+      document.getElementById('tradesTableBody').innerHTML = tradeHistory.map(r => `
+        <tr class="hover:bg-gray-50">
+          <td class="py-3.5 px-5 font-bold text-[#111111]">${r.title}</td>
+          <td class="py-3.5 px-4">
+            <span class="px-2 py-0.5 rounded text-xs font-bold ${r.type.includes('구매') ? 'bg-gray-100 text-[#111111]' : 'bg-[#E6F7EE] text-[#00B247]'}">${r.type}</span>
+          </td>
+          <td class="py-3.5 px-4 font-extrabold text-[#111111]">${formatKRW(r.price)}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-500">${r.date}</td>
+          <td class="py-3.5 px-5 text-right text-xs font-bold text-gray-700">${r.status}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('listingsTableBody').innerHTML = sellListings.map(l => `
+        <tr class="hover:bg-gray-50">
+          <td class="py-3.5 px-5 font-bold text-[#111111]">${l.title}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-600">${l.category} · ${l.yearTag}</td>
+          <td class="py-3.5 px-4 font-extrabold text-[#00B247]">${formatKRW(l.price)}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-500">${l.date}</td>
+          <td class="py-3.5 px-5 text-right text-xs font-bold text-gray-700">${l.status}</td>
+        </tr>
+      `).join('');
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    updateSellDropdowns();
+  </script>
+</body>
+</html>
