@@ -1013,12 +1013,13 @@
       return data.user;
     };
 
-    window.qpSignIn = async (email, password) => {
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      return data.user;
-    };
-    window.qpSignOut = async () => {
+   window.qpSignIn = async (email, password) => {
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+  return data.user;
+};
+
+window.qpSignOut = async () => {
   const { error } = await sb.auth.signOut();
   if (error) throw error;
 };
@@ -1033,7 +1034,6 @@ window.qpGetUser = async () => {
     .maybeSingle();
   return { user: data.user, nickname: profile?.nickname || '' };
 };
-    };
   })();
 </script>
   <div id="qpAuthModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;">
