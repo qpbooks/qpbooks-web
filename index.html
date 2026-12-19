@@ -1017,7 +1017,8 @@
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
       return data.user;
-      window.qpSignOut = async () => {
+    };
+    window.qpSignOut = async () => {
   const { error } = await sb.auth.signOut();
   if (error) throw error;
 };
