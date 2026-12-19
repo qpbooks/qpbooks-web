@@ -989,6 +989,35 @@
     }
 
     updateSellDropdowns();
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  (() => {
+    const SUPABASE_URL = 'https://nkcfjzshvchanjdsgmgl.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'sb_publishable_YmAzoN96_Wp-Xu_e2RG_Gw_QV43KT8D';
+    if (!window.supabase || SUPABASE_URL.startsWith('여기에_')) return;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    window.qpSupabase = sb;
+
+    window.qpSignUp = async (email, password, nickname) => {
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) throw error;
+      if (data.user) {
+        const { error: profileError } = await sb
+          .from('profiles')
+          .insert({ id: data.user.id, nickname });
+        if (profileError) throw profileError;
+      }
+      return data.user;
+    };
+
+    window.qpSignIn = async (email, password) => {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      return data.user;
+    };
+  })();
+</script>
   </script>
 </body>
 </html>
