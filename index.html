@@ -1017,8 +1017,119 @@
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if (error) throw error;
       return data.user;
+      window.qpSignOut = async () => {
+  const { error } = await sb.auth.signOut();
+  if (error) throw error;
+};
+
+window.qpGetUser = async () => {
+  const { data } = await sb.auth.getUser();
+  if (!data?.user) return null;
+  const { data: profile } = await sb
+    .from('profiles')
+    .select('nickname')
+    .eq('id', data.user.id)
+    .maybeSingle();
+  return { user: data.user, nickname: profile?.nickname || '' };
+};
     };
   })();
+</script>
+  <div id="qpAuthModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;width:360px;max-width:92vw;padding:24px;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.2);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <strong id="qpAuthTitle" style="font-size:18px;">큐피북스 로그인</strong>
+      <button type="button" id="qpAuthClose" style="border:none;background:none;font-size:20px;cursor:pointer;">×</button>
+    </div>
+
+    <div id="qpLoggedInBox" style="display:none;margin-bottom:12px;">
+      <p id="qpUserInfo" style="margin:0 0 12px;font-size:14px;"></p>
+      <button type="button" id="qpLogoutBtn" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;cursor:pointer;">로그아웃</button>
+    </div>
+
+    <div id="qpAuthForm">
+      <input id="qpEmail" type="email" placeholder="이메일" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
+      <input id="qpPassword" type="password" placeholder="비밀번호 (6자 이상)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
+      <input id="qpNickname" type="text" placeholder="닉네임 (회원가입 시)" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
+
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="qpLoginBtn" style="flex:1;padding:10px;border:none;border-radius:8px;background:#111;color:#fff;cursor:pointer;">로그인</button>
+        <button type="button" id="qpSignupBtn" style="flex:1;padding:10px;border:none;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer;">회원가입</button>
+      </div>
+      <p id="qpAuthMsg" style="margin:10px 0 0;font-size:13px;color:#dc2626;min-height:18px;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const modal = document.getElementById('qpAuthModal');
+  const msg = document.getElementById('qpAuthMsg');
+  const loggedBox = document.getElementById('qpLoggedInBox');
+  const formBox = document.getElementById('qpAuthForm');
+  const userInfo = document.getElementById('qpUserInfo');
+
+  async function refreshModal() {
+    const info = window.qpGetUser ? await window.qpGetUser() : null;
+    if (info?.user) {
+      loggedBox.style.display = 'block';
+      formBox.style.display = 'none';
+      userInfo.textContent = `${info.nickname || '회원'} (${info.user.email}) 님 로그인 중`;
+    } else {
+      loggedBox.style.display = 'none';
+      formBox.style.display = 'block';
+    }
+  }
+
+  async function openAuthModal() {
+    msg.textContent = '';
+    modal.style.display = 'flex';
+    await refreshModal();
+  }
+
+  // 기존 '마이페이지' 버튼 클릭 시 팝업도 같이 열기
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('button');
+    if (btn && btn.textContent.trim() === '마이페이지') {
+      openAuthModal();
+    }
+  });
+
+  document.getElementById('qpAuthClose').onclick = () => { modal.style.display = 'none'; };
+
+  document.getElementById('qpLoginBtn').onclick = async () => {
+    msg.textContent = '';
+    try {
+      const email = document.getElementById('qpEmail').value.trim();
+      const pw = document.getElementById('qpPassword').value;
+      await window.qpSignIn(email, pw);
+      await refreshModal();
+    } catch (err) {
+      msg.textContent = err.message || '로그인 실패';
+    }
+  };
+
+  document.getElementById('qpSignupBtn').onclick = async () => {
+    msg.textContent = '';
+    try {
+      const email = document.getElementById('qpEmail').value.trim();
+      const pw = document.getElementById('qpPassword').value;
+      const nick = document.getElementById('qpNickname').value.trim() || '큐피회원';
+      await window.qpSignUp(email, pw, nick);
+      msg.style.color = '#16a34a';
+      msg.textContent = '가입 완료! (메일 인증이 필요하면 메일함 확인 후 로그인해 주세요.)';
+      await refreshModal();
+    } catch (err) {
+      msg.style.color = '#dc2626';
+      msg.textContent = err.message || '회원가입 실패';
+    }
+  };
+
+  document.getElementById('qpLogoutBtn').onclick = async () => {
+    await window.qpSignOut();
+    await refreshModal();
+  };
+})();
 </script>
 </body>
 </html>
