@@ -1132,7 +1132,8 @@ window.qpGetUser = async () => {
   };
 })();
   window.qpFetchBooks = async () => {
-  const { data, error } = await sb
+  const client = window.qpSupabase || sb;
+  const { data, error } = await client
     .from('books')
     .select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases')
     .order('title', { ascending: true });
