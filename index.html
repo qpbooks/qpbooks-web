@@ -463,33 +463,33 @@
     ];
 
     // Sample Textbook Dataset (each item has BOTH academy and instructor)
-    const BOOKS = [
-      // 자격증
-      { id: 1, title: '2026 시나공 정보처리기사 필기 기출문제집', category: '자격증', subCategory: '정보처리기사', yearTag: '2026 대비', typeTag: '기출', academy: '시나공', instructor: '길벗 편집부', instantBuy: 19500, instantSell: 16500, recentPrice: 19000, trades: 64, asks: [{ price: 21000, qty: 3 }, { price: 20000, qty: 2 }, { price: 19500, qty: 5 }], bids: [{ price: 16500, qty: 4 }, { price: 16000, qty: 3 }] },
-      { id: 2, title: '2026 에듀윌 산업안전기사 필기 한권끝장', category: '자격증', subCategory: '산업안전기사', yearTag: '2026 대비', typeTag: '개념서', academy: '에듀윌', instructor: '박문각 강사진', instantBuy: 24500, instantSell: 21000, recentPrice: 24000, trades: 41, asks: [{ price: 26000, qty: 2 }, { price: 25000, qty: 4 }, { price: 24500, qty: 2 }], bids: [{ price: 21000, qty: 3 }, { price: 20000, qty: 2 }] },
-      { id: 3, title: '2027 대비 이기적 컴퓨터활용능력 1급 실기', category: '자격증', subCategory: '컴퓨터활용능력', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '이기적', instructor: '영진닷컴', instantBuy: 18000, instantSell: 15000, recentPrice: 17500, trades: 78, asks: [{ price: 19500, qty: 3 }, { price: 18500, qty: 2 }, { price: 18000, qty: 4 }], bids: [{ price: 15000, qty: 6 }, { price: 14500, qty: 3 }] },
-      { id: 4, title: '2026 큰별쌤 최태성 한국사능력검정시험 심화 기출', category: '자격증', subCategory: '한국사능력검정시험', yearTag: '2026 대비', typeTag: '기출', academy: '해커스', instructor: '최태성(큰별쌤)', instantBuy: 15500, instantSell: 12500, recentPrice: 15000, trades: 92, asks: [{ price: 17000, qty: 2 }, { price: 16000, qty: 5 }, { price: 15500, qty: 4 }], bids: [{ price: 12500, qty: 5 }, { price: 12000, qty: 4 }] },
-      { id: 5, title: '2027 대비 시나공 프로그래밍기능사 필기·실기 통합본', category: '자격증', subCategory: '프로그래밍기능사', yearTag: '2027 대비', typeTag: '개념서', academy: '시나공', instructor: '길벗 편집부', instantBuy: 21000, instantSell: 17500, recentPrice: 20500, trades: 29, asks: [{ price: 22500, qty: 2 }, { price: 21500, qty: 2 }, { price: 21000, qty: 3 }], bids: [{ price: 17500, qty: 3 }, { price: 17000, qty: 2 }] },
-      { id: 6, title: '2027 대비 컴퓨터시스템기사 필기 핵심+기출', category: '자격증', subCategory: '컴퓨터시스템기사', yearTag: '2027 대비', typeTag: '기출', academy: '이기적', instructor: '영진닷컴', instantBuy: 26000, instantSell: 22000, recentPrice: 25500, trades: 18, asks: [{ price: 28000, qty: 1 }, { price: 27000, qty: 2 }, { price: 26000, qty: 3 }], bids: [{ price: 22000, qty: 2 }, { price: 21000, qty: 3 }] },
-      { id: 7, title: '2026 해커스 공인중개사 1차 부동산학개론', category: '자격증', subCategory: '공인중개사', yearTag: '2026 대비', typeTag: '개념서', academy: '해커스', instructor: '박문각 강사진', instantBuy: 28000, instantSell: 24000, recentPrice: 27500, trades: 34, asks: [{ price: 30000, qty: 2 }, { price: 29000, qty: 2 }, { price: 28000, qty: 3 }], bids: [{ price: 24000, qty: 3 }, { price: 23000, qty: 2 }] },
-      // 국가고시
-      { id: 8, title: '2026 메가변호사 공법 사례형 기출해설집', category: '국가고시', subCategory: '변호사시험', yearTag: '2026 대비', typeTag: '기출', academy: '메가변호사', instructor: '정인국', instantBuy: 48000, instantSell: 43000, recentPrice: 47000, trades: 21, asks: [{ price: 50000, qty: 1 }, { price: 49000, qty: 2 }, { price: 48000, qty: 2 }], bids: [{ price: 43000, qty: 2 }, { price: 42000, qty: 2 }] },
-      { id: 9, title: '2027 대비 나무경영 CPA 1차 객관식 재무회계', category: '국가고시', subCategory: '공인회계사(CPA)', yearTag: '2027 대비', typeTag: 'N제', academy: '나무경영', instructor: '김기동', instantBuy: 45000, instantSell: 40000, recentPrice: 44500, trades: 33, asks: [{ price: 47000, qty: 2 }, { price: 46000, qty: 3 }, { price: 45000, qty: 2 }], bids: [{ price: 40000, qty: 3 }, { price: 39000, qty: 2 }] },
-      { id: 10, title: '2026 우리경영 세무사 세법학 핵심 요약집', category: '국가고시', subCategory: '세무사(CTA)', yearTag: '2026 대비', typeTag: '개념서', academy: '우리경영', instructor: '이철재', instantBuy: 36000, instantSell: 31500, recentPrice: 35000, trades: 26, asks: [{ price: 38000, qty: 2 }, { price: 37000, qty: 2 }, { price: 36000, qty: 2 }], bids: [{ price: 31500, qty: 3 }, { price: 30000, qty: 2 }] },
-      { id: 11, title: '2025 합격의법학원 변리사 1차 특허법 기출', category: '국가고시', subCategory: '변리사', yearTag: '2025 이하', typeTag: '기출', academy: '합격의법학원', instructor: '윤성봉', instantBuy: 22000, instantSell: 18500, recentPrice: 21500, trades: 14, asks: [{ price: 24000, qty: 1 }, { price: 23000, qty: 2 }, { price: 22000, qty: 3 }], bids: [{ price: 18500, qty: 2 }, { price: 18000, qty: 1 }] },
-      // 공무원
-      { id: 12, title: '2027 대비 공단기 9급 행정법총론 기출문제집', category: '공무원', subCategory: '9급 공채', yearTag: '2027 대비', typeTag: '기출', academy: '공단기', instructor: '써니(박준철)', instantBuy: 24000, instantSell: 20500, recentPrice: 23500, trades: 47, asks: [{ price: 26000, qty: 2 }, { price: 25000, qty: 3 }, { price: 24000, qty: 4 }], bids: [{ price: 20500, qty: 4 }, { price: 20000, qty: 3 }] },
-      { id: 13, title: '2026 공단기 이선재 국어 마무리 N제', category: '공무원', subCategory: '9급 공채', yearTag: '2026 대비', typeTag: 'N제', academy: '공단기', instructor: '이선재', instantBuy: 20500, instantSell: 17500, recentPrice: 20000, trades: 55, asks: [{ price: 22000, qty: 2 }, { price: 21000, qty: 3 }, { price: 20500, qty: 4 }], bids: [{ price: 17500, qty: 4 }, { price: 17000, qty: 2 }] },
-      { id: 14, title: '2026 해커스공무원 7급 PSAT 상황판단 실모', category: '공무원', subCategory: '7급 공채', yearTag: '2026 대비', typeTag: '실모·모의고사', academy: '해커스공무원', instructor: '김중규', instantBuy: 21500, instantSell: 18500, recentPrice: 21000, trades: 29, asks: [{ price: 23000, qty: 2 }, { price: 22000, qty: 2 }, { price: 21500, qty: 3 }], bids: [{ price: 18500, qty: 3 }, { price: 18000, qty: 2 }] },
-      { id: 15, title: '2026 메가공무원 전한길 한국사 필기노트', category: '공무원', subCategory: '경찰', yearTag: '2026 대비', typeTag: '개념서', academy: '메가공무원', instructor: '전한길', instantBuy: 19000, instantSell: 16000, recentPrice: 18500, trades: 61, asks: [{ price: 21000, qty: 2 }, { price: 20000, qty: 3 }, { price: 19000, qty: 2 }], bids: [{ price: 16000, qty: 3 }, { price: 15500, qty: 2 }] },
-      // 수능
-      { id: 16, title: '2027 대비 시대인재 서바이벌 국어 실전모의고사', category: '수능', subCategory: '국어', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '시대인재', instructor: '자체/강사 없음', instantBuy: 32000, instantSell: 28500, recentPrice: 31500, trades: 84, asks: [{ price: 34000, qty: 2 }, { price: 33000, qty: 4 }, { price: 32000, qty: 3 }], bids: [{ price: 28500, qty: 5 }, { price: 28000, qty: 2 }] },
-      { id: 17, title: '2027 대비 메가스터디 현우진 킬링캠프 수학 시즌2', category: '수능', subCategory: '수학', yearTag: '2027 대비', typeTag: '실모·모의고사', academy: '메가스터디', instructor: '현우진', instantBuy: 29000, instantSell: 25000, recentPrice: 28500, trades: 112, asks: [{ price: 31000, qty: 3 }, { price: 30000, qty: 2 }, { price: 29000, qty: 5 }], bids: [{ price: 25000, qty: 4 }, { price: 24500, qty: 3 }] },
-      { id: 18, title: '2026 대성 이명학 리드앤로직 영어 구문 N제', category: '수능', subCategory: '영어', yearTag: '2026 대비', typeTag: 'N제', academy: '대성', instructor: '이명학', instantBuy: 19500, instantSell: 16000, recentPrice: 19000, trades: 45, asks: [{ price: 21000, qty: 2 }, { price: 20000, qty: 3 }, { price: 19500, qty: 2 }], bids: [{ price: 16000, qty: 4 }, { price: 15500, qty: 2 }] },
-      { id: 19, title: '2026 시대인재 오지훈 OZ 지구과학Ⅰ N제', category: '수능', subCategory: '과탐', yearTag: '2026 대비', typeTag: 'N제', academy: '시대인재', instructor: '오지훈', instantBuy: 23500, instantSell: 20000, recentPrice: 23000, trades: 52, asks: [{ price: 25000, qty: 2 }, { price: 24000, qty: 3 }, { price: 23500, qty: 2 }], bids: [{ price: 20000, qty: 3 }, { price: 19500, qty: 2 }] },
-      { id: 20, title: '2027 대비 메가스터디 김동욱 반응하는 국어 기출', category: '수능', subCategory: '국어', yearTag: '2027 대비', typeTag: '기출', academy: '메가스터디', instructor: '김동욱', instantBuy: 22000, instantSell: 18500, recentPrice: 21500, trades: 39, asks: [{ price: 24000, qty: 2 }, { price: 23000, qty: 2 }, { price: 22000, qty: 3 }], bids: [{ price: 18500, qty: 4 }, { price: 18000, qty: 2 }] }
-    ];
+   let books = [];
 
+async function hydrateBooksFromDB() {
+  if (typeof window.qpFetchBooks !== 'function') return;
+  try {
+    const rows = await window.qpFetchBooks();
+    if (!Array.isArray(rows) || rows.length === 0) return;
+
+    books = rows.map((r, idx) => ({
+      id: r.id ?? idx + 1,
+      title: r.title || '',
+      category: r.category || '수능',
+      subcategory: r.sub_category || '',
+      yearTag: r.year_tag ? `${r.year_tag} 대비` : '2027 대비',
+      typeTag: r.book_type || '기출',
+      academy: r.academy || '',
+      instructor: r.instructor || '',
+      aliases: Array.isArray(r.aliases) ? r.aliases : []
+    }));
+
+    if (typeof renderCatalog === 'function') renderCatalog();
+    if (typeof renderBooks === 'function') renderBooks();
+    if (typeof render === 'function') render();
+  } catch (e) {
+    console.error('hydrateBooksFromDB failed:', e);
+  }
+}
     let tradeHistory = [
       { title: '2027 대비 시대인재 서바이벌 국어 실전모의고사', type: '즉시 구매', price: 32000, date: '2026.12.18 16:42', status: '직배송 준비중' },
       { title: '2026 시나공 정보처리기사 필기 기출문제집', type: '즉시 판매', price: 16500, date: '2026.12.12 11:28', status: '정산 완료' }
@@ -505,6 +505,7 @@
     let selectedYear = '전체';
     let selectedType = '전체';
     let selectedAcademy = '전체';
+    hydrateBooksFromDB();
     let selectedInstructor = '전체';
     let searchQuery = '';
     let currentBookId = null;
