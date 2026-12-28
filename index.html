@@ -1131,6 +1131,14 @@ window.qpGetUser = async () => {
     await refreshModal();
   };
 })();
+  window.qpFetchBooks = async () => {
+  const { data, error } = await sb
+    .from('books')
+    .select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases')
+    .order('title', { ascending: true });
+  if (error) throw error;
+  return data || [];
+};
 </script>
 </body>
 </html>
