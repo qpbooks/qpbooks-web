@@ -1,427 +1,68 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <link rel="icon" href="data:,">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>큐피북스 (QP-BOOKS) - 가장 빠른 수험서 거래소</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Pretendard Webfont -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              black: '#111111',
-              border: '#333333',
-              green: '#00B247',
-              greenDark: '#00963C',
-              bg: '#F8F9F6',
-            }
-          },
-          fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'Noto Sans KR', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #F8F9F6;
-      color: #111111;
-      font-family: 'Pretendard', sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Home sketch card: pure white, bold border, no shadow, clean hover */
-    .sketch-card {
-      background-color: #FFFFFF;
-      border: 2px solid #333333;
-      min-height: 460px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .sketch-card:hover {
-      transform: translateY(-4px);
-      border-color: #00B247;
-    }
-
-    /* Book card hover */
-    .book-card {
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    .book-card:hover {
-      transform: translateY(-3px);
-      border-color: #00B247;
-      box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.1);
-    }
-
-    /* Modal & Toast animations */
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .modal-animate { animation: modalFadeIn 0.2s ease-out forwards; }
-
-    @keyframes toastSlideUp {
-      from { opacity: 0; transform: translate(-50%, 14px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
-    }
-    .toast-animate { animation: toastSlideUp 0.22s ease-out forwards; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>큐피북스 (QP-BOOKS) - 가장 빠른 수험서 거래소</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--green:#00b247;--green-dark:#00873a;--ink:#171a1d;--muted:#697078;--line:#e5e9e9;--bg:#f7f9f8;--surface:#fff;--radius:18px;--shadow:0 4px 18px #152f2610}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.035em}button,input,select{font:inherit}button{border:0;background:none;color:inherit;cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00b24777;outline-offset:3px}h1,h2,h3,p{margin:0}button,input{letter-spacing:inherit}button{padding:0}.hidden,[hidden]{display:none!important}.wrap{max-width:1240px;margin:auto;padding:0 32px}.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}.topbar{height:84px;display:flex;align-items:center;gap:52px}.logo{display:flex;flex-direction:column;text-align:left;flex:none;line-height:1.06}.logo b{font-weight:950;font-size:29px;letter-spacing:-.09em}.logo b span{color:var(--green)}.logo small{margin-top:6px;font-size:10px;color:#6d7374;font-weight:650;letter-spacing:-.03em}.nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:750}.nav button:hover,.nav button.active{color:var(--green-dark)}.topright{margin-left:auto;display:flex;align-items:center;gap:18px}.my-btn{padding:11px 20px;border:1.6px solid var(--ink);border-radius:100px;white-space:nowrap;font-size:14px;font-weight:750}.my-btn:hover{border-color:var(--green);color:var(--green-dark)}.icon-button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}.icon-button:hover{background:var(--bg)}.search-icon{display:inline-block;width:17px;height:17px;border:2px solid currentColor;border-radius:100%;position:relative;flex:none;margin-right:3px}.search-icon:after{content:"";position:absolute;width:8px;height:2px;background:currentColor;transform:rotate(44deg);bottom:-4px;right:-5px;border-radius:2px}.person-icon{width:21px;height:21px;position:relative;display:block}.person-icon:before{content:"";position:absolute;left:7px;top:0;width:8px;height:8px;border-radius:50%;border:1.7px solid currentColor}.person-icon:after{content:"";position:absolute;left:2px;bottom:0;width:18px;height:10px;border:1.7px solid currentColor;border-radius:12px 12px 5px 5px}.home-icon{width:19px;height:17px;border:1.8px solid currentColor;border-top:0;border-radius:2px;position:relative;margin-top:6px}.home-icon:before{content:"";position:absolute;left:1px;top:-7px;width:13px;height:13px;border-top:1.8px solid currentColor;border-left:1.8px solid currentColor;transform:rotate(45deg)}.hamburger{display:none;gap:4px;flex-direction:column}.hamburger i{display:block;width:21px;height:2px;background:var(--ink);border-radius:2px}.app-search{display:none;min-width:0;flex:1;max-width:400px;position:relative}.app-search.show{display:block}.app-search input{width:100%;border:1px solid var(--line);border-radius:100px;padding:12px 40px 12px 18px;background:var(--bg);font-size:14px}.app-search .search-icon{position:absolute;right:17px;top:14px;color:var(--muted)}.mobile-menu{display:none}.preview-note{background:#f0f6f2;color:#52665b;text-align:center;padding:7px 12px;font-size:12px;font-weight:650}
+.hero{position:relative;background:linear-gradient(110deg,#f7f9f8 5%,#f4f8f6 64%,#e6f7ee 100%);overflow:hidden}.hero:after{content:"";position:absolute;width:700px;height:500px;right:-160px;bottom:-320px;background:#cdeee0;border-radius:50%;transform:rotate(-24deg);pointer-events:none}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.18fr 1fr;align-items:center;min-height:342px;padding-top:45px;padding-bottom:48px;gap:32px}.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(32px,3.4vw,48px);line-height:1.2;font-weight:950;letter-spacing:-.085em;word-break:keep-all}.hero h1 strong{color:var(--green);font-weight:950}.hero p{font-size:17px;line-height:1.55;color:#485157;margin:16px 0 25px;font-weight:500}.search-form{height:56px;max-width:552px;display:flex;border:1px solid #d6dfdc;border-radius:32px;overflow:hidden;background:white;box-shadow:0 5px 16px #0d3e2410}.search-form:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #00b24720}.search-form input{min-width:0;flex:1;padding:0 22px;border:0;background:transparent;outline:none;font-size:15px;color:var(--ink)}.search-form input:focus-visible{outline:0}.search-form button{width:61px;color:white;background:var(--green);display:grid;place-items:center}.search-form button:hover{background:var(--green-dark)}.hero-art{height:280px;position:relative;isolation:isolate;display:grid;place-items:center}.book-stack{position:relative;width:275px;height:230px;transform:rotate(-18deg) skewY(-11deg);filter:drop-shadow(12px 20px 13px #154c3c2b)}.hero-book{position:absolute;width:251px;height:152px;border-radius:14px 16px 9px 7px;background:#078c4a;box-shadow:inset 0 0 0 2px #087943;left:8px;overflow:hidden}.hero-book:after{content:"";position:absolute;bottom:3px;left:12px;right:4px;height:39px;border-radius:2px 3px 5px 7px;background:repeating-linear-gradient(to bottom,#f9faf9 0 4px,#e4e9e6 5px 6px);border-top:2px solid #c6d3cd;box-shadow:inset 2px 0 5px #7c998f55}.hero-book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;background:#04743f}.hero-book.back{top:75px;left:15px;background:#167b58;transform:rotate(7deg);width:263px}.hero-book.back:before{background:#116b4c}.hero-book.topbook{top:15px;left:0;transform:rotate(-3deg);background:linear-gradient(135deg,#00b247,#009c4e 65%,#007c3d)}.hero-book .emblem{position:absolute;left:35px;right:0;top:10px;bottom:42px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-shadow:0 2px 2px #005b3920;font-style:italic;font-weight:950;font-size:60px;line-height:.95;letter-spacing:-.1em}.hero-book .emblem small{font-size:21px;color:#abe8c6;letter-spacing:.12em;margin-top:8px;font-style:normal}.spark{position:absolute;left:4%;top:19%;width:30px;height:4px;background:var(--green);transform:rotate(25deg);border-radius:5px}.spark:before,.spark:after{content:"";position:absolute;width:25px;height:4px;background:var(--green);border-radius:5px;top:-20px;left:4px;transform:rotate(40deg)}.spark:after{top:18px;left:-2px;transform:rotate(-40deg)}
+.home-content{padding-top:28px;padding-bottom:32px}.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.category{min-width:0;text-align:left;position:relative;min-height:130px;padding:17px 20px 18px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:white;transition:transform .15s,border-color .15s}.category:hover{transform:translateY(-3px);border-color:#91dfad}.category .cat-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;margin-bottom:9px;font-size:24px;background:#e5f6ec;color:#008b3d;line-height:1}.category:nth-child(2) .cat-icon{background:#e6effb;color:#335d9b}.category:nth-child(3) .cat-icon{background:#e9edf5;color:#263c65}.category:nth-child(4) .cat-icon{background:#e8f0ff;color:#315787}.category h3{font-size:20px;font-weight:850}.category p{color:var(--muted);font-size:13px;line-height:1.4;margin-top:5px;padding-right:20px}.cat-arrow{position:absolute;right:17px;bottom:18px;width:24px;height:24px;border-radius:50%;color:#fff;background:#82929e;display:grid;place-items:center;font-size:16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 15px}.section-head h2{font-size:25px;font-weight:900;letter-spacing:-.065em}.section-head button{font-size:14px;font-weight:700;white-space:nowrap}.section-head button:hover{color:var(--green-dark)}.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.book-card{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;transition:transform .15s,border-color .15s}.book-card:hover{transform:translateY(-3px);border-color:#a0dbb3}.cover-zone{height:172px;background:linear-gradient(145deg,#fafbfa,#f0f3f2);display:grid;place-items:center;padding:13px}.cover{position:relative;width:111px;height:146px;padding:13px 12px 13px 15px;border-radius:3px 5px 5px 3px;background:var(--cover,#00663d);box-shadow:6px 5px 8px #172e2c26,inset 5px 0 #0002;color:white;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden}.cover:after{content:"";position:absolute;bottom:0;right:0;width:70px;height:25px;transform:skewX(-24deg) translateX(7px);background:#ffffff25}.cover small{font-size:9px;font-weight:650;line-height:1.2;color:#ffffffca;letter-spacing:0}.cover b{font-size:14px;line-height:1.25;letter-spacing:-.06em;word-break:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.cover .cover-foot{font-size:9px;font-weight:750;letter-spacing:.04em}.book-info{padding:13px 15px 16px;flex:1;display:flex;flex-direction:column;gap:6px}.book-meta{font-size:11px;color:var(--muted);font-weight:650}.book-name{font-size:15px;line-height:1.45;font-weight:740;min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}.book-price{font-size:14px;color:var(--green-dark);font-weight:850;margin-top:auto}.book-price small{color:var(--muted);font-size:12px;font-weight:600}.benefits{margin-top:27px;padding:17px 24px;border-radius:18px;background:#eaf7ef;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;align-items:center}.benefit{display:flex;justify-content:center;align-items:center;gap:12px;border-right:1px solid #b9dcc7;padding:2px 14px}.benefit i{font-size:25px;color:var(--green);font-style:normal}.benefit b{display:block;font-size:14px}.benefit small{font-size:12px;color:#4e6156}.primary,.dark,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;padding:13px 21px;font-weight:800;font-size:14px}.primary{background:var(--green);color:white}.primary:hover{background:var(--green-dark)}.dark{background:#171a1d;color:white;border-radius:100px;margin-left:22px;white-space:nowrap}.secondary{border:1px solid var(--line);background:white}.secondary:hover{border-color:var(--green)}.page{padding-top:34px;padding-bottom:48px;min-height:65vh}.page-title{font-size:29px;font-weight:900;margin-bottom:6px}.page-sub{font-size:14px;color:var(--muted);margin-bottom:24px}.filters{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:24px}.filter-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 0}.filter-row+ .filter-row{border-top:1px solid #f0f2f1}.filter-label{width:82px;flex:none;font-weight:750;font-size:13px}.filter-btn{border:1px solid var(--line);padding:8px 12px;font-size:13px;border-radius:100px;font-weight:600}.filter-btn:hover{border-color:var(--green)}.filter-btn.active{background:#e6f7ed;border-color:#b5e3c8;color:#007b35;font-weight:800}.results-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-size:14px;color:var(--muted)}.results-head b{color:var(--green-dark)}.empty{grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed #d4dcd8;border-radius:15px;background:#f9fbfa;color:var(--muted);font-size:14px}.panel{max-width:800px;padding:24px;border:1px solid var(--line);border-radius:18px;background:white;box-shadow:var(--shadow)}.panel p{line-height:1.6;color:var(--muted);font-size:14px}.panel h2{font-size:19px;margin-bottom:12px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.step{padding:16px;background:var(--bg);border-radius:12px;font-size:14px;font-weight:750;text-align:center}.step span{display:block;color:var(--green-dark);margin-bottom:8px;font-size:23px}.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bottom-nav{display:none}.modal{position:fixed;inset:0;z-index:100;background:#15201d80;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.modal-box{width:min(100%,840px);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:28px;position:relative;box-shadow:0 25px 80px #0003}.close{position:absolute;top:16px;right:16px;font-size:29px;line-height:1;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--muted)}.close:hover{color:var(--ink)}.detail-grid{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:start}.detail-cover{padding:20px;min-height:260px;background:var(--bg);display:grid;place-items:center;border-radius:15px}.detail-cover .cover{width:145px;height:195px}.detail-cover .cover b{font-size:21px}.detail-title{font-size:23px;line-height:1.4;font-weight:850;margin:7px 34px 14px 0;word-break:keep-all}.grade-row{display:flex;gap:8px;margin:14px 0}.grade-row button{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:750}.grade-row button.active{color:var(--green-dark);background:#e7f7ed;border-color:var(--green)}.order-placeholder{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px;margin:12px 0;color:var(--muted)}.order-placeholder b{display:block;color:var(--ink);margin-bottom:8px}.notice{border-radius:12px;background:#f1f8f4;padding:14px;font-size:13px;line-height:1.6;color:#44624f;margin-top:14px}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1b2420;color:white;padding:13px 20px;border-radius:13px;font-size:14px;z-index:200;max-width:90vw;box-shadow:var(--shadow);text-align:center}.auth-form{display:grid;gap:12px;margin-top:18px}.auth-form input{padding:13px;border:1px solid var(--line);border-radius:10px;width:100%}.auth-actions{display:flex;gap:10px}.auth-actions button{flex:1}.auth-msg{min-height:22px;color:#a34a3f;font-size:13px;line-height:1.45}
+@media(max-width:1000px){.topbar{gap:28px}.nav{gap:18px}.wrap{padding-left:24px;padding-right:24px}.hero-inner{min-height:310px}.hero-art{transform:scale(.9)}.category{padding:15px}.category p{font-size:11px}.book-name{font-size:14px}.benefit{padding:0 8px;gap:8px}}
+@media(max-width:720px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.wrap{padding:0 18px}.topbar{height:66px;gap:10px}.logo b{font-size:24px}.logo small{font-size:9px;margin-top:4px}.nav,.topright .my-btn,.app-search{display:none!important}.topright{gap:10px}.hamburger{display:flex;align-items:center;justify-content:center}.mobile-menu.open{display:flex;position:absolute;top:66px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:15px 20px;gap:18px;justify-content:space-between;font-size:14px;font-weight:750;box-shadow:var(--shadow)}.hero:after{right:-330px;bottom:-345px}.hero-inner{display:block;min-height:auto;padding-top:25px;padding-bottom:24px}.hero h1{font-size:clamp(26px,6.9vw,35px);line-height:1.24;letter-spacing:-.08em}.hero p{font-size:13px;line-height:1.5;margin:12px 0 18px}.hero-art{display:none}.search-form{height:47px;max-width:none}.search-form input{padding:0 15px;font-size:13px}.search-form button{width:49px}.home-content{padding-top:18px;padding-bottom:22px}.categories{gap:8px}.category{padding:11px 3px 12px;min-height:83px;display:flex;flex-direction:column;align-items:center;border-radius:12px;text-align:center}.category .cat-icon{width:33px;height:33px;font-size:21px;margin-bottom:5px}.category h3{font-size:13px;letter-spacing:-.055em}.category p,.cat-arrow{display:none}.section-head{margin:24px 0 10px}.section-head h2{font-size:21px}.section-head button{font-size:12px}.book-grid{grid-template-columns:1fr;gap:8px}.book-card{flex-direction:row;align-items:center;min-height:96px;border-radius:12px;padding:8px;box-shadow:0 2px 8px #152f2607}.cover-zone{width:81px;height:86px;padding:6px;flex:none;border-radius:8px}.cover{width:55px;height:73px;padding:6px 6px 6px 8px}.cover b{font-size:8px;line-height:1.2;-webkit-line-clamp:4}.cover small,.cover .cover-foot{font-size:6px}.cover:after{height:10px;width:30px}.book-info{padding:5px 10px;gap:4px;min-width:0;width:100%}.book-meta{font-size:10px}.book-name{font-size:14px;min-height:0;-webkit-line-clamp:2}.book-price{font-size:12px;margin-top:3px}.book-price small{font-size:11px}.benefits{margin-top:21px;padding:15px 10px;grid-template-columns:repeat(3,1fr);border-radius:14px;gap:10px 0}.benefit{flex-direction:column;gap:3px;text-align:center;padding:0 5px}.benefit:nth-child(3){border-right:0}.benefit i{font-size:18px}.benefit b{font-size:12px}.benefit small{font-size:10px}.benefits .dark{grid-column:1/-1;margin:0;border-radius:11px;padding:11px}.bottom-nav{display:grid;position:fixed;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);z-index:30}.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;color:#525b61}.bottom-nav button.active{color:var(--green-dark)}.bottom-nav .plus{background:var(--green);color:white;width:31px;height:31px;font-size:23px;line-height:31px;border-radius:50%;margin-top:-5px}.bottom-nav .search-icon{width:18px;height:18px}.page{padding-top:23px;padding-bottom:30px}.page-title{font-size:25px}.page-sub{font-size:13px}.filters{padding:12px}.filter-label{width:100%;margin-bottom:3px}.filter-btn{font-size:12px;padding:7px 10px}.steps{grid-template-columns:repeat(2,1fr)}.modal{padding:12px}.modal-box{padding:20px;max-height:88vh;border-radius:16px}.detail-grid{grid-template-columns:1fr;gap:16px}.detail-cover{min-height:145px;padding:12px}.detail-cover .cover{width:90px;height:120px}.detail-cover .cover b{font-size:14px}.detail-title{font-size:20px;margin-right:0}.toast{bottom:88px}.footer{padding:20px 0}.preview-note{font-size:11px}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8F9F6]">
-
-  <!-- ==================== 1. HOME ULTRA-MINIMAL HEADER ==================== -->
-  <header id="header-home" class="sticky top-0 z-40 bg-[#F8F9F6]/95 backdrop-blur border-b border-gray-200/80">
-    <div class="max-w-[1320px] mx-auto px-8 h-[80px] flex items-center justify-between">
-      <!-- Left: 큐피북스 Wordmark -->
-      <button onclick="navigate('home')" class="flex flex-col items-start text-left focus:outline-none group cursor-pointer">
-        <div class="text-[28px] font-extrabold tracking-tight leading-none">
-          <span class="text-[#111111]">큐</span><span class="text-[#00B247] group-hover:text-[#00963C] transition-colors">피</span><span class="text-[#111111]">북스</span>
-        </div>
-        <span class="text-[11px] font-medium text-gray-500 tracking-tight mt-1">가장 빠른 수험서 거래소</span>
-      </button>
-
-      <!-- Far Right: ONLY 마이페이지 -->
-      <button onclick="navigate('mypage')" class="px-5 py-2.5 rounded-lg border-2 border-[#333333] bg-white text-[14px] font-bold text-[#111111] hover:border-[#00B247] hover:text-[#00B247] transition-colors cursor-pointer">
-        마이페이지
-      </button>
-    </div>
-  </header>
-
-  <!-- ==================== 2. APP HEADER (EXPLORE / SELL / MYPAGE) ==================== -->
-  <header id="header-app" class="hidden sticky top-0 z-40 bg-white border-b border-gray-200">
-    <div class="max-w-[1320px] mx-auto px-6 lg:px-8 h-[76px] flex items-center justify-between gap-6">
-      <!-- Left: Logo -->
-      <button onclick="navigate('home')" class="flex flex-col items-start text-left focus:outline-none group shrink-0 cursor-pointer">
-        <div class="text-[25px] font-extrabold tracking-tight leading-none">
-          <span class="text-[#111111]">큐</span><span class="text-[#00B247] group-hover:text-[#00963C] transition-colors">피</span><span class="text-[#111111]">북스</span>
-        </div>
-        <span class="text-[10px] font-medium text-gray-500 tracking-tight mt-0.5">가장 빠른 수험서 거래소</span>
-      </button>
-
-      <!-- Center: Wide Rounded Search Bar -->
-      <div class="flex-1 max-w-[540px] relative">
-        <input
-          id="appSearchInput"
-          type="text"
-          placeholder="수험서, 모의고사, 학원·강사명, 자격증 줄임말 검색"
-          oninput="handleSearch(this.value)"
-          class="w-full h-[44px] pl-5 pr-11 rounded-full bg-[#F8F9F6] border border-gray-300 text-sm text-[#111111] placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#00B247] transition-colors"
-        />
-        <svg class="w-4 h-4 text-gray-500 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-        </svg>
+<body>
+<header class="top">
+<div class="wrap topbar">
+<button class="logo" onclick="navigate('home')" aria-label="큐피북스 홈"><b><span>큐피</span>북스</b><small>가장 빠른 수험서 거래소</small></button>
+<nav class="nav" aria-label="메인 메뉴"><button data-page="explore" onclick="openCategory('전체')">교재 탐색</button><button data-page="sell" onclick="navigate('sell')">판매하기</button><button data-page="guide" onclick="navigate('guide')">거래 안내</button></nav>
+<div class="app-search" id="appSearch"><input id="appSearchInput" placeholder="교재명, 학원·강사명 검색" aria-label="교재 검색" oninput="handleSearch(this.value)"><i class="search-icon"></i></div>
+<div class="topright"><button class="icon-button" onclick="focusSearch()" aria-label="검색"><i class="search-icon"></i></button><button class="my-btn" onclick="navigate('mypage')">마이페이지</button><button class="icon-button hamburger" onclick="toggleMenu()" aria-label="메뉴"><i></i><i></i><i></i></button></div>
+</div>
+<nav class="mobile-menu" id="mobileMenu"><button onclick="openCategory('전체')">교재 탐색</button><button onclick="navigate('sell')">판매하기</button><button onclick="navigate('guide')">거래 안내</button><button onclick="navigate('mypage')">마이페이지</button></nav>
+</header>
+<div id="previewNote" class="preview-note hidden">로컬 미리보기 · 예시 교재 4권 · 실제 거래 및 결제는 연결되지 않았습니다</div>
+<main>
+<section id="view-home">
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>필요한 교재를<br><strong>가장 빠르게</strong> 거래하세요.</h1>
+        <p>수능 · 공무원 · 국가고시 · 자격증까지<br>큐피북스에서 더 스마트하게!</p>
+        <form class="search-form" onsubmit="event.preventDefault();homeSearch()"><input id="homeSearchInput" placeholder="수험서, 모의고사, 학원·강사명 검색" aria-label="수험서 검색"><button aria-label="검색" type="submit"><i class="search-icon"></i></button></form>
       </div>
-
-      <!-- Right: 탐색, 판매등록, 마이페이지 -->
-      <nav class="flex items-center gap-2 shrink-0">
-        <button onclick="navigate('explore')" class="px-3.5 py-2 rounded-lg text-sm font-bold text-[#111111] hover:text-[#00B247] transition-colors cursor-pointer">
-          탐색
-        </button>
-        <button onclick="navigate('sell')" class="px-4 py-2 rounded-lg bg-[#00B247] hover:bg-[#00963C] text-white text-sm font-bold transition-colors cursor-pointer">
-          판매등록
-        </button>
-        <button onclick="navigate('mypage')" class="px-4 py-2 rounded-lg border-2 border-[#333333] bg-white text-[#111111] hover:border-[#00B247] hover:text-[#00B247] text-sm font-bold transition-colors cursor-pointer">
-          마이페이지
-        </button>
-      </nav>
-    </div>
-  </header>
-
-  <main class="flex-1 w-full">
-
-    <!-- ==================== VIEW 1: HOME (4-CARD SKETCH LAYOUT) ==================== -->
-    <section id="view-home" class="max-w-[1320px] mx-auto px-8 py-14 flex items-center justify-center min-h-[calc(100vh-81px)]">
-      <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
-        <!-- 1. 자격증 -->
-        <button onclick="openCategory('자격증')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
-          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
-            자격증
-          </h2>
-          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
-            기사 · 공인중개사 · 한능검
-          </p>
-        </button>
-
-        <!-- 2. 국가고시 -->
-        <button onclick="openCategory('국가고시')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
-          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
-            국가고시
-          </h2>
-          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
-            변호사 · CPA · 세무사
-          </p>
-        </button>
-
-        <!-- 3. 공무원 -->
-        <button onclick="openCategory('공무원')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
-          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
-            공무원
-          </h2>
-          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
-            5급 · 7급 · 9급 · 경찰
-          </p>
-        </button>
-
-        <!-- 4. 수능 -->
-        <button onclick="openCategory('수능')" class="sketch-card w-full rounded-md px-8 pt-24 pb-10 flex flex-col items-center justify-between text-center cursor-pointer group">
-          <h2 class="text-[28px] font-extrabold text-[#111111] tracking-tight group-hover:text-[#00B247] transition-colors">
-            수능
-          </h2>
-          <p class="text-[13px] font-medium text-gray-400 tracking-tight">
-            국어 · 수학 · 영어 · 탐구
-          </p>
-        </button>
-
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: EXPLORE VIEW ==================== -->
-    <section id="view-explore" class="hidden max-w-[1320px] mx-auto px-6 lg:px-8 py-8">
-      <!-- 1st-level Main Category Tabs -->
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
-        <div class="flex flex-wrap items-center gap-2" id="categoryPills"></div>
-        <div class="text-sm font-semibold text-gray-500">
-          검색 결과 <span id="exploreCount" class="text-[#00B247] font-extrabold">0</span>권
-        </div>
-      </div>
-
-      <!-- 1st-level Sub-category Pills (Dynamic) -->
-      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-4">
-        <div class="flex items-center gap-3 flex-wrap">
-          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">세부 과목</span>
-          <div class="flex flex-wrap items-center gap-2" id="subCategoryTabs"></div>
-        </div>
-      </div>
-
-      <!-- 2nd-level Filters (NO condition grade filter) -->
-      <div class="bg-white rounded-lg border border-gray-200 p-4 mb-6 space-y-3">
-        <!-- 연도 체제 -->
-        <div class="flex items-center gap-3 flex-wrap">
-          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">연도 체제</span>
-          <div class="flex flex-wrap items-center gap-2" id="yearFilterRow"></div>
-        </div>
-        <!-- 교재 유형 (N제) -->
-        <div class="flex items-center gap-3 flex-wrap pt-2.5 border-t border-gray-100">
-          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">교재 유형</span>
-          <div class="flex flex-wrap items-center gap-2" id="typeFilterRow"></div>
-        </div>
-        <!-- 학원 (Independent filter, dynamic per category) -->
-        <div class="flex items-center gap-3 flex-wrap pt-2.5 border-t border-gray-100">
-          <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">학원</span>
-          <div class="flex flex-wrap items-center gap-2" id="academyFilterRow"></div>
-        </div>
-        <!-- 강사 (Independent filter, dynamic per category) -->
-        <div class="flex items-center justify-between gap-3 flex-wrap pt-2.5 border-t border-gray-100">
-          <div class="flex items-center gap-3 flex-wrap">
-            <span class="text-xs font-extrabold text-[#111111] shrink-0 w-20">강사</span>
-            <div class="flex flex-wrap items-center gap-2" id="instructorFilterRow"></div>
-          </div>
-          <button onclick="resetFilters()" class="text-xs font-bold text-gray-500 hover:text-[#111111] underline underline-offset-2 cursor-pointer">
-            필터 초기화
-          </button>
-        </div>
-      </div>
-
-      <!-- Certificate Alias Match Banner -->
-      <div id="aliasMatchBanner" class="hidden mb-6 px-4 py-3 rounded-lg bg-[#E6F7EE] border border-[#00B247]/40 text-sm text-[#111111] flex items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#00B247] text-white text-xs font-extrabold">✓</span>
-          <span id="aliasMatchText" class="font-semibold"></span>
-        </div>
-        <button onclick="clearSearch()" class="text-xs font-bold text-[#00963C] hover:underline shrink-0 cursor-pointer">검색어 지우기</button>
-      </div>
-
-      <!-- 4-Column Textbook Grid -->
-      <div id="exploreGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </section>
-
-    <!-- ==================== VIEW 3: SELL REGISTRATION VIEW ==================== -->
-    <section id="view-sell" class="hidden max-w-[820px] mx-auto px-6 py-10">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h2 class="text-2xl font-extrabold text-[#111111] tracking-tight">판매 호가 등록</h2>
-          <p class="text-sm text-gray-500 mt-1">등록한 수험서는 탐색 카탈로그와 실시간 호가창에 즉시 노출됩니다.</p>
-        </div>
-        <button onclick="navigate('explore')" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:border-[#111111] cursor-pointer">
-          탐색으로
-        </button>
-      </div>
-
-      <form onsubmit="submitSellListing(event)" class="bg-white rounded-lg border-2 border-[#333333] p-8 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">대분류 *</label>
-            <select id="sellCategory" required onchange="updateSellDropdowns()" class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
-              <option value="자격증">자격증</option>
-              <option value="국가고시">국가고시</option>
-              <option value="공무원">공무원</option>
-              <option value="수능">수능</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">세부 과목 / 종목 *</label>
-            <select id="sellSubCategory" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">학원 / 출판사 *</label>
-            <select id="sellAcademy" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">강사 / 저자 *</label>
-            <select id="sellInstructor" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]"></select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#111111] mb-1.5">수험서 / 모의고사명 *</label>
-          <input id="sellTitle" type="text" required placeholder="예: 2027 대비 시대인재 서바이벌 수학 실전모의고사" class="w-full h-11 px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">연도 체제 *</label>
-            <select id="sellYearTag" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
-              <option value="2027 대비">2027 대비</option>
-              <option value="2026 대비">2026 대비</option>
-              <option value="2025 이하">2025 이하</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">교재 유형 *</label>
-            <select id="sellTypeTag" required class="w-full h-11 px-3 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#00B247]">
-              <option value="기출">기출</option>
-              <option value="실모·모의고사">실모·모의고사</option>
-              <option value="N제">N제</option>
-              <option value="개념서">개념서</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#111111] mb-1.5">판매 희망가 (원) *</label>
-            <input id="sellPrice" type="number" min="1000" step="500" required placeholder="예: 28000" class="w-full h-11 px-3.5 rounded-lg border border-gray-300 text-sm font-bold focus:outline-none focus:border-[#00B247]" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-[#111111] mb-1.5">참고 메모 (선택)</label>
-          <textarea id="sellNote" rows="2" placeholder="예: 미기입 새상품급, 해설지 포함, 사진 검수 완료" class="w-full p-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]"></textarea>
-        </div>
-
-        <div class="p-4 rounded-lg bg-[#F8F9F6] border border-gray-200 text-xs text-gray-600 leading-relaxed">
-          <div class="font-bold text-[#111111] mb-1">직배송 · 사진 검수 · 미발송 페널티 정책</div>
-          체결 후 48시간 내 미발송 또는 등록 사진과 실제 교재가 다를 경우 거래 취소 및 페널티가 부과됩니다.
-        </div>
-
-        <button type="submit" class="w-full h-12 rounded-lg bg-[#00B247] hover:bg-[#00963C] text-white text-sm font-extrabold transition-colors cursor-pointer">
-          판매 등록하고 탐색 목록에 게시하기
-        </button>
-      </form>
-    </section>
-
-    <!-- ==================== VIEW 4: MY PAGE VIEW ==================== -->
-    <section id="view-mypage" class="hidden max-w-[1120px] mx-auto px-6 lg:px-8 py-10">
-      <div class="flex items-center justify-between mb-8">
-        <div>
-          <h2 class="text-2xl font-extrabold text-[#111111] tracking-tight">마이페이지</h2>
-          <p class="text-sm text-gray-500 mt-1">익명 호가 거래 내역 및 직배송 · 페널티 상태 관리</p>
-        </div>
-        <button onclick="navigate('explore')" class="px-4 py-2 rounded-lg border border-gray-300 bg-white text-xs font-bold text-gray-700 hover:border-[#111111] cursor-pointer">
-          탐색으로 돌아가기
-        </button>
-      </div>
-
-      <!-- Profile Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div class="p-5 rounded-lg border-2 border-[#333333] bg-white">
-          <div class="text-xs font-semibold text-gray-500 mb-1">회원 상태</div>
-          <div class="text-xl font-extrabold text-[#111111]">익명 인증회원</div>
-        </div>
-        <div class="p-5 rounded-lg border border-gray-200 bg-white">
-          <div class="text-xs font-semibold text-gray-500 mb-1">체결·거래 내역</div>
-          <div class="text-xl font-extrabold text-[#111111]" id="statTradesCount">0건</div>
-        </div>
-        <div class="p-5 rounded-lg border border-gray-200 bg-white">
-          <div class="text-xs font-semibold text-gray-500 mb-1">판매 등록 내역</div>
-          <div class="text-xl font-extrabold text-[#111111]" id="statListingsCount">0건</div>
-        </div>
-        <div class="p-5 rounded-lg border border-gray-200 bg-white">
-          <div class="text-xs font-semibold text-gray-500 mb-1">페널티 상태</div>
-          <div class="text-lg font-extrabold text-[#00B247]">페널티 없음 · 정상</div>
-        </div>
-      </div>
-
-      <!-- Tabs -->
-      <div class="flex items-center gap-1 border-b border-gray-200 mb-6">
-        <button onclick="setMypageTab('trades')" id="mpTabTrades" class="px-5 py-3 text-sm font-bold border-b-2 border-[#111111] text-[#111111] cursor-pointer">
-          체결·거래 내역
-        </button>
-        <button onclick="setMypageTab('listings')" id="mpTabListings" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-[#111111] cursor-pointer">
-          판매 등록 내역
-        </button>
-      </div>
-
-      <!-- Trades Table -->
-      <div id="mpPanelTrades" class="bg-white rounded-lg border border-gray-200 overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm min-w-[640px]">
-          <thead>
-            <tr class="bg-[#F8F9F6] border-b border-gray-200 text-xs font-bold text-gray-500">
-              <th class="py-3.5 px-5">교재명</th>
-              <th class="py-3.5 px-4">구분</th>
-              <th class="py-3.5 px-4">체결/입찰가</th>
-              <th class="py-3.5 px-4">일시</th>
-              <th class="py-3.5 px-5 text-right">상태</th>
-            </tr>
-          </thead>
-          <tbody id="tradesTableBody" class="divide-y divide-gray-100"></tbody>
-        </table>
-      </div>
-
-      <!-- Listings Table -->
-      <div id="mpPanelListings" class="hidden bg-white rounded-lg border border-gray-200 overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm min-w-[640px]">
-          <thead>
-            <tr class="bg-[#F8F9F6] border-b border-gray-200 text-xs font-bold text-gray-500">
-              <th class="py-3.5 px-5">교재명</th>
-              <th class="py-3.5 px-4">카테고리 · 연도</th>
-              <th class="py-3.5 px-4">판매 희망가</th>
-              <th class="py-3.5 px-4">등록일</th>
-              <th class="py-3.5 px-5 text-right">상태</th>
-            </tr>
-          </thead>
-          <tbody id="listingsTableBody" class="divide-y divide-gray-100"></tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== ORDERBOOK MODAL ==================== -->
-  <div id="orderbookModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 sm:p-6" onclick="if(event.target === this) closeOrderbook()">
-    <div class="modal-animate bg-white w-full max-w-[960px] max-h-[90vh] overflow-y-auto rounded-lg border-2 border-[#333333] p-6 sm:p-8 relative">
-      <button onclick="closeOrderbook()" class="absolute top-5 right-5 w-9 h-9 rounded-md border border-gray-300 hover:border-[#111111] flex items-center justify-center text-gray-600 cursor-pointer" aria-label="닫기">
-        ✕
-      </button>
-      <div id="orderbookModalContent" class="grid grid-cols-1 md:grid-cols-12 gap-8"></div>
+      <div class="hero-art" aria-hidden="true"><div class="spark"></div><div class="book-stack"><div class="hero-book back"></div><div class="hero-book topbook"><div class="emblem">QP<small>BOOKS</small></div></div></div></div>
     </div>
   </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-lg bg-[#111111] text-white text-sm font-bold shadow-lg flex items-center gap-2 toast-animate">
-    <span class="w-2 h-2 rounded-full bg-[#00B247]"></span>
-    <span id="toastMessage">처리되었습니다.</span>
+  <div class="wrap home-content">
+    <div class="categories">
+      <button onclick="openCategory('자격증')" class="category"><span class="cat-icon" aria-hidden="true">🪪</span><h3>자격증</h3><p>기사 · 공인중개사 · 한능검</p><span class="cat-arrow">↗</span></button>
+      <button onclick="openCategory('국가고시')" class="category"><span class="cat-icon" aria-hidden="true">🏛️</span><h3>국가고시</h3><p>변호사 · CPA · 세무사</p><span class="cat-arrow">↗</span></button>
+      <button onclick="openCategory('공무원')" class="category"><span class="cat-icon" aria-hidden="true">🛡️</span><h3>공무원</h3><p>9급 · 7급 · 경찰 · 소방</p><span class="cat-arrow">↗</span></button>
+      <button onclick="openCategory('수능')" class="category"><span class="cat-icon" aria-hidden="true">🎓</span><h3>수능</h3><p>국어 · 수학 · 영어 · 탐구</p><span class="cat-arrow">↗</span></button>
+    </div>
+    <div class="section-head"><h2>등록 교재</h2><button onclick="openCategory('전체')">더보기　›</button></div>
+    <div id="homeGrid" class="book-grid" aria-live="polite"><div class="empty">교재 정보를 불러오는 중입니다.</div></div>
+    <div class="benefits"><div class="benefit"><i>✓</i><div><b>QP 직접 검수</b><small>S · A · B 등급</small></div></div><div class="benefit"><i>▣</i><div><b>고정 배송비</b><small>3,500원</small></div></div><div class="benefit"><i>↗</i><div><b>호가 거래</b><small>희망 가격 등록</small></div></div><button class="dark" onclick="navigate('sell')">판매하기 <span>›</span></button></div>
   </div>
-
-  <!-- ==================== SCRIPT ==================== -->
-  <script>
+</section>
+<section id="view-explore" class="wrap page hidden"><h1 class="page-title">교재 탐색</h1><p class="page-sub">원하는 수험서를 검색하고 교재별 거래 정보를 확인하세요.</p>
+<form class="search-form" onsubmit="event.preventDefault();handleSearch(document.getElementById('exploreSearch').value)" style="margin-bottom:18px;max-width:650px"><input id="exploreSearch" placeholder="교재명, 학원·강사명, 자격증 줄임말 검색" aria-label="교재 탐색 검색" oninput="handleSearch(this.value)"><button aria-label="검색"><i class="search-icon"></i></button></form>
+<div class="filters" id="filters"></div><div class="results-head"><span>검색 결과 <b id="exploreCount">0</b>권</span><button onclick="resetFilters()">필터 초기화</button></div><div class="book-grid" id="exploreGrid"></div></section>
+<section id="view-sell" class="wrap page hidden"><h1 class="page-title">판매하기</h1><p class="page-sub">판매할 교재를 선택하고 상태 등급을 확인하세요.</p><div class="panel"><h2>판매할 교재 선택</h2><p>등록 교재를 검색한 뒤 상세 화면에서 S·A·B 등급을 확인할 수 있어요. 판매 호가 등록은 주문 시스템 연동 후 제공됩니다.</p><button class="primary" style="margin-top:20px" onclick="openCategory('전체')">교재 찾기　›</button><div class="notice">판매자와 구매자 간 직배송은 진행하지 않습니다. 모든 교재는 QP에 입고하여 검수한 뒤 출고됩니다.</div></div></section>
+<section id="view-guide" class="wrap page hidden"><h1 class="page-title">거래 안내</h1><p class="page-sub">모든 교재는 QP 오피스를 거쳐 거래됩니다.</p><div class="panel"><h2>거래 과정</h2><div class="steps"><div class="step"><span>1</span>호가 등록 및 매칭</div><div class="step"><span>2</span>QP로 교재 발송</div><div class="step"><span>3</span>QP 입고·검수</div><div class="step"><span>4</span>구매자에게 출고</div></div><h2>상태 등급</h2><p>S · A · B 등급은 필기 상태와 훼손 정도에 따라 구분됩니다. 세부 검수 기준은 확정 후 안내할 예정입니다.</p><div class="notice">고정 배송비 3,500원 · 판매자와 구매자 간 직배송 불가</div></div></section>
+<section id="view-mypage" class="wrap page hidden"><h1 class="page-title">마이페이지</h1><p class="page-sub">회원 정보와 구매·판매 내역을 관리하세요.</p><div class="panel"><h2 id="memberName">로그인이 필요합니다</h2><p id="memberDetail">로그인 또는 회원가입을 해 주세요.</p><button class="primary" id="memberAction" onclick="openAuthModal()" style="margin-top:18px">로그인 / 회원가입</button><div class="notice">구매·판매 내역은 주문 시스템 연결 이후 표시됩니다.</div></div></section>
+</main>
+<footer class="footer"><div class="wrap"><b>QP-BOOKS · 큐피북스</b><span>가장 빠른 수험서 거래소</span></div></footer>
+<nav class="bottom-nav" aria-label="모바일 메뉴"><button data-page="home" class="active" onclick="navigate('home')"><i class="home-icon"></i>홈</button><button data-page="explore" onclick="openCategory('전체')"><i class="search-icon"></i>탐색</button><button data-page="sell" onclick="navigate('sell')"><i class="plus">+</i>판매하기</button><button data-page="mypage" onclick="navigate('mypage')"><i class="person-icon"></i>마이페이지</button></nav>
+<div id="orderbookModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="교재 상세" onclick="if(event.target===this)closeOrderbook()"><div class="modal-box"><button class="close" aria-label="닫기" onclick="closeOrderbook()">×</button><div id="orderbookModalContent"></div></div></div>
+<div id="qpAuthModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="회원 인증" onclick="if(event.target===this)closeAuthModal()"><div class="modal-box" style="max-width:430px"><button class="close" onclick="closeAuthModal()" aria-label="닫기">×</button><h2>큐피북스 로그인</h2><div id="qpLoggedInBox" hidden><p id="qpUserInfo" style="margin:20px 0"></p><button class="secondary" id="qpLogoutBtn">로그아웃</button></div><form id="qpAuthForm" class="auth-form" ><input id="qpEmail" type="email" placeholder="이메일" aria-label="이메일" autocomplete="email" required><input id="qpPassword" type="password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" autocomplete="current-password" minlength="6" required><input id="qpNickname" type="text" placeholder="닉네임 (회원가입 시)" aria-label="닉네임" autocomplete="nickname"><div class="auth-actions"><button id="qpLoginBtn" type="submit" class="dark" style="border-radius:11px;margin:0">로그인</button><button id="qpSignupBtn" type="button" class="primary">회원가입</button></div></form><p id="qpAuthMsg" class="auth-msg" aria-live="polite"></p></div></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
     const MAIN_CATEGORIES = ['자격증', '국가고시', '공무원', '수능'];
 
     // 1st-level Sub-categories
@@ -462,34 +103,8 @@
       { keywords: ['전자계산기조직응용기사', '전자계산기기사'], target: '컴퓨터시스템기사', note: "구명칭 통합 매핑 → '컴퓨터시스템기사'" }
     ];
 
-    // Sample Textbook Dataset (each item has BOTH academy and instructor)
-   let books = [];
 
-async function hydrateBooksFromDB() {
-  if (typeof window.qpFetchBooks !== 'function') return;
-  try {
-    const rows = await window.qpFetchBooks();
-    if (!Array.isArray(rows) || rows.length === 0) return;
-
-    books = rows.map((r, idx) => ({
-      id: r.id ?? idx + 1,
-      title: r.title || '',
-      category: r.category || '수능',
-      subcategory: r.sub_category || '',
-      yearTag: r.year_tag ? `${r.year_tag} 대비` : '2027 대비',
-      typeTag: r.book_type || '기출',
-      academy: r.academy || '',
-      instructor: r.instructor || '',
-      aliases: Array.isArray(r.aliases) ? r.aliases : []
-    }));
-
-    if (typeof renderCatalog === 'function') renderCatalog();
-    if (typeof renderBooks === 'function') renderBooks();
-    if (typeof render === 'function') render();
-  } catch (e) {
-    console.error('hydrateBooksFromDB failed:', e);
-  }
-}
+/* Legacy prototype records retained for reference only; never presented as live transactions. */
     let tradeHistory = [
       { title: '2027 대비 시대인재 서바이벌 국어 실전모의고사', type: '즉시 구매', price: 32000, date: '2026.12.18 16:42', status: '직배송 준비중' },
       { title: '2026 시나공 정보처리기사 필기 기출문제집', type: '즉시 판매', price: 16500, date: '2026.12.12 11:28', status: '정산 완료' }
@@ -499,505 +114,54 @@ async function hydrateBooksFromDB() {
       { title: '2027 대비 공단기 9급 행정법총론 기출문제집', category: '공무원', yearTag: '2027 대비', price: 24000, date: '2026.12.18', status: '사진 검수중' }
     ];
 
-    // State
-    let selectedCategory = '자격증';
-    let selectedSubCategory = '전체';
-    let selectedYear = '전체';
-    let selectedType = '전체';
-    let selectedAcademy = '전체';
-    hydrateBooksFromDB();
-    let selectedInstructor = '전체';
-    let searchQuery = '';
-    let currentBookId = null;
-    let activeOrderTab = 'buy';
 
-    const formatKRW = (n) => Number(n).toLocaleString('ko-KR') + '원';
-
-    function navigate(view) {
-      const isHome = view === 'home';
-      document.getElementById('header-home').classList.toggle('hidden', !isHome);
-      document.getElementById('header-app').classList.toggle('hidden', isHome);
-      ['home', 'explore', 'sell', 'mypage'].forEach(v => {
-        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
-      });
-      if (view === 'explore') renderExplore();
-      if (view === 'sell') updateSellDropdowns();
-      if (view === 'mypage') renderMypage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function openCategory(cat) {
-      selectedCategory = cat;
-      selectedSubCategory = '전체';
-      selectedYear = '전체';
-      selectedType = '전체';
-      selectedAcademy = '전체';
-      selectedInstructor = '전체';
-      searchQuery = '';
-      document.getElementById('appSearchInput').value = '';
-      navigate('explore');
-    }
-
-    function selectMainCategory(cat) {
-      selectedCategory = cat;
-      selectedSubCategory = '전체';
-      selectedAcademy = '전체';
-      selectedInstructor = '전체';
-      renderExplore();
-    }
-
-    function handleSearch(val) {
-      searchQuery = val.trim();
-      if (document.getElementById('view-explore').classList.contains('hidden')) {
-        navigate('explore');
-      } else {
-        renderExplore();
-      }
-    }
-
-    function clearSearch() {
-      searchQuery = '';
-      document.getElementById('appSearchInput').value = '';
-      renderExplore();
-    }
-
-    function resetFilters() {
-      selectedSubCategory = '전체';
-      selectedYear = '전체';
-      selectedType = '전체';
-      selectedAcademy = '전체';
-      selectedInstructor = '전체';
-      searchQuery = '';
-      document.getElementById('appSearchInput').value = '';
-      renderExplore();
-    }
-
-    function renderExplore() {
-      // Main Category Tabs
-      document.getElementById('categoryPills').innerHTML = MAIN_CATEGORIES.map(c => `
-        <button onclick="selectMainCategory('${c}')"
-          class="px-4 py-2 rounded-lg text-sm font-bold border transition-colors cursor-pointer ${
-            selectedCategory === c
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white text-gray-700 border-gray-300 hover:border-[#00B247] hover:text-[#00B247]'
-          }">
-          ${c}
-        </button>
-      `).join('');
-
-      // Sub-category Tabs
-      const subs = SUB_CATEGORIES[selectedCategory] || ['전체'];
-      document.getElementById('subCategoryTabs').innerHTML = subs.map(s => `
-        <button onclick="selectedSubCategory='${s}'; renderExplore();"
-          class="px-3 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer ${
-            selectedSubCategory === s
-              ? 'bg-[#00B247] text-white'
-              : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-          }">
-          ${s}
-        </button>
-      `).join('');
-
-      // Year Filter
-      document.getElementById('yearFilterRow').innerHTML = YEAR_TAGS.map(y => `
-        <button onclick="selectedYear='${y}'; renderExplore();"
-          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
-            selectedYear === y
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
-          }">
-          ${y}
-        </button>
-      `).join('');
-
-      // Type Filter (N제)
-      document.getElementById('typeFilterRow').innerHTML = TYPE_TAGS.map(t => `
-        <button onclick="selectedType='${t}'; renderExplore();"
-          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
-            selectedType === t
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
-          }">
-          ${t}
-        </button>
-      `).join('');
-
-      // Independent Academy Filter (dynamic per selected main category)
-      const academies = ACADEMIES_BY_CATEGORY[selectedCategory] || ['전체'];
-      document.getElementById('academyFilterRow').innerHTML = academies.map(a => `
-        <button onclick="selectedAcademy='${a}'; renderExplore();"
-          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
-            selectedAcademy === a
-              ? 'bg-[#111111] text-white border-[#111111]'
-              : 'bg-white text-gray-600 border-gray-300 hover:border-[#111111]'
-          }">
-          ${a}
-        </button>
-      `).join('');
-
-      // Independent Instructor Filter (dynamic per selected main category)
-      const instructors = INSTRUCTORS_BY_CATEGORY[selectedCategory] || ['전체'];
-      document.getElementById('instructorFilterRow').innerHTML = instructors.map(i => `
-        <button onclick="selectedInstructor='${i}'; renderExplore();"
-          class="px-3 py-1 rounded-md text-xs font-bold border transition-colors cursor-pointer ${
-            selectedInstructor === i
-              ? 'bg-[#00B247] text-white border-[#00B247]'
-              : 'bg-white text-gray-600 border-gray-300 hover:border-[#00B247] hover:text-[#00B247]'
-          }">
-          ${i}
-        </button>
-      `).join('');
-
-      // Search + Certificate Alias Mapping
-      const q = searchQuery.toLowerCase();
-      let aliasMatch = null;
-      let effectiveQuery = q;
-      if (q) {
-        aliasMatch = ALIAS_RULES.find(r => r.keywords.some(k => k.toLowerCase() === q || (q.length >= 2 && k.toLowerCase().includes(q))));
-        if (aliasMatch) effectiveQuery = aliasMatch.target.toLowerCase();
-      }
-
-      const aliasBanner = document.getElementById('aliasMatchBanner');
-      if (aliasMatch) {
-        document.getElementById('aliasMatchText').textContent = aliasMatch.note;
-        aliasBanner.classList.remove('hidden');
-      } else {
-        aliasBanner.classList.add('hidden');
-      }
-
-      const filtered = BOOKS.filter(b => {
-        if (q && aliasMatch) {
-          return b.subCategory.toLowerCase().includes(effectiveQuery) || b.title.toLowerCase().includes(effectiveQuery);
-        }
-        const matchCat = b.category === selectedCategory;
-        const matchSub = selectedSubCategory === '전체' || b.subCategory === selectedSubCategory;
-        const matchYear = selectedYear === '전체' || b.yearTag === selectedYear;
-        const matchType = selectedType === '전체' || b.typeTag === selectedType;
-        const matchAcademy = selectedAcademy === '전체' || b.academy === selectedAcademy;
-        const matchInstructor = selectedInstructor === '전체' || b.instructor === selectedInstructor;
-        const matchSearch = !q ||
-          b.title.toLowerCase().includes(q) ||
-          b.subCategory.toLowerCase().includes(q) ||
-          b.academy.toLowerCase().includes(q) ||
-          b.instructor.toLowerCase().includes(q);
-        return matchCat && matchSub && matchYear && matchType && matchAcademy && matchInstructor && matchSearch;
-      });
-
-      document.getElementById('exploreCount').textContent = filtered.length;
-      const grid = document.getElementById('exploreGrid');
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-20 text-center border border-gray-200 rounded-lg bg-white">
-            <p class="text-base font-bold text-[#111111] mb-1">일치하는 수험서가 없습니다.</p>
-            <p class="text-xs text-gray-500">학원·강사 필터를 조정하거나 자격증 줄임말(정처기, 산안기, 컴활, 한능검)로 검색해 보세요.</p>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(b => `
-        <button onclick="openOrderbook(${b.id})" class="book-card text-left bg-white rounded-lg border border-gray-200 p-5 flex flex-col justify-between cursor-pointer">
-          <div>
-            <!-- Clean Typographic Book Cover Thumbnail -->
-            <div class="w-full h-36 rounded-md bg-[#F8F9F6] border border-gray-200 mb-4 p-3.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between gap-1 flex-wrap">
-                <span class="px-2 py-0.5 rounded bg-white border border-gray-200 text-[10px] font-extrabold text-[#111111]">${b.yearTag}</span>
-                <span class="px-2 py-0.5 rounded bg-[#E6F7EE] text-[10px] font-bold text-[#00B247]">${b.typeTag}</span>
-              </div>
-              <div>
-                <div class="text-[11px] font-semibold text-gray-400 truncate mb-1">${b.category} · ${b.subCategory}</div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded bg-white border border-gray-300 text-[10px] font-bold text-[#111111]">${b.academy}</span>
-                  ${b.instructor === '자체/강사 없음'
-                    ? `<span class="px-2 py-0.5 rounded bg-gray-200/80 text-[10px] font-bold text-gray-600">자체 제작</span>`
-                    : `<span class="px-2 py-0.5 rounded bg-[#111111] text-[10px] font-bold text-white">${b.instructor}</span>`
-                  }
-                </div>
-              </div>
-            </div>
-
-            <h3 class="text-[15px] font-extrabold text-[#111111] leading-snug mb-2">${b.title}</h3>
-            <div class="text-[11px] font-medium text-gray-400 mb-4">최근 체결 ${b.trades}건</div>
-          </div>
-
-          <div class="pt-3.5 border-t border-gray-100 grid grid-cols-2 gap-2">
-            <div>
-              <div class="text-[10px] font-semibold text-gray-400">즉시 구매가</div>
-              <div class="text-[15px] font-extrabold text-[#111111]">${formatKRW(b.instantBuy)}</div>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] font-semibold text-gray-400">즉시 판매가</div>
-              <div class="text-[15px] font-extrabold text-[#00B247]">${formatKRW(b.instantSell)}</div>
-            </div>
-          </div>
-        </button>
-      `).join('');
-    }
-
-    // Orderbook Modal
-    function openOrderbook(id) {
-      currentBookId = id;
-      activeOrderTab = 'buy';
-      renderOrderbookModal();
-      document.getElementById('orderbookModal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function setOrderTab(tab) {
-      activeOrderTab = tab;
-      renderOrderbookModal();
-    }
-
-    function renderOrderbookModal() {
-      const b = BOOKS.find(item => item.id === currentBookId);
-      if (!b) return;
-      const isBuy = activeOrderTab === 'buy';
-
-      document.getElementById('orderbookModalContent').innerHTML = `
-        <div class="md:col-span-5 flex flex-col justify-between">
-          <div>
-            <div class="w-full h-44 rounded-lg bg-[#F8F9F6] border border-gray-200 p-5 flex flex-col justify-between mb-5">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2.5 py-0.5 rounded bg-white border border-gray-300 text-xs font-extrabold text-[#111111]">${b.yearTag}</span>
-                <span class="px-2.5 py-0.5 rounded bg-[#E6F7EE] text-xs font-bold text-[#00B247]">${b.typeTag}</span>
-              </div>
-              <div>
-                <div class="text-xs font-bold text-gray-500 mb-1.5">${b.category} · ${b.subCategory}</div>
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded bg-white border border-gray-300 text-xs font-bold text-[#111111]">${b.academy}</span>
-                  ${b.instructor === '자체/강사 없음'
-                    ? `<span class="px-2.5 py-0.5 rounded bg-gray-200/80 text-xs font-bold text-gray-600">자체 제작</span>`
-                    : `<span class="px-2.5 py-0.5 rounded bg-[#111111] text-xs font-bold text-white">${b.instructor}</span>`
-                  }
-                </div>
-              </div>
-            </div>
-
-            <h2 class="text-xl font-extrabold text-[#111111] leading-snug">${b.title}</h2>
-
-            <div class="mt-5 p-4 rounded-lg bg-[#F8F9F6] border border-gray-200 text-xs text-gray-600 leading-relaxed">
-              <div class="font-bold text-[#111111] mb-1">✓ 직배송 · 사진 검수 · 미발송 페널티 정책</div>
-              검수센터 대기 없이 판매자 사진 검수 후 체결 즉시 직배송됩니다. 48시간 초과 미발송 또는 허위 사진 등록 시 거래가 취소되며 페널티가 부과됩니다.
-            </div>
-          </div>
-
-          <div class="pt-4 mt-4 border-t border-gray-200 flex items-end justify-between">
-            <div>
-              <div class="text-xs font-bold text-gray-400 mb-0.5">최근 체결가</div>
-              <div class="text-2xl font-extrabold text-[#111111]">${formatKRW(b.recentPrice)}</div>
-            </div>
-            <div class="text-xs font-semibold text-gray-500">누적 체결 ${b.trades}건</div>
-          </div>
-        </div>
-
-        <div class="md:col-span-7 flex flex-col">
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-lg bg-gray-100 mb-5">
-            <button onclick="setOrderTab('buy')" class="py-2.5 rounded-md text-sm font-extrabold transition-colors cursor-pointer ${isBuy ? 'bg-[#111111] text-white' : 'text-gray-600 hover:text-[#111111]'}">
-              즉시 구매 / 구매 입찰
-            </button>
-            <button onclick="setOrderTab('sell')" class="py-2.5 rounded-md text-sm font-extrabold transition-colors cursor-pointer ${!isBuy ? 'bg-[#00B247] text-white' : 'text-gray-600 hover:text-[#111111]'}">
-              즉시 판매 / 판매 입찰
-            </button>
-          </div>
-
-          <!-- Orderbook Table -->
-          <div class="rounded-lg border border-gray-200 overflow-hidden mb-5">
-            <div class="bg-[#F8F9F6] px-4 py-2 text-xs font-bold text-gray-500 grid grid-cols-3 border-b border-gray-200">
-              <span>구분</span>
-              <span class="text-center">호가</span>
-              <span class="text-right">수량</span>
-            </div>
-            <div class="divide-y divide-gray-100 text-sm">
-              ${b.asks.map(a => `
-                <div class="px-4 py-2.5 grid grid-cols-3 items-center">
-                  <span class="text-xs font-bold text-gray-700">매도 호가</span>
-                  <span class="text-center font-extrabold text-[#111111]">${formatKRW(a.price)}</span>
-                  <span class="text-right text-gray-500 font-semibold">${a.qty}권</span>
-                </div>
-              `).join('')}
-              ${b.bids.map(bid => `
-                <div class="px-4 py-2.5 grid grid-cols-3 items-center bg-[#F8FDF9]">
-                  <span class="text-xs font-bold text-[#00B247]">매수 호가</span>
-                  <span class="text-center font-extrabold text-[#00B247]">${formatKRW(bid.price)}</span>
-                  <span class="text-right text-gray-500 font-semibold">${bid.qty}권</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <button onclick="placeOrder('${isBuy ? 'buy' : 'sell'}', ${isBuy ? b.instantBuy : b.instantSell})"
-            class="w-full h-14 rounded-lg ${isBuy ? 'bg-[#111111] hover:bg-black' : 'bg-[#00B247] hover:bg-[#00963C]'} text-white px-5 flex items-center justify-between mb-3 cursor-pointer">
-            <span class="text-sm font-bold">${isBuy ? '즉시 구매 체결하기' : '즉시 판매 체결하기'}</span>
-            <span class="text-lg font-extrabold">${formatKRW(isBuy ? b.instantBuy : b.instantSell)}</span>
-          </button>
-
-          <div class="flex gap-2">
-            <input id="customBidPrice" type="number" step="500" placeholder="${isBuy ? '원하는 구매 입찰가 입력 (원)' : '원하는 판매 입찰가 입력 (원)'}" class="flex-1 h-11 px-3.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:border-[#00B247]" />
-            <button onclick="placeCustomBid('${isBuy ? 'buy' : 'sell'}')" class="px-5 h-11 rounded-lg border-2 border-[#333333] bg-white hover:border-[#00B247] hover:text-[#00B247] text-sm font-bold cursor-pointer">
-              입찰 등록
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function closeOrderbook() {
-      document.getElementById('orderbookModal').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function placeOrder(type, price) {
-      const b = BOOKS.find(item => item.id === currentBookId);
-      if (!b) return;
-      b.trades += 1;
-      b.recentPrice = price;
-      tradeHistory.unshift({
-        title: b.title,
-        type: type === 'buy' ? '즉시 구매' : '즉시 판매',
-        price,
-        date: '2026.12.18 방금 전',
-        status: type === 'buy' ? '직배송 준비중' : '발송 대기'
-      });
-      showToast(`${type === 'buy' ? '즉시 구매' : '즉시 판매'}가 ${formatKRW(price)}에 체결되었습니다.`);
-      renderOrderbookModal();
-    }
-
-    function placeCustomBid(type) {
-      const input = document.getElementById('customBidPrice');
-      const price = Number(input.value);
-      const b = BOOKS.find(item => item.id === currentBookId);
-      if (!b || !price || price < 1000) {
-        showToast('1,000원 이상의 올바른 호가를 입력해 주세요.');
-        return;
-      }
-      if (type === 'buy') b.bids.unshift({ price, qty: 1 });
-      else b.asks.push({ price, qty: 1 });
-
-      tradeHistory.unshift({
-        title: b.title,
-        type: type === 'buy' ? '구매 입찰' : '판매 입찰',
-        price,
-        date: '2026.12.18 방금 전',
-        status: '매칭 대기'
-      });
-      input.value = '';
-      showToast(`${formatKRW(price)} ${type === 'buy' ? '구매' : '판매'} 입찰이 등록되었습니다.`);
-      renderOrderbookModal();
-    }
-
-    // Sell Registration
-    function updateSellDropdowns() {
-      const cat = document.getElementById('sellCategory').value;
-      const subs = (SUB_CATEGORIES[cat] || []).filter(s => s !== '전체');
-      document.getElementById('sellSubCategory').innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join('');
-      const acads = (ACADEMIES_BY_CATEGORY[cat] || []).filter(a => a !== '전체');
-      document.getElementById('sellAcademy').innerHTML = acads.map(a => `<option value="${a}">${a}</option>`).join('');
-      const insts = (INSTRUCTORS_BY_CATEGORY[cat] || []).filter(i => i !== '전체');
-      document.getElementById('sellInstructor').innerHTML = insts.map(i => `<option value="${i}">${i}</option>`).join('');
-    }
-
-    function submitSellListing(e) {
-      e.preventDefault();
-      const category = document.getElementById('sellCategory').value;
-      const subCategory = document.getElementById('sellSubCategory').value;
-      const academy = document.getElementById('sellAcademy').value;
-      const instructor = document.getElementById('sellInstructor').value;
-      const title = document.getElementById('sellTitle').value.trim();
-      const yearTag = document.getElementById('sellYearTag').value;
-      const typeTag = document.getElementById('sellTypeTag').value;
-      const price = Number(document.getElementById('sellPrice').value);
-
-      BOOKS.unshift({
-        id: Date.now(),
-        title,
-        category,
-        subCategory,
-        yearTag,
-        typeTag,
-        academy,
-        instructor,
-        instantBuy: price,
-        instantSell: Math.max(1000, price - 2500),
-        recentPrice: price,
-        trades: 0,
-        asks: [{ price, qty: 1 }],
-        bids: [{ price: Math.max(1000, price - 2500), qty: 1 }]
-      });
-
-      sellListings.unshift({
-        title,
-        category,
-        yearTag,
-        price,
-        date: '2026.12.18',
-        status: '판매 등록됨'
-      });
-
-      e.target.reset();
-      updateSellDropdowns();
-      showToast(`'${title}'이(가) 탐색 카탈로그에 등록되었습니다.`);
-      openCategory(category);
-    }
-
-    // My Page
-    function setMypageTab(tab) {
-      ['trades', 'listings'].forEach(t => {
-        const panel = document.getElementById('mpPanel' + t.charAt(0).toUpperCase() + t.slice(1));
-        const btn = document.getElementById('mpTab' + t.charAt(0).toUpperCase() + t.slice(1));
-        const active = t === tab;
-        panel.classList.toggle('hidden', !active);
-        btn.className = active
-          ? 'px-5 py-3 text-sm font-bold border-b-2 border-[#111111] text-[#111111] cursor-pointer'
-          : 'px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-[#111111] cursor-pointer';
-      });
-    }
-
-    function renderMypage() {
-      document.getElementById('statTradesCount').textContent = tradeHistory.length + '건';
-      document.getElementById('statListingsCount').textContent = sellListings.length + '건';
-
-      document.getElementById('tradesTableBody').innerHTML = tradeHistory.map(r => `
-        <tr class="hover:bg-gray-50">
-          <td class="py-3.5 px-5 font-bold text-[#111111]">${r.title}</td>
-          <td class="py-3.5 px-4">
-            <span class="px-2 py-0.5 rounded text-xs font-bold ${r.type.includes('구매') ? 'bg-gray-100 text-[#111111]' : 'bg-[#E6F7EE] text-[#00B247]'}">${r.type}</span>
-          </td>
-          <td class="py-3.5 px-4 font-extrabold text-[#111111]">${formatKRW(r.price)}</td>
-          <td class="py-3.5 px-4 text-xs text-gray-500">${r.date}</td>
-          <td class="py-3.5 px-5 text-right text-xs font-bold text-gray-700">${r.status}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('listingsTableBody').innerHTML = sellListings.map(l => `
-        <tr class="hover:bg-gray-50">
-          <td class="py-3.5 px-5 font-bold text-[#111111]">${l.title}</td>
-          <td class="py-3.5 px-4 text-xs text-gray-600">${l.category} · ${l.yearTag}</td>
-          <td class="py-3.5 px-4 font-extrabold text-[#00B247]">${formatKRW(l.price)}</td>
-          <td class="py-3.5 px-4 text-xs text-gray-500">${l.date}</td>
-          <td class="py-3.5 px-5 text-right text-xs font-bold text-gray-700">${l.status}</td>
-        </tr>
-      `).join('');
-    }
-
-    // Toast
-    let toastTimer;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMessage').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
-    }
-
-    updateSellDropdowns();
-  </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  (() => {
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const preview=location.protocol==='file:'||new URLSearchParams(location.search).get('preview')==='1';
+let books=[]; // Single catalog source; keep historical BOOKS name as a dynamic alias.
+Object.defineProperty(window,'BOOKS',{get:()=>books, configurable:true});
+let selectedCategory='전체',selectedSubCategory='전체',selectedYear='전체',selectedType='전체',selectedAcademy='전체',selectedInstructor='전체',searchQuery='',currentBookId=null,currentGrade='S',currentView='home',loadState='loading',member=null;
+const demoRows=[
+{id:'preview-1',title:'2026 시나공 정보처리기사 (필기)',category:'자격증',sub_category:'정보처리기사',year_tag:2026,book_type:'기출',academy:'시나공',instructor:'길벗 편집부',aliases:['정처기']},
+{id:'preview-2',title:'2027 9급 공무원 행정법 (기본서)',category:'공무원',sub_category:'9급 공채',year_tag:2027,book_type:'개념서',academy:'공단기',instructor:'자체/강사 없음'},
+{id:'preview-3',title:'2027 대비 시대인재 서바이벌',category:'수능',sub_category:'수학',year_tag:2027,book_type:'실모·모의고사',academy:'시대인재',instructor:'자체/강사 없음'},
+{id:'preview-4',title:'2027 수능 수학 n제 실전편',category:'수능',sub_category:'수학',year_tag:2027,book_type:'N제',academy:'',instructor:''}];
+function normalizeYear(v){if(v==null||v==='')return '';const s=String(v).trim();return /^\d{4}$/.test(s)?s+' 대비':s}
+function asBook(r){return {id:String(r.id),title:String(r.title??''),category:String(r.category??''),subCategory:String(r.sub_category??''),yearTag:normalizeYear(r.year_tag),typeTag:String(r.book_type??''),academy:String(r.academy??''),instructor:String(r.instructor??''),aliases:Array.isArray(r.aliases)?r.aliases.map(String):[]}}
+async function hydrateBooksFromDB(){loadState='loading';renderHome();if(currentView==='explore')renderExplore();try{const rows=preview?demoRows:await window.qpFetchBooks();if(!Array.isArray(rows))throw new Error('유효하지 않은 교재 데이터');books=rows.filter(r=>r.id!=null).map(asBook);loadState='ready'}catch(e){console.error('교재 조회 실패',e);loadState='error'}renderHome();if(currentView==='explore')renderExplore();return books}
+function coverFor(b,i=0){const cover=el('div','cover');const palette=['#064c33','#075dab','#7843a0','#2457a2'];cover.style.setProperty('--cover',palette[i%palette.length]);cover.append(el('small','',b.yearTag||b.category),el('b','',b.title.replace(/^\d{4}\s*(대비\s*)?/,'')),el('small','cover-foot',b.academy||'QP BOOKS'));cover.setAttribute('aria-label','교재 정보 그래픽');return cover}
+function cardFor(b,i){const card=el('button','book-card');card.type='button';card.onclick=()=>openOrderbook(b.id);const zone=el('div','cover-zone');zone.append(coverFor(b,i));const info=el('div','book-info');info.append(el('div','book-meta',[b.category,b.subCategory].filter(Boolean).join(' · ')),el('div','book-name',b.title));const price=el('div','book-price','호가 확인　›');info.append(price);card.append(zone,info);return card}
+function renderList(grid,items){grid.replaceChildren();if(loadState==='loading'){grid.append(el('div','empty','교재 정보를 불러오는 중입니다.'));return}if(loadState==='error'){const box=el('div','empty','교재 정보를 불러오지 못했습니다. '),retry=el('button','secondary','다시 시도');retry.onclick=()=>window.qpFetchBooks||preview?hydrateBooksFromDB():initSupabase();box.append(retry);grid.append(box);return}if(!items.length){grid.append(el('div','empty','일치하는 교재가 없습니다.'));return}items.forEach((b,i)=>grid.append(cardFor(b,i)))}
+function renderHome(){renderList($('homeGrid'),books.slice(0,4))}
+function navigate(view){currentView=view;for(const v of ['home','explore','sell','guide','mypage'])$('view-'+v).classList.toggle('hidden',v!==view);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===view));$('mobileMenu').classList.remove('open');$('appSearch').classList.toggle('show',view!=='home'&&view!=='explore');if(view==='explore')renderExplore();if(view==='mypage')renderMypage();window.scrollTo(0,0)}
+function toggleMenu(){$('mobileMenu').classList.toggle('open')}
+function focusSearch(){if(currentView==='home')$('homeSearchInput').focus();else{if(currentView!=='explore')openCategory('전체');$('exploreSearch').focus()}}
+function cleanFilters(){selectedSubCategory=selectedYear=selectedType=selectedAcademy=selectedInstructor='전체'}
+function openCategory(cat){selectedCategory=cat;cleanFilters();searchQuery='';$('appSearchInput').value=$('exploreSearch').value='';navigate('explore')}
+function selectMainCategory(cat){selectedCategory=cat;cleanFilters();renderExplore()}
+function homeSearch(){selectedCategory='전체';cleanFilters();searchQuery=$('homeSearchInput').value.trim();$('appSearchInput').value=$('exploreSearch').value=searchQuery;navigate('explore')}
+function handleSearch(val){searchQuery=String(val??'').trim();$('appSearchInput').value=$('exploreSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
+function resetFilters(){cleanFilters();searchQuery='';$('appSearchInput').value=$('exploreSearch').value='';renderExplore()}
+function uniq(a){return [...new Set(a.filter(Boolean))]}
+function filterRow(label,values,current,onChange){const row=el('div','filter-row');row.append(el('span','filter-label',label));for(const val of uniq(['전체',...values])){const btn=el('button','filter-btn'+(current===val?' active':''),val);btn.type='button';btn.setAttribute('aria-pressed',current===val);btn.onclick=()=>{onChange(val);renderExplore()};row.append(btn)}return row}
+function renderExplore(){const scope=books.filter(b=>selectedCategory==='전체'||b.category===selectedCategory);const f=$('filters');f.replaceChildren(filterRow('카테고리',MAIN_CATEGORIES,selectedCategory,v=>{selectedCategory=v;cleanFilters()}),filterRow('세부 과목',scope.map(b=>b.subCategory),selectedSubCategory,v=>selectedSubCategory=v),filterRow('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v),filterRow('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterRow('학원·출판사',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterRow('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v));const q=searchQuery.toLowerCase();const alias=ALIAS_RULES.find(r=>r.keywords.some(k=>k.toLowerCase()===q));const target=alias?.target.toLowerCase();const match=(a,v)=>a==='전체'||a===v;const result=scope.filter(b=>match(selectedSubCategory,b.subCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target)))));$('exploreCount').textContent=result.length;renderList($('exploreGrid'),result)}
+function openOrderbook(id){currentBookId=String(id);currentGrade='S';renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function renderOrderbookModal(){const b=books.find(x=>x.id===currentBookId);if(!b)return;const root=$('orderbookModalContent');root.replaceChildren();const grid=el('div','detail-grid'),cover=el('div','detail-cover'),info=el('div');cover.append(coverFor(b,Math.max(books.indexOf(b),0)));info.append(el('div','book-meta',[b.category,b.subCategory,b.yearTag].filter(Boolean).join(' · ')),el('h2','detail-title',b.title),el('div','book-meta','상태 등급 선택'));const grades=el('div','grade-row');for(const g of ['S','A','B']){const btn=el('button',currentGrade===g?'active':'',g+'등급');btn.setAttribute('aria-pressed',currentGrade===g);btn.onclick=()=>{currentGrade=g;renderOrderbookModal()};grades.append(btn)}info.append(grades);const placeholder=el('div','order-placeholder');placeholder.append(el('b','',currentGrade+'등급 호가창'),el('p','','호가 및 체결 정보는 주문 시스템 연동 후 제공됩니다.'));info.append(placeholder,el('div','notice','QP 입고 → 정품·필기·훼손 검수 → 구매자에게 출고. 배송비 3,500원.'));grid.append(cover,info);root.append(grid)}
+function closeOrderbook(){$('orderbookModal').classList.add('hidden');document.body.style.overflow=''}
+function showToast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
+async function renderMypage(){let info=null;try{if(!preview&&window.qpGetUser)info=await window.qpGetUser()}catch(e){console.error(e)}member=info;$('memberName').textContent=info?.user?(info.nickname||'큐피회원')+'님':'로그인이 필요합니다';$('memberDetail').textContent=info?.user?info.user.email:'로그인 또는 회원가입을 해 주세요.';$('memberAction').textContent=info?.user?'회원 정보 / 로그아웃':'로그인 / 회원가입'}
+async function refreshModal(){await renderMypage();$('qpLoggedInBox').hidden=!member?.user;$('qpAuthForm').hidden=!!member?.user;$('qpUserInfo').textContent=member?.user?(member.nickname||'큐피회원')+' ('+member.user.email+')':''}
+async function openAuthModal(){$('qpAuthModal').classList.remove('hidden');document.body.style.overflow='hidden';$('qpAuthMsg').textContent=preview?'로컬 미리보기에서는 회원 가입과 로그인을 진행하지 않습니다.':'';await refreshModal()}
+function closeAuthModal(){$('qpAuthModal').classList.add('hidden');document.body.style.overflow=''}
+async function authAction(kind){const msg=$('qpAuthMsg');msg.textContent='';if(preview){msg.textContent='로컬 미리보기입니다. 배포 후 인증을 사용할 수 있습니다.';return}if(!window.qpSupabase){msg.textContent='인증 서버 연결을 확인해 주세요.';return}if(!$('qpAuthForm').reportValidity())return;try{if(kind==='login'){await window.qpSignIn($('qpEmail').value.trim(),$('qpPassword').value)}else{await window.qpSignUp($('qpEmail').value.trim(),$('qpPassword').value,$('qpNickname').value.trim()||'큐피회원');msg.textContent='가입 요청 완료. 이메일 인증이 필요한 경우 메일함을 확인해 주세요.'}await refreshModal();if(kind==='login'&&member?.user){closeAuthModal();showToast('로그인되었습니다.')}}catch(err){msg.textContent=err.message||'인증 실패'}}
+$('qpAuthForm').onsubmit=e=>{e.preventDefault();authAction('login')};$('qpSignupBtn').onclick=()=>authAction('signup');$('qpLogoutBtn').onclick=async()=>{try{await window.qpSignOut();await refreshModal();closeAuthModal();showToast('로그아웃되었습니다.')}catch(err){$('qpAuthMsg').textContent=err.message||'로그아웃 실패'}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('qpAuthModal').classList.contains('hidden'))closeAuthModal();else if(!$('orderbookModal').classList.contains('hidden'))closeOrderbook()}});
+async function initSupabase(){
+if(preview){$('previewNote').classList.remove('hidden');await hydrateBooksFromDB();return}
+try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=resolve;s.onerror=()=>reject(new Error('Supabase SDK 연결 실패'));document.head.append(s)});
     const SUPABASE_URL = 'https://nkcfjzshvchanjdsgmgl.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_YmAzoN96_Wp-Xu_e2RG_Gw_QV43KT8D';
-    if (!window.supabase || SUPABASE_URL.startsWith('여기에_')) return;
+    if (!window.supabase || SUPABASE_URL.startsWith('여기에_')) throw new Error('Supabase SDK 연결 실패');
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     window.qpSupabase = sb;
@@ -1035,112 +199,12 @@ window.qpGetUser = async () => {
     .maybeSingle();
   return { user: data.user, nickname: profile?.nickname || '' };
 };
-  })();
-</script>
-  <div id="qpAuthModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:#fff;width:360px;max-width:92vw;padding:24px;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.2);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <strong id="qpAuthTitle" style="font-size:18px;">큐피북스 로그인</strong>
-      <button type="button" id="qpAuthClose" style="border:none;background:none;font-size:20px;cursor:pointer;">×</button>
-    </div>
 
-    <div id="qpLoggedInBox" style="display:none;margin-bottom:12px;">
-      <p id="qpUserInfo" style="margin:0 0 12px;font-size:14px;"></p>
-      <button type="button" id="qpLogoutBtn" style="width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#f9fafb;cursor:pointer;">로그아웃</button>
-    </div>
-
-    <div id="qpAuthForm">
-      <input id="qpEmail" type="email" placeholder="이메일" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
-      <input id="qpPassword" type="password" placeholder="비밀번호 (6자 이상)" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
-      <input id="qpNickname" type="text" placeholder="닉네임 (회원가입 시)" style="width:100%;padding:10px;margin-bottom:12px;border:1px solid #d1d5db;border-radius:8px;box-sizing:border-box;">
-
-      <div style="display:flex;gap:8px;">
-        <button type="button" id="qpLoginBtn" style="flex:1;padding:10px;border:none;border-radius:8px;background:#111;color:#fff;cursor:pointer;">로그인</button>
-        <button type="button" id="qpSignupBtn" style="flex:1;padding:10px;border:none;border-radius:8px;background:#16a34a;color:#fff;cursor:pointer;">회원가입</button>
-      </div>
-      <p id="qpAuthMsg" style="margin:10px 0 0;font-size:13px;color:#dc2626;min-height:18px;"></p>
-    </div>
-  </div>
-</div>
-
-<script>
-(() => {
-  const modal = document.getElementById('qpAuthModal');
-  const msg = document.getElementById('qpAuthMsg');
-  const loggedBox = document.getElementById('qpLoggedInBox');
-  const formBox = document.getElementById('qpAuthForm');
-  const userInfo = document.getElementById('qpUserInfo');
-
-  async function refreshModal() {
-    const info = window.qpGetUser ? await window.qpGetUser() : null;
-    if (info?.user) {
-      loggedBox.style.display = 'block';
-      formBox.style.display = 'none';
-      userInfo.textContent = `${info.nickname || '회원'} (${info.user.email}) 님 로그인 중`;
-    } else {
-      loggedBox.style.display = 'none';
-      formBox.style.display = 'block';
-    }
-  }
-
-  async function openAuthModal() {
-    msg.textContent = '';
-    modal.style.display = 'flex';
-    await refreshModal();
-  }
-
-  // 기존 '마이페이지' 버튼 클릭 시 팝업도 같이 열기
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (btn && btn.textContent.trim() === '마이페이지') {
-      openAuthModal();
-    }
-  });
-
-  document.getElementById('qpAuthClose').onclick = () => { modal.style.display = 'none'; };
-
-  document.getElementById('qpLoginBtn').onclick = async () => {
-    msg.textContent = '';
-    try {
-      const email = document.getElementById('qpEmail').value.trim();
-      const pw = document.getElementById('qpPassword').value;
-      await window.qpSignIn(email, pw);
-      await refreshModal();
-    } catch (err) {
-      msg.textContent = err.message || '로그인 실패';
-    }
-  };
-
-  document.getElementById('qpSignupBtn').onclick = async () => {
-    msg.textContent = '';
-    try {
-      const email = document.getElementById('qpEmail').value.trim();
-      const pw = document.getElementById('qpPassword').value;
-      const nick = document.getElementById('qpNickname').value.trim() || '큐피회원';
-      await window.qpSignUp(email, pw, nick);
-      msg.style.color = '#16a34a';
-      msg.textContent = '가입 완료! (메일 인증이 필요하면 메일함 확인 후 로그인해 주세요.)';
-      await refreshModal();
-    } catch (err) {
-      msg.style.color = '#dc2626';
-      msg.textContent = err.message || '회원가입 실패';
-    }
-  };
-
-  document.getElementById('qpLogoutBtn').onclick = async () => {
-    await window.qpSignOut();
-    await refreshModal();
-  };
-})();
-  window.qpFetchBooks = async () => {
-  const client = window.qpSupabase || sb;
-  const { data, error } = await client
-    .from('books')
-    .select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases')
-    .order('title', { ascending: true });
-  if (error) throw error;
-  return data || [];
-};
+window.qpFetchBooks=async()=>{const client=window.qpSupabase;if(!client)throw new Error('DB 연결이 초기화되지 않았습니다.');const {data,error}=await client.from('books').select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases').order('title',{ascending:true});if(error)throw error;return data||[]};
+}catch(e){console.error(e)}
+await hydrateBooksFromDB();
+}
+initSupabase();
 </script>
 </body>
 </html>
