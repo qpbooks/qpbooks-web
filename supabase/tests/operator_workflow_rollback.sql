@@ -28,7 +28,9 @@ begin
   r:=public.qp_operator_list_trades('pending_photo',tid::text,0);
   if (r->>'total')::int<>1 or r->'rows'->0->>'id'<>tid::text or r->'rows'->0 ? 'buyer_id' or r->'rows'->0 ? 'seller_id' then raise exception 'operator listing failed or includes participant IDs'; end if;
   begin perform public.qp_operator_transition(tid,0,'ship',null,null);raise exception 'skip allowed';exception when sqlstate '22023' then null;end;
-  perform public.qp_operator_transition(tid,0,'approve_photo',null,'사진 확인 테스트');
+  -- Private photo workflow now guards approval. Independent downstream fixture starts after photo review.
+  begin perform public.qp_operator_transition(tid,0,'approve_photo',null,'사진 확인 테스트');raise exception 'approval without evidence allowed';exception when sqlstate '22023' then null;end;
+  update public.trades set inspection_status='awaiting_intake',workflow_revision=1,workflow_updated_at=clock_timestamp() where id=tid;
   begin perform public.qp_operator_transition(tid,0,'receive',null,null);raise exception 'stale update allowed';exception when sqlstate '40001' then null;end;
   perform public.qp_operator_transition(tid,1,'receive',null,null);
   perform public.qp_operator_transition(tid,2,'start_inspection',null,null);
@@ -41,7 +43,7 @@ begin
   perform public.qp_operator_transition(tid,5,'pass_inspection','A','정상 검수 테스트');
   perform public.qp_operator_transition(tid,6,'ship',null,null);
   r:=public.qp_operator_transition(tid,7,'complete_delivery',null,null);
-  if r->>'inspection_status'<>'delivered' or (r->>'workflow_revision')::int<>8 or jsonb_array_length(public.qp_operator_trade_log(tid))<>8 then raise exception 'workflow or audit invalid'; end if;
+  if r->>'inspection_status'<>'delivered' or (r->>'workflow_revision')::int<>8 or jsonb_array_length(public.qp_operator_trade_log(tid))<>7 then raise exception 'workflow or audit invalid'; end if;
   begin perform public.qp_operator_transition(tid,8,'hold',null,'완료 거래');raise exception 'completed trade mutable';exception when sqlstate '22023' then null;end;
   begin perform public.qp_operator_update_fee_policy(base_revision,true,3500,array[2000,1000,3000,4000],array[1000,2000,3000,4000]);raise exception 'invalid tier allowed';exception when sqlstate '22023' then null;end;
   policy:=public.qp_operator_update_fee_policy(base_revision,false,3500,array[1100,2100,3100,4100],array[1000,2000,3000,4000]);
