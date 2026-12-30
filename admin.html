@@ -14,6 +14,13 @@
 dialog{border:1px solid var(--line);border-radius:16px;background:white;color:var(--ink);max-width:min(740px,calc(100vw - 26px));width:100%;max-height:calc(100vh - 32px);padding:0;box-shadow:0 22px 70px #12281940;overflow:auto}dialog::backdrop{background:#17231977}dialog .dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 23px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.dialog-head h2{font-size:20px;font-weight:850}.dialog-body{padding:22px 24px}.dialog-section{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}.dialog-section h3{font-size:15px;margin:0 0 12px;font-weight:850}.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.summary-grid>div{padding:12px;border-radius:8px;background:var(--bg);min-width:0}.summary-grid small{color:var(--muted);font-size:11px;display:block}.summary-grid strong{font-size:16px;font-weight:850;display:block;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stage-flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 8px}.stage-flow span{padding:9px 3px;background:var(--bg);color:var(--muted);font-size:10.5px;border-radius:6px;text-align:center;line-height:1.4}.stage-flow .done{color:var(--green-dark);background:var(--soft)}.stage-flow .current{font-weight:850;outline:1px solid var(--green);color:var(--green-dark);background:#e0f7e9}.stage-flow .held{font-weight:850;background:var(--amber-bg);color:var(--amber);outline:1px solid #e1c583}.action-form{display:grid;gap:11px}.action-form .primary{justify-self:end}.audit-list{display:grid;gap:0}.audit-row{border-top:1px solid var(--line);padding:11px 0}.audit-row:first-child{border-top:0}.audit-row b{font-size:13px}.audit-row p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.audit-row time{font-size:11px;color:var(--muted);display:block;margin-top:5px}
 @media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.content{padding:24px}.layout{grid-template-columns:185px minmax(0,1fr)}.top{padding:0 23px}}
 @media(max-width:740px){.top{height:62px;padding:0 14px}.brand{font-size:21px}.brand small{display:none}.top-actions{gap:6px}.top-actions a,.outline{padding:9px 10px;font-size:12px}.layout{display:block;min-height:calc(100vh - 62px)}.side{padding:10px 14px;display:flex;flex-direction:row;border-right:0;border-bottom:1px solid var(--line);gap:6px}.side h2,.side-note{display:none}.nav-btn{padding:10px 12px;font-size:13px}.content{padding:17px 14px 30px}.content>.notice{margin-bottom:17px}.page-head h1{font-size:23px}.page-head p{font-size:12px}.stats{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.stat{padding:12px;min-height:76px}.stat span{font-size:11px}.stat strong{font-size:23px;margin-top:5px}.panel{padding:13px}.filterbar{gap:7px}.field input,.field select,.field textarea{font-size:16px}.trade-table{min-width:710px}.trade-table th,.trade-table td{padding:12px 11px}.gate{margin:35px 15px;padding:25px 18px}.fee-table th,.fee-table td{padding:9px 5px;font-size:11px}.fee-table input{font-size:15px}.dialog-head{padding:15px!important}.dialog-body{padding:16px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.stage-flow span{padding:8px 3px}.notice{padding:11px;font-size:12px}.field select{min-width:0}}
+
+/* Catalog management */
+.catalog-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.catalog-table{min-width:780px}.catalog-info{display:flex;gap:12px;align-items:center;min-width:230px}.catalog-thumb{width:44px;height:59px;border-radius:4px;flex:none;display:grid;place-items:center;background:#edf3ef;color:#537460;font-size:12px;font-weight:850;overflow:hidden}.catalog-thumb img{width:100%;height:100%;object-fit:contain;background:#f6f8f7}
+.catalog-title{font-weight:800;line-height:1.42;overflow-wrap:anywhere;max-width:310px}.catalog-actions{display:flex;gap:8px;flex-wrap:wrap}.catalog-status.visible{background:var(--soft);color:var(--green-dark)}.catalog-status.hidden-book{background:#f1f2f3;color:#637078}
+#bookDialog{max-width:min(820px,calc(100vw - 26px))}.catalog-form{display:grid;gap:18px}.catalog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.catalog-full{grid-column:1/-1}.catalog-form .subtle{font-size:12px;color:var(--muted);line-height:1.5}.cover-editor{border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;grid-template-columns:113px minmax(0,1fr);gap:16px;padding:14px;align-items:center}.cover-editor .catalog-thumb{width:113px;height:145px;background:white;border:1px solid var(--line);font-size:14px}.upload-controls{display:grid;gap:8px;align-content:start}.upload-controls input{max-width:100%;font-size:12px}.cover-editor .outline{justify-self:start}.catalog-publish{display:flex;gap:10px;align-items:start;padding:13px;background:var(--soft);border:1px solid #bfe6cd;border-radius:9px}.catalog-publish input{accent-color:var(--green-dark);width:18px;height:18px;flex:none}.catalog-publish b{font-size:14px}.catalog-publish p{margin-top:4px;line-height:1.5;color:var(--muted);font-size:12px}.catalog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}#bookSaveMsg{min-height:18px}
+@media(max-width:720px){.catalog-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.catalog-stats .stat{min-height:80px;padding:12px}.catalog-stats .stat strong{font-size:23px}.catalog-fields{grid-template-columns:minmax(0,1fr)}.cover-editor{grid-template-columns:90px minmax(0,1fr);gap:11px;padding:10px}.cover-editor .catalog-thumb{width:90px;height:117px}.catalog-foot .primary{width:100%}}
 </style>
 </head>
 <body>
@@ -29,6 +36,7 @@ dialog{border:1px solid var(--line);border-radius:16px;background:white;color:va
  <aside class="side">
   <h2>관리 메뉴</h2>
   <button class="nav-btn active" data-view="trades"><span class="nav-icon" aria-hidden="true">≡</span>거래 및 검수 관리</button>
+  <button class="nav-btn" data-view="books"><span class="nav-icon" aria-hidden="true">▤</span>교재 관리</button>
   <button class="nav-btn" data-view="fees"><span class="nav-icon" aria-hidden="true">₩</span>수수료 설정</button>
   <p class="side-note">테스트 운영 단계<br>실결제 · 실제 발송 미연동</p>
  </aside>
@@ -46,6 +54,19 @@ dialog{border:1px solid var(--line);border-radius:16px;background:white;color:va
     <div class="pager"><button class="outline" id="prevPage" disabled>이전</button><span id="pageText">1 / 1</span><button class="outline" id="nextPage" disabled>다음</button></div>
    </section>
   </section>
+
+  <section id="view-books" hidden>
+   <div class="page-head"><div><h1>교재 관리</h1><p>홈페이지의 교재 정보, 표지와 노출 상태를 관리합니다.</p></div><div class="catalog-actions"><button class="outline" id="refreshBooks" type="button">새로고침</button><button class="primary" id="newBook" type="button">+ 교재 등록</button></div></div>
+   <div id="catalogStats" class="catalog-stats" aria-label="교재 현황"></div>
+   <section class="panel"><h2>교재 목록</h2>
+    <form id="catalogFilter" class="filterbar"><label class="field"><span>카테고리</span><select id="catalogCategory"><option value="">전체 카테고리</option><option>수능</option><option>공무원</option><option>국가고시</option><option>자격증</option></select></label>
+    <label class="field"><span>노출 상태</span><select id="catalogVisibility"><option value="">전체 상태</option><option value="visible">노출 중</option><option value="hidden">숨김</option></select></label>
+    <label class="field grow"><span>교재명·저자·학원·검색어</span><input id="catalogSearch" maxlength="120" placeholder="교재명 또는 검색 별칭"></label><button class="primary" type="submit">검색</button><button class="outline" id="resetCatalog" type="button">초기화</button></form>
+    <div class="table-meta"><span id="catalogTotal">조회 중</span><span>최근 수정순 · 25건씩</span></div><p id="catalogError" class="error" role="alert" hidden></p><p id="catalogNotice" class="ok" role="status" hidden></p>
+    <div class="table-scroll"><table class="trade-table catalog-table" aria-label="교재 목록"><thead><tr><th>교재</th><th>분류 / 연도</th><th>학원·출판사 / 저자</th><th>노출 상태</th><th>열린 호가</th><th>관리</th></tr></thead><tbody id="catalogRows"></tbody></table></div>
+    <div class="pager"><button class="outline" id="catalogPrev" type="button" disabled>이전</button><span id="catalogPageText">1 / 1</span><button class="outline" id="catalogNext" type="button" disabled>다음</button></div>
+   </section>
+  </section>
   <section id="view-fees" hidden>
    <div class="page-head"><div><h1>검수 수수료 설정</h1><p>신규 체결에 적용할 검수 수수료와 베타 면제 정책을 관리합니다.</p></div><button class="outline" id="refreshFees">다시 조회</button></div>
    <section class="panel"><h2>현재 정책</h2><form id="feeForm" class="fee-form">
@@ -60,6 +81,26 @@ dialog{border:1px solid var(--line);border-radius:16px;background:white;color:va
  </main>
 </div>
 <dialog id="tradeDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><h2 id="detailTitle">거래 상세</h2><p class="minor" id="detailId"></p></div><button class="outline" id="closeDialog" type="button">닫기</button></div><div id="tradeDetail" class="dialog-body"></div></dialog>
+
+<dialog id="bookDialog" aria-labelledby="bookDialogTitle">
+ <div class="dialog-head"><div><h2 id="bookDialogTitle">교재 등록</h2><p class="minor" id="bookDialogSubtitle">새 교재 정보를 입력합니다.</p></div><button class="outline" id="closeBookDialog" type="button">닫기</button></div>
+ <div class="dialog-body"><form id="bookForm" class="catalog-form">
+  <div class="cover-editor"><div id="coverPreview" class="catalog-thumb">QP BOOKS</div><div class="upload-controls"><b>교재 표지</b><label class="field"><span>이미지 파일 선택</span><input id="bookCoverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><span class="subtle">JPG·PNG·WEBP, 8MB 이하. 업로드 시 공개용 JPG로 변환합니다. 사용 허락을 받은 표지만 등록해 주세요.</span><button class="outline" type="button" id="clearCover">표지 제거</button><p id="coverMsg" class="muted" role="status"></p></div></div>
+  <div class="catalog-fields">
+   <label class="field catalog-full"><span>교재명 *</span><input id="bookTitle" required maxlength="160" placeholder="예: 2027 대비 수학 실전 N제"></label>
+   <label class="field"><span>카테고리 *</span><select id="bookCategory" required><option value="">선택</option><option>수능</option><option>공무원</option><option>국가고시</option><option>자격증</option></select></label>
+   <label class="field"><span>세부 과목·시험 *</span><input id="bookSub" required maxlength="80" list="subSuggestions" placeholder="예: 수학, 정보처리기사"><datalist id="subSuggestions"></datalist></label>
+   <label class="field"><span>대비 연도 *</span><input id="bookYear" required maxlength="10" pattern="[0-9]{4}( 이하)?" placeholder="2027"></label>
+   <label class="field"><span>교재 유형 *</span><input id="bookType" required maxlength="40" list="typeSuggestions" placeholder="예: 모의고사"><datalist id="typeSuggestions"><option value="기출"><option value="모의고사"><option value="N제"><option value="개념서"><option value="요약집"><option value="기타"></datalist></label>
+   <label class="field"><span>학원·출판사 *</span><input id="bookAcademy" required maxlength="100" placeholder="출판사 또는 학원명"></label>
+   <label class="field"><span>강사·저자 *</span><input id="bookInstructor" required maxlength="100" placeholder="예: 편집부"></label>
+   <label class="field catalog-full"><span>검색 별칭</span><textarea id="bookAliases" maxlength="740" rows="2" placeholder="줄임말, 다른 이름을 쉼표로 구분"></textarea><span class="subtle">최대 12개 · 별칭당 60자. 홈페이지 검색에 반영됩니다.</span></label>
+  </div>
+  <label class="catalog-publish"><input id="bookVisible" type="checkbox"><div><b>홈페이지에 노출하기</b><p>끄면 목록 및 검색에서 숨겨지고 새 호가 등록이 제한됩니다. 기존 호가·거래 기록은 삭제하지 않습니다.</p></div></label>
+  <p id="bookHistoryNote" class="muted" hidden></p><p id="bookSaveMsg" class="policy-msg" role="status"></p>
+  <div class="catalog-foot"><span class="subtle" id="bookRevision">새 교재는 기본적으로 숨김 상태입니다.</span><button id="saveBook" type="submit" class="primary">교재 저장</button></div>
+ </form></div>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -75,7 +116,7 @@ const feeTiers=[['lt_10000','1만원 미만'],['lt_30000','1만~3만원 미만']
 const money=v=>Number.isSafeInteger(v)?v.toLocaleString('ko-KR')+'원':'—';
 const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
 const badge=status=>el('span','status '+status,labels[status]||'상태 확인 필요');
-let sb=null,authorized=false,activeView='trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
+let sb=null,authorized=false,activeView=new URLSearchParams(location.search).get('view')==='books'?'books':'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
 const samplePolicy={id:1,revision:1,beta_mode:true,buyer_shipping_fee:3500,buyer_lt_10000:1000,buyer_lt_30000:2000,buyer_lt_50000:3000,buyer_gte_50000:4000,seller_lt_10000:1000,seller_lt_30000:2000,seller_lt_50000:3000,seller_gte_50000:4000};
 let demoPolicy={...samplePolicy};
 const sampleBooks=['2027 수능 수학 실전 N제 (예시)','2026 정보처리기사 필기 (예시)','2027 9급 행정법 (예시)','2027 국어 실전 모의고사 (예시)','2027 수학 기출 문제집 (예시)','2027 공무원 영어 교재 (예시)'];
@@ -124,7 +165,7 @@ async function apiSaveFees(revision,values){
 function msg(error){if(error?.code==='40001')return '다른 곳에서 정보가 변경되었습니다. 다시 조회한 뒤 시도해 주세요.';if(error?.code==='42501')return '운영자 권한을 확인해 주세요.';if(error?.code==='22023')return '입력값 또는 처리 순서를 확인해 주세요.';return demo&&error?.message?error.message:'요청을 처리하지 못했습니다. 저장 여부를 새로고침으로 확인해 주세요.'}
 function showGate(title,text,retry=false){
  authorized=false;activeUser=null;++listSeq;++detailSeq;++feeSeq;$('app').hidden=true;$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=text;$('retryGate').hidden=!retry;
- $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();$('tradeDetail').replaceChildren();$('logoutBtn').hidden=!sb
+ $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();$('tradeDetail').replaceChildren();clearCatalogGate();$('logoutBtn').hidden=!sb
 }
 async function openApp(){
  authorized=true;$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
@@ -143,9 +184,9 @@ async function checkAuth(){
  }catch(e){if(seq===authSeq)showGate('관리자 연결 실패','잠시 후 다시 확인해 주세요.',true)}
 }
 async function switchView(view){
- if(!authorized)return;activeView=view;for(const name of ['trades','fees'])$('view-'+name).hidden=name!==view;
+ if(!authorized)return;activeView=view;for(const name of ['trades','books','fees'])$('view-'+name).hidden=name!==view;
  for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')}
- if(view==='trades')await loadTrades();else await loadFees()
+ if(view==='trades')await loadTrades();else if(view==='books')await loadCatalog();else await loadFees()
 }
 function renderStats(c){
  const n=s=>Number(c[s]||0);
@@ -227,11 +268,172 @@ $('feeForm').onsubmit=async e=>{
  catch(err){if(seq===feeSeq){caption.className='policy-msg error';caption.textContent=msg(err)}}
  finally{busyFee=false;fields.forEach(x=>x.disabled=false);$('refreshFees').disabled=false;$('saveFee').disabled=!currentPolicy}
 };
+
+/* Catalog console; demo mutations remain entirely in browser memory. */
+const catalogCategories=['수능','공무원','국가고시','자격증'];
+const catalogSubs={'수능':['국어','수학','영어','한국사','사회탐구','과학탐구','직업탐구'],'공무원':['5급','7급','9급','경찰','소방'],'국가고시':['변호사시험','회계사','세무사','변리사','노무사'],'자격증':['정보처리기사','전기기사','산업안전기사','공인중개사','한국사능력검정시험','컴퓨터활용능력']};
+const coverPathPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg$/;
+const catalogDemoRows=[
+ {id:'demo-book-1',title:'2027 대비 수학 실전 모의고사 (예시)',category:'수능',sub_category:'수학',year_tag:'2027',book_type:'모의고사',academy:'QP 예시 학원',instructor:'수학팀',aliases:['수학 실모'],catalog_visible:true,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-30T00:00:00Z',open_offers:2},
+ {id:'demo-book-2',title:'2027 9급 행정법 기출 (예시)',category:'공무원',sub_category:'9급',year_tag:'2027',book_type:'기출',academy:'QP 예시 출판사',instructor:'편집부',aliases:['행정법'],catalog_visible:true,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-29T00:00:00Z',open_offers:1},
+ {id:'demo-book-3',title:'2027 자격증 필기 개념서 (예시)',category:'자격증',sub_category:'정보처리기사',year_tag:'2027',book_type:'개념서',academy:'QP 예시 출판사',instructor:'편집부',aliases:['정처기'],catalog_visible:false,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-28T00:00:00Z',open_offers:0}
+];
+const demoCoverUrls=new Map();
+let catalogRows=[],catalogPage=0,catalogTotal=0,catalogSeq=0,bookSession=0,bookDraft=null,bookBusy=false,bookFileBusy=false,bookCoverBlob=null,bookCoverObjectUrl=null,bookCoverPath=null;
+function catalogCoverUrl(path){
+ if(!path||!coverPathPattern.test(path))return null;
+ if(demo)return demoCoverUrls.get(path)||null;
+ return 'https://nkcfjzshvchanjdsgmgl.supabase.co/storage/v1/object/public/qp-book-covers/'+path
+}
+function paintCatalogCover(root,url){
+ root.replaceChildren();if(!url){root.textContent='QP';return}
+ const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{if(root.contains(img))root.textContent='QP'};img.src=url;root.append(img)
+}
+function catalogValidate(b){
+ const trim=x=>String(x??'').trim();
+ const v={title:trim(b.title),category:trim(b.category),sub_category:trim(b.sub_category),year_tag:trim(b.year_tag),book_type:trim(b.book_type),academy:trim(b.academy),instructor:trim(b.instructor),aliases:[...new Set((b.aliases||[]).map(trim).filter(Boolean))],cover_path:b.cover_path||null,catalog_visible:b.catalog_visible===true};
+ if(!v.title||v.title.length>160||!catalogCategories.includes(v.category)||!v.sub_category||v.sub_category.length>80||!/^\d{4}( 이하)?$/.test(v.year_tag)||!v.book_type||v.book_type.length>40||!v.academy||v.academy.length>100||!v.instructor||v.instructor.length>100)throw Error('필수 항목과 대비 연도를 확인해 주세요.');
+ if(v.aliases.length>12||v.aliases.some(x=>x.length>60))throw Error('검색 별칭은 최대 12개, 각각 60자 이하로 입력해 주세요.');
+ if(v.cover_path&&!coverPathPattern.test(v.cover_path))throw Error('표지 이미지 경로를 확인해 주세요.');
+ return v
+}
+async function apiCatalogList(search,category,visibility,page){
+ if(!demo)return rpc('qp_operator_list_books',{p_search:search,p_category:category||null,p_visibility:visibility||null,p_page:page});
+ const q=search.toLowerCase();const rows=catalogDemoRows.filter(b=>(!category||b.category===category)&&(!visibility||b.catalog_visible===(visibility==='visible'))&&(!q||[b.title,b.category,b.sub_category,b.year_tag,b.book_type,b.academy,b.instructor,...b.aliases].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.catalog_updated_at.localeCompare(a.catalog_updated_at)||a.id.localeCompare(b.id));
+ return copy({total:rows.length,counts:{all:catalogDemoRows.length,visible:catalogDemoRows.filter(b=>b.catalog_visible).length,hidden:catalogDemoRows.filter(b=>!b.catalog_visible).length,with_cover:catalogDemoRows.filter(b=>b.cover_path).length},rows:rows.slice(page*25,page*25+25),page})
+}
+async function apiCatalogSave(id,revision,payload){
+ const values=catalogValidate(payload);
+ if(!demo)return rpc('qp_operator_save_book',{p_book_id:id||null,p_expected_revision:revision,p_book:values});
+ const index=catalogDemoRows.findIndex(b=>b.id===id);
+ if(id&&(index<0||catalogDemoRows[index].catalog_revision!==revision))throw Object.assign(Error('교재 정보가 변경되었습니다. 다시 조회해 주세요.'),{code:'40001'});
+ const identity=b=>[b.title,b.year_tag,b.academy].map(x=>x.trim().toLowerCase()).join('|');
+ if(catalogDemoRows.some(b=>b.id!==id&&identity(b)===identity(values)))throw Object.assign(Error('이미 동일한 교재명이 등록되어 있습니다.'),{code:'23505'});
+ if(values.cover_path&&!demoCoverUrls.has(values.cover_path))throw Error('표지 이미지를 찾을 수 없습니다.');
+ const previous=id?catalogDemoRows[index]:null;
+ const book={...previous,...values,id:previous?.id||crypto.randomUUID(),catalog_revision:(previous?.catalog_revision||0)+1,catalog_updated_at:new Date().toISOString(),open_offers:previous?.open_offers||0};
+ if(previous)catalogDemoRows[index]=book;else catalogDemoRows.push(book);return copy(book)
+}
+async function apiCatalogUpload(blob){
+ if(!authorized)throw Error('운영자 권한이 필요합니다.');
+ if(!blob||blob.type!=='image/jpeg'||blob.size>5242880)throw Error('JPG 파일 크기 또는 형식이 올바르지 않습니다.');
+ const path=crypto.randomUUID()+'.jpg';
+ if(demo){demoCoverUrls.set(path,URL.createObjectURL(blob));return path}
+ const {error}=await sb.storage.from('qp-book-covers').upload(path,blob,{contentType:'image/jpeg',cacheControl:'3600',upsert:false});if(error)throw error;return path
+}
+function catalogErrorText(err){
+ if(err?.code==='23505')return '같은 교재명·연도·학원/출판사의 교재가 이미 등록되어 있습니다.';
+ if(err?.code==='40001')return '다른 곳에서 교재 정보가 수정되었어요. 닫고 최신 정보를 다시 조회해 주세요.';
+ if(err?.code==='42501')return '운영자 권한 또는 파일 접근 권한을 확인해 주세요.';
+ if(err?.code==='22023')return '입력값이나 표지 파일을 확인해 주세요.';
+ if(demo&&err?.message)return err.message;
+ return '요청을 처리하지 못했습니다. 새로고침 후 저장 여부를 확인해 주세요.'
+}
+function catalogTableMessage(message){
+ const tr=el('tr'),td=el('td','empty',message);td.colSpan=6;tr.append(td);$('catalogRows').replaceChildren(tr)
+}
+function renderCatalog(result){
+ catalogRows=result.rows||[];catalogTotal=Number(result.total)||0;
+ $('catalogStats').replaceChildren(...[['전체 교재','all'],['노출 중','visible'],['숨김','hidden'],['표지 등록','with_cover']].map(([label,key])=>{const card=el('div','stat');card.append(el('span','',label),el('strong',key==='visible'?'green':'',Number(result.counts?.[key]||0).toLocaleString('ko-KR')));return card}));
+ $('catalogTotal').textContent=catalogTotal.toLocaleString('ko-KR')+'건';$('catalogPageText').textContent=(catalogPage+1)+' / '+Math.max(1,Math.ceil(catalogTotal/25));$('catalogPrev').disabled=catalogPage===0;$('catalogNext').disabled=(catalogPage+1)*25>=catalogTotal;
+ if(!catalogRows.length){catalogTableMessage('일치하는 교재가 없습니다.');return}
+ const rows=catalogRows.map(b=>{const tr=el('tr'),bookCell=el('td'),summary=el('div','catalog-info'),img=el('div','catalog-thumb'),title=el('div');
+ paintCatalogCover(img,catalogCoverUrl(b.cover_path));title.append(el('div','catalog-title',b.title),el('p','minor',b.book_type));summary.append(img,title);bookCell.append(summary);
+ const classification=el('td');classification.append(el('b','',b.category+' · '+b.sub_category),el('p','minor',b.year_tag+' 대비'));
+ const author=el('td');author.append(el('b','',b.academy),el('p','minor',b.instructor));
+ const visibility=el('td');visibility.append(el('span','status catalog-status '+(b.catalog_visible?'visible':'hidden-book'),b.catalog_visible?'노출 중':'숨김'));
+ const offers=el('td','nowrap',Number(b.open_offers||0)+'건');const action=el('td'),button=el('button','outline','수정');button.type='button';button.onclick=()=>openBookEditor(b);action.append(button);tr.append(bookCell,classification,author,visibility,offers,action);return tr});
+ $('catalogRows').replaceChildren(...rows)
+}
+async function loadCatalog(){
+ if(!authorized)return;const seq=++catalogSeq;$('catalogError').hidden=true;$('refreshBooks').disabled=true;$('catalogPrev').disabled=$('catalogNext').disabled=true;catalogTableMessage('교재 목록을 불러오는 중입니다.');
+ try{
+ const result=await apiCatalogList($('catalogSearch').value.trim(),$('catalogCategory').value,$('catalogVisibility').value,catalogPage);
+ if(seq!==catalogSeq||!authorized)return;
+ if(!result||!Array.isArray(result.rows))throw Error('Invalid catalog response');
+ if(catalogPage>0&&result.rows.length===0){catalogPage=Math.max(0,Math.ceil(Number(result.total||0)/25)-1);return loadCatalog()}
+ renderCatalog(result)
+ }catch(err){if(seq===catalogSeq&&authorized){catalogTableMessage('교재 목록을 조회하지 못했습니다.');$('catalogError').textContent=catalogErrorText(err);$('catalogError').hidden=false}}
+ finally{if(seq===catalogSeq)$('refreshBooks').disabled=false}
+}
+function releaseBookPreview(){if(bookCoverObjectUrl){URL.revokeObjectURL(bookCoverObjectUrl);bookCoverObjectUrl=null}}
+function paintBookPreview(){paintCatalogCover($('coverPreview'),bookCoverObjectUrl||catalogCoverUrl(bookCoverPath));$('clearCover').disabled=bookBusy||bookFileBusy||(!bookCoverBlob&&!bookCoverPath)}
+function clearCatalogGate(){
+ ++catalogSeq;++bookSession;catalogRows=[];bookDraft=null;bookBusy=false;bookFileBusy=false;bookCoverBlob=null;bookCoverPath=null;releaseBookPreview();$('catalogRows').replaceChildren();$('catalogStats').replaceChildren();$('catalogNotice').hidden=true;$('bookForm').reset();if($('bookDialog').open)$('bookDialog').close()
+}
+function syncSubSuggestions(){
+ $('subSuggestions').replaceChildren(...(catalogSubs[$('bookCategory').value]||[]).map(v=>{const op=el('option');op.value=v;return op}))
+}
+function setBookFormBusy(busy){
+ for(const field of $('bookForm').elements)field.disabled=busy;$('closeBookDialog').disabled=busy;$('saveBook').disabled=busy||bookFileBusy;
+ if(!busy)paintBookPreview()
+}
+function openBookEditor(b=null){
+ if(!authorized||bookBusy||bookFileBusy)return;
+ ++bookSession;bookDraft=b?copy(b):null;releaseBookPreview();bookCoverBlob=null;bookCoverPath=b?.cover_path||null;$('bookForm').reset();setBookFormBusy(false);
+ $('bookDialogTitle').textContent=b?'교재 수정':'신규 교재 등록';$('bookDialogSubtitle').textContent=b?b.title:'교재 정보를 등록하고 노출 상태를 선택하세요.';
+ $('bookTitle').value=b?.title||'';$('bookCategory').value=b?.category||'';$('bookSub').value=b?.sub_category||'';$('bookYear').value=b?.year_tag||'';$('bookType').value=b?.book_type||'';$('bookAcademy').value=b?.academy||'';$('bookInstructor').value=b?.instructor||'';$('bookAliases').value=(b?.aliases||[]).join(', ');$('bookVisible').checked=b?.catalog_visible||false;
+ $('bookRevision').textContent=b?'수정 버전 '+b.catalog_revision:'새 교재는 기본적으로 숨김 상태입니다.';
+ $('bookHistoryNote').hidden=!b;$('bookHistoryNote').textContent=b?'기존 교재 ID와 거래 기록은 유지됩니다. 다른 교재로 바꾸려면 새로 등록해 주세요.'+(b.open_offers?' 현재 열린 호가 '+b.open_offers+'건은 숨겨도 남아 있으며 거래 당사자가 취소할 수 있습니다.':''):'';
+ $('bookSaveMsg').textContent='';$('bookSaveMsg').className='policy-msg';$('coverMsg').textContent='';syncSubSuggestions();paintBookPreview();$('bookDialog').showModal();$('bookTitle').focus()
+}
+function closeBookEditor(){
+ if(bookBusy||bookFileBusy)return;
+ if($('bookDialog').open)$('bookDialog').close()
+}
+async function convertCatalogCover(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8388608||file.size===0)throw Error('JPG·PNG·WEBP 형식, 8MB 이하 파일을 선택해 주세요.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>40000000)throw Error('이미지 해상도가 너무 큽니다.');
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('이미지 변환을 지원하지 않는 브라우저입니다.');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('이미지 변환 실패')),'image/jpeg',.86));
+  if(blob.size>5242880)throw Error('변환된 이미지가 5MB를 초과했습니다.');return blob
+ }finally{bitmap.close()}
+}
+async function onCatalogCoverChange(){
+ const file=$('bookCoverFile').files?.[0];if(!file||bookBusy||bookFileBusy)return;
+ const session=bookSession;bookFileBusy=true;$('coverMsg').textContent='이미지를 확인하는 중입니다.';$('saveBook').disabled=$('closeBookDialog').disabled=$('clearCover').disabled=true;$('bookCoverFile').disabled=true;
+ try{
+  const blob=await convertCatalogCover(file);
+  if(session!==bookSession||!authorized)return;
+  releaseBookPreview();bookCoverBlob=blob;bookCoverPath=null;bookCoverObjectUrl=URL.createObjectURL(blob);$('coverMsg').textContent='표지 미리보기 · 저장할 때 업로드합니다.'
+ }catch(err){if(session===bookSession)$('coverMsg').textContent=err?.message||'이미지 파일을 확인해 주세요.'}
+ finally{if(session===bookSession){bookFileBusy=false;$('saveBook').disabled=$('closeBookDialog').disabled=$('bookCoverFile').disabled=false;paintBookPreview()}}
+}
+function readCatalogInput(){
+ return catalogValidate({title:$('bookTitle').value,category:$('bookCategory').value,sub_category:$('bookSub').value,year_tag:$('bookYear').value,book_type:$('bookType').value,academy:$('bookAcademy').value,instructor:$('bookInstructor').value,aliases:$('bookAliases').value.split(/[,\n]/),catalog_visible:$('bookVisible').checked,cover_path:bookCoverPath})
+}
+async function submitCatalog(e){
+ e.preventDefault();if(!authorized||bookBusy||bookFileBusy)return;
+ let values;try{values=readCatalogInput()}catch(err){$('bookSaveMsg').className='error';$('bookSaveMsg').textContent=err.message;return}
+ const session=bookSession,editing=!!bookDraft;bookBusy=true;setBookFormBusy(true);$('bookSaveMsg').className='muted';$('bookSaveMsg').textContent='저장 중입니다.';
+ try{
+  if(bookCoverBlob){bookCoverPath=await apiCatalogUpload(bookCoverBlob);if(session!==bookSession||!authorized)return;bookCoverBlob=null;values.cover_path=bookCoverPath;$('coverMsg').textContent='표지 업로드 완료'}
+  const saved=await apiCatalogSave(bookDraft?.id||null,bookDraft?.catalog_revision||0,values);if(session!==bookSession||!authorized)return;if(!saved?.id)throw Error('Invalid save response');
+  bookBusy=false;setBookFormBusy(false);$('bookDialog').close();catalogPage=0;$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';await loadCatalog();
+  if(authorized){$('catalogNotice').textContent=editing?'교재 정보가 수정되었습니다.':'신규 교재가 등록되었습니다.';$('catalogNotice').hidden=false}
+ }catch(err){if(session===bookSession&&authorized){$('bookSaveMsg').className='error';$('bookSaveMsg').textContent=catalogErrorText(err)}}
+ finally{if(session===bookSession){bookBusy=false;setBookFormBusy(false)}}
+}
+$('catalogFilter').onsubmit=e=>{e.preventDefault();catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('catalogCategory').onchange=$('catalogVisibility').onchange=()=>{catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('resetCatalog').onclick=()=>{$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('refreshBooks').onclick=()=>{if(!bookBusy&&!bookFileBusy)loadCatalog()};
+$('catalogPrev').onclick=()=>{if(catalogPage>0){catalogPage--;loadCatalog()}};
+$('catalogNext').onclick=()=>{if((catalogPage+1)*25<catalogTotal){catalogPage++;loadCatalog()}};
+$('newBook').onclick=()=>openBookEditor();$('closeBookDialog').onclick=closeBookEditor;$('bookForm').onsubmit=submitCatalog;
+$('bookCategory').onchange=syncSubSuggestions;$('bookCoverFile').onchange=onCatalogCoverChange;
+$('clearCover').onclick=()=>{if(bookBusy||bookFileBusy)return;releaseBookPreview();bookCoverBlob=null;bookCoverPath=null;$('bookCoverFile').value='';$('coverMsg').textContent='표지가 제거됩니다.';paintBookPreview()};
+$('bookDialog').addEventListener('cancel',e=>{if(bookBusy||bookFileBusy)e.preventDefault()});
+$('bookDialog').addEventListener('close',()=>{++bookSession;bookDraft=null;bookCoverBlob=null;bookCoverPath=null;releaseBookPreview();bookBusy=false;bookFileBusy=false;setBookFormBusy(false)});
+
 for(const [value,label] of Object.entries(labels)){const o=el('option','',label);o.value=value;$('statusFilter').append(o)}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction)switchView(b.dataset.view)};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction&&!bookBusy&&!bookFileBusy)switchView(b.dataset.view)};
 $('filterForm').onsubmit=e=>{e.preventDefault();activePage=0;loadTrades()};$('statusFilter').onchange=()=>{activePage=0;loadTrades()};$('resetSearch').onclick=()=>{$('statusFilter').value='';$('search').value='';activePage=0;loadTrades()};$('refreshTrades').onclick=()=>loadTrades();$('prevPage').onclick=()=>{if(activePage>0){activePage--;loadTrades()}};$('nextPage').onclick=()=>{if((activePage+1)*25<lastTotal){activePage++;loadTrades()}};
 $('refreshFees').onclick=()=>{if(!busyFee)loadFees()};$('betaMode').onchange=syncEffective;$('closeDialog').onclick=()=>{if(!busyAction)$('tradeDialog').close()};$('tradeDialog').addEventListener('cancel',e=>{if(busyAction)e.preventDefault()});$('tradeDialog').addEventListener('close',()=>{++detailSeq;currentTrade=null});
-$('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
+$('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee||bookBusy||bookFileBusy)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
 async function init(){
  if(demo){await openApp();return}
  try{if(!window.supabase)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.onload=resolve;script.onerror=reject;document.head.append(script)});
