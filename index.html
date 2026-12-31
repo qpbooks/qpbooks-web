@@ -148,6 +148,158 @@ button,input,select{font-family:inherit}
 @media(min-width:721px) and (max-width:840px){.header-inline-search{display:none}#headerSearchToggle{display:grid}.portal .categories{grid-template-columns:repeat(2,minmax(0,1fr))}.portal{padding-top:52px}.market-layout{grid-template-columns:minmax(0,1fr) 255px}.market-detail{padding:14px}.portal-benefits{grid-template-columns:repeat(2,1fr);gap:18px 0}.portal-benefit:nth-child(3){border-left:0}}
 @media(prefers-reduced-motion:reduce){.market-card,.book-card{transition:none}}
 
+
+/* QP BOOKS — restrained, exchange-style visual system */
+:root{--ink:#171a1c;--muted:#62686d;--line:#dfe3e5;--bg:#f5f6f6;--green:#00b247;--green-dark:#007e32;--radius:3px;--shadow:none}
+body{color:var(--ink);background:#fff;letter-spacing:-.018em}
+.qp-icon{stroke-linecap:square;stroke-linejoin:miter;stroke-width:1.65}
+.top{border-bottom:1px solid #d9dfe1}
+.topbar{height:72px}
+.logo b{font-size:27px;font-weight:800;letter-spacing:-.035em}
+.logo small{font-weight:500;color:#757b7e}
+.header-inline-search{border:1px solid #c9ced0;border-radius:3px}
+.header-inline-search button{background:#202629}
+.topright .my-btn{border-color:#333a3d;border-radius:3px;font-weight:600}
+.topright .text-action{font-weight:550}
+.market-nav button{font-weight:600}
+.market-nav button[aria-current="page"]{font-weight:700}
+.header-search,.header-search-form input,.header-search-submit,.header-search-close{border-radius:3px}
+.header-search{box-shadow:0 4px 16px #141a1c12}
+#view-home .wrap{max-width:1240px}
+.portal{background:#fff;min-height:calc(100vh - 153px);padding:76px 0 48px}
+.portal:before,.portal:after{display:none}
+.portal-heading{text-align:left;margin-bottom:30px;padding-bottom:28px;border-bottom:2px solid #262d30}
+.portal-heading h1{font-size:clamp(32px,4vw,52px);font-weight:730;letter-spacing:-.045em;line-height:1.2}
+.portal-heading h1 strong{color:var(--ink);font-weight:730}
+.portal-heading p{font-size:16px;color:#62686d;font-weight:450;margin-top:15px}
+.portal .categories{gap:14px}
+.market-card[data-market],.market-symbol[data-market],.market-symbol{--market-bg:#fff;--market-border:#d9dfe1;--market-color:#363e42}
+.market-card{position:relative;min-height:246px;align-items:flex-start;text-align:left;padding:25px 23px 0;background:white;border:1px solid #d5dadc;border-radius:3px;box-shadow:none;overflow:hidden;transition:border-color .15s,background .15s}
+.market-card:hover,.market-card:focus-visible{transform:none;border-color:var(--green-dark);background:#f8fbf9;box-shadow:none}
+.market-card>.qp-icon{width:37px;height:37px;stroke-width:1.65;color:#2f383c;margin-bottom:24px}
+.market-card h2{font-size:29px;font-weight:700;letter-spacing:-.035em;line-height:1.25}
+.market-card p{font-size:13px;font-weight:450;color:#62686d;line-height:1.55;margin:8px 0 24px}
+.market-enter{position:static;height:auto;min-height:54px;margin:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:none;color:#087b35;border-top:1px solid #d9dfe1;border-radius:0;font-size:14px;font-weight:650}
+.market-enter .qp-icon{width:17px;height:17px;color:currentColor;margin:0;stroke-width:1.8}
+.market-card:hover .market-enter{color:#005d29}
+.portal-benefits{border:1px solid #e1e4e5;border-radius:3px;margin-top:30px;padding:23px 10px;background:#f6f7f7;box-shadow:none}
+.portal-benefit+.portal-benefit{border-color:#d9dfe1}
+.portal-benefit{gap:12px}
+.portal-benefit .qp-icon{width:26px;height:26px;color:#434d51;stroke-width:1.65}
+.portal-benefit strong{font-weight:650;font-size:14px}
+.portal-benefit small{font-size:12px;color:#62686d}
+.portal-benefit .shipping-price{font-weight:700;font-size:17px;color:#087b35}
+.portal-tools{justify-content:flex-start;margin-top:22px;gap:22px;color:#565f62;font-size:13px;font-weight:500}
+.portal-tools button+button{border-left:1px solid #d9dfe1;padding-left:22px}
+.market-page{padding-top:25px}
+.market-heading{padding:12px 0 22px;border-bottom:2px solid #292f31}
+.market-title-group{gap:15px}
+.market-symbol[data-market],.market-symbol{height:58px;width:58px;background:#f5f6f6;border:1px solid #dfe3e5;border-radius:3px;color:#353e42}
+.market-symbol .qp-icon{width:31px;height:31px;stroke-width:1.65}
+.market-page .page-title{font-size:33px;line-height:1.2;font-weight:700;letter-spacing:-.03em}
+.market-page .page-sub{font-size:14px;color:#646c70}
+.market-perks span{font-weight:500;color:#3c464a}
+.market-perks .qp-icon{color:#49575b;width:19px;height:19px}
+.market-tabs{min-height:50px;gap:25px;border-bottom:1px solid #d9dfe1}
+.market-tab{font-weight:500;font-size:14px}
+.market-tab[aria-pressed="true"]{font-weight:650}
+.market-search input,.market-search button{border-radius:3px}
+.market-search button{background:#252c2f}
+.market-filters select{border-radius:3px;background:#fff;border-color:#d6dbde;color:#3b4448;font-size:13px}
+.market-filters select.active{background:#f4f8f5;border-color:#79b38c;color:#086b2d}
+.market-page .results-head{font-size:14px;font-weight:600;border-bottom:1px solid #e4e7e9;padding-bottom:12px;margin:20px 0 13px}
+.market-page .book-card{border-radius:3px;transform:none;transition:border-color .15s}
+.market-page .book-card:hover{transform:none;border-color:#a3aaa9}
+.market-page .book-card.is-selected{border-color:#00883b;box-shadow:0 0 0 1px #00883b}
+.market-page .cover-zone{background:#f3f5f5;border-bottom:1px solid #e6e9ea}
+.market-page .book-name{font-size:14px;font-weight:620;letter-spacing:-.015em}
+.market-page .book-meta{font-size:11px;font-weight:500;color:#6b7477}
+.market-page .book-price{font-weight:550}
+.market-detail{top:90px;border-radius:3px;border:1px solid #d8dee0;padding:18px;margin-top:15px}
+.market-detail .detail-grid{display:grid;grid-template-columns:88px minmax(0,1fr);gap:9px 13px;align-items:start}
+.market-detail .detail-grid>div:not(.detail-cover){display:contents}
+.market-detail .detail-grid>div:not(.detail-cover)>*{grid-column:1/-1;min-width:0}
+.market-detail .detail-grid>div:not(.detail-cover)>.book-meta:first-child,.market-detail .detail-grid>div:not(.detail-cover)>.detail-title{grid-column:2}
+.market-detail .detail-cover{grid-column:1;grid-row:1/span 2;min-height:0;padding:8px;background:#f3f5f5;border:1px solid #ecefef;border-radius:2px;margin:0}
+.market-detail .detail-cover .cover{width:65px;height:90px;padding:7px 7px 7px 9px;box-shadow:2px 2px 3px #12221e22}
+.market-detail .detail-cover .cover b{font-size:9px}
+.market-detail .detail-cover .cover small,.market-detail .detail-cover .cover .cover-foot{font-size:6px}
+.market-detail .detail-title{font-size:17px;line-height:1.4;letter-spacing:-.02em;margin:0;font-weight:680;word-break:keep-all}
+.market-detail .detail-grid>div:not(.detail-cover)>.book-meta:nth-of-type(2){margin-top:12px}
+.grade-row{margin:4px 0;gap:0}
+.grade-row button{border-radius:0;border-color:#d8dde0;font-weight:600;padding:11px 7px}
+.grade-row button+button{margin-left:-1px}
+.grade-row button.active{position:relative;background:#f0f8f2;color:#007b32;border-color:#008d3b;z-index:1}
+.market-detail .detail-heading{margin:7px 0 0;padding:14px 0 1px;border-top:2px solid #293033;font-size:17px;font-weight:700}
+.order-placeholder,.market-detail .order-placeholder{margin:0;border-radius:0;background:#f6f7f7;padding:13px;border:1px solid #e1e5e7}
+.order-placeholder b{font-weight:650}
+.notice,.market-detail .notice{border-radius:2px;background:#f5f7f6;border:1px solid #e2e7e4;color:#48564e;font-size:12px;margin-top:8px}
+.page-title{font-weight:700;letter-spacing:-.03em}
+.page-sub{color:#657075}
+.panel,.filters,.empty,.step{border-radius:3px;box-shadow:none}
+.step{background:#f1f3f3}
+.primary,.dark,.secondary,.auth-form input,.modal-box,.close,.toast,.header-search,.search-form{border-radius:3px;box-shadow:none}
+.primary,.dark,.secondary{font-weight:650}
+.modal-box{box-shadow:0 12px 45px #0002}
+.modal-box .detail-cover{border-radius:3px}
+.modal-box .detail-title{font-weight:700}
+.close{background:#f4f5f5}
+.footer{border-color:#d9dfe1;background:#fafbfb;padding:24px 0}
+.bottom-nav .plus{background:#263033;border-radius:3px;font-weight:400}
+.bottom-nav{border-top:1px solid #d9dfe1}
+@media(min-width:721px) and (max-width:970px){
+  .market-card{padding:23px 17px 0;min-height:230px}
+  .market-card h2{font-size:24px}
+  .market-card p{font-size:12px}
+  .market-detail{padding:14px}
+  .market-detail .detail-grid{grid-template-columns:76px minmax(0,1fr);gap:8px 10px}
+  .market-detail .detail-cover .cover{width:56px;height:79px}
+  .market-detail .detail-title{font-size:15px}
+  .portal-benefit{gap:8px}
+}
+@media(max-width:720px){
+  .topbar{height:63px}
+  .logo b{font-size:25px;letter-spacing:-.04em}
+  .mobile-menu.open{top:63px}
+  .portal{padding:32px 0 30px}
+  .portal-heading{text-align:left;padding-bottom:24px;margin-bottom:18px}
+  .portal-heading h1{font-size:clamp(28px,7.5vw,38px);line-height:1.25}
+  .portal-heading .mobile-break{display:block}
+  .portal-heading p{margin:12px 0 0;max-width:285px;font-size:14px}
+  .portal .categories{gap:10px}
+  .market-card{padding:17px 13px 0;min-height:166px;border-radius:3px}
+  .market-card>.qp-icon{width:28px;height:28px;margin-bottom:12px}
+  .market-card h2{font-size:22px;font-weight:700}
+  .market-card p{font-size:11px;line-height:1.4;margin:6px 0 13px;padding:0}
+  .market-enter{position:static;height:auto;min-height:36px;width:100%;font-size:11px;gap:3px;color:#087b35}
+  .market-enter .qp-icon{width:13px;height:13px;color:currentColor}
+  .portal-benefits{padding:4px 13px;margin-top:20px;border-radius:3px;background:#f6f7f7}
+  .portal-benefit{padding:11px 3px;gap:11px}
+  .portal-benefit .qp-icon{width:23px;height:23px}
+  .portal-benefit+.portal-benefit{border-top:1px solid #d9dfe1}
+  .portal-benefit strong{font-size:13px}
+  .portal-benefit small{font-size:11px}
+  .portal-benefit .shipping-price{font-size:14px}
+  .portal-tools{margin-top:18px;gap:12px;font-size:12px}
+  .portal-tools button+button{padding-left:12px}
+  .market-page{padding-top:12px}
+  .market-heading{padding:10px 0 16px}
+  .market-symbol[data-market],.market-symbol{width:48px;height:48px}
+  .market-symbol .qp-icon{width:27px;height:27px}
+  .market-title-group{gap:11px}
+  .market-page .page-title{font-size:26px}
+  .market-page .page-sub{font-size:12px}
+  .market-tabs{min-height:44px;gap:17px}
+  .market-search{margin-top:13px}
+  .market-filters select{font-size:12px;max-width:145px}
+  .market-page .results-head{margin:15px 0 12px;padding-bottom:10px}
+  .market-page .book-card{border-radius:3px}
+  .market-page .book-name{font-size:13px}
+  .market-page .cover-zone{height:145px}
+  .modal-box{border-radius:3px}
+}
+@media(prefers-reduced-motion:reduce){.market-card,.book-card{transition:none}}
+
 </style>
 </head>
 <body>
