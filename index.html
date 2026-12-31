@@ -632,6 +632,27 @@ function openCategory(cat,push=true){if(!MARKET_INFO[cat])cat='전체';selectedC
 function handleSearch(val){searchQuery=String(val??'').trim();$('appSearchInput').value=$('desktopSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
 function resetFilters(){cleanFilters();searchQuery='';$('appSearchInput').value=$('desktopSearch').value=$('exploreSearch').value='';renderExplore()}
 function uniq(a){return [...new Set(a.filter(Boolean))]}
+// Preserve explicitly assigned exam subjects. Older catalog rows sometimes have only a broad
+// classification; infer specific subjects from the actual title/search aliases, not the broad tag.
+const legacySubjectTerms={
+  '5급 공채':['5급'],'7급 공채':['7급'],'9급 공채':['9급'],
+  '공인회계사(CPA)':['공인회계사','CPA'],'세무사(CTA)':['세무사','CTA'],
+  '사탐':['사회탐구','생활과윤리','윤리와사상','한국지리','세계지리','동아시아사','세계사','사회문화','정치와법'],
+  '과탐':['과학탐구','물리학','화학','생명과학','지구과학'],
+  '직탐':['직업탐구']
+};
+function subjectSearchKey(value){return String(value??'').normalize('NFKC').toLowerCase().replace(/[\s·･・()\-_/]/g,'')}
+function matchesSubcategory(book,selected){
+  if(selected==='전체'||selected===book.subCategory)return true;
+  const subjects=SUB_CATEGORIES[book.category]||[];
+  if(!subjects.includes(selected)||subjects.includes(book.subCategory))return false;
+  const aliases=Array.isArray(book.aliases)?book.aliases:[];
+  const queryTerms=[selected,...(legacySubjectTerms[selected]||[])];
+  for(const rule of ALIAS_RULES)if(subjectSearchKey(rule.target)===subjectSearchKey(selected))queryTerms.push(...rule.keywords);
+  const keys=queryTerms.map(subjectSearchKey).filter(Boolean);
+  return [book.title,...aliases].some(value=>{const field=subjectSearchKey(value);return keys.some(key=>field.includes(key))});
+}
+
 function filterSelect(label,values,current,onChange,allLabel=label){
   const wrap=el('label');const select=el('select',current==='전체'?'':'active');select.setAttribute('aria-label',label);
   for(const val of uniq(['전체',...values])){const opt=el('option','',val==='전체'?allLabel:val);opt.value=val;select.append(opt)}
@@ -648,7 +669,7 @@ function renderExplore(){
   f.replaceChildren(filterSelect('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterSelect('출판사·학원',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterSelect('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v),filterSelect('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v));
   const sort=el('select');sort.setAttribute('aria-label','정렬');for(const [value,label] of [['title','교재명순'],['title-desc','교재명 역순']]){const option=el('option','',label);option.value=value;sort.append(option)}sort.value=currentSort;sort.onchange=()=>{currentSort=sort.value;renderExplore();$('filters').querySelector('[aria-label="정렬"]')?.focus()};f.append(sort);
   const q=searchQuery.toLowerCase(),alias=ALIAS_RULES.find(r=>r.keywords.some(k=>k.toLowerCase()===q)),target=alias?.target.toLowerCase(),match=(a,v)=>a==='전체'||a===v;
-  const result=scope.filter(b=>match(selectedSubCategory,b.subCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target))))).sort((a,b)=>currentSort==='title-desc'?b.title.localeCompare(a.title,'ko'):a.title.localeCompare(b.title,'ko'));
+  const result=scope.filter(b=>matchesSubcategory(b,selectedSubCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target))))).sort((a,b)=>currentSort==='title-desc'?b.title.localeCompare(a.title,'ko'):a.title.localeCompare(b.title,'ko'));
   $('exploreCount').textContent=result.length;renderList($('exploreGrid'),result);
   if(!result.some(b=>b.id===currentBookId)){currentBookId=result[0]?.id||null;currentGrade='S'}
   renderMarketDetail();

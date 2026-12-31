@@ -32,3 +32,22 @@ assert.match(paid,/사진 제출/);assert.match(paid,/QP 입고 송장 정보/);
 const buyer=flatten(run('renderOwnTradeRow({...fixture,side:"buy",payment_status:"awaiting_payment"},"테스트 교재")'));
 assert.match(buyer,/테스트 결제/);assert.doesNotMatch(buyer,/판매자 사진 제출 대기/);
 console.log('PASS: actual member script renders correct financial statuses and gates photo/shipping actions');
+// Regression: legacy general categories must not make correctly titled books unfindable.
+const subjects=[
+ [{category:'자격증',subCategory:'국가기술·전문자격',title:'2026 시나공 정보처리기사 필기 기출문제집',aliases:['정처기']},'정보처리기사',true],
+ [{category:'자격증',subCategory:'국가기술·전문자격',title:'2026 시나공 정보처리기사 필기 기출문제집',aliases:['정처기']},'전기기사',false],
+ [{category:'공무원',subCategory:'5급·7급·9급·경찰',title:'2027 9급 공무원 행정법 기출문제집',aliases:[]},'9급 공채',true],
+ [{category:'공무원',subCategory:'5급·7급·9급·경찰',title:'2027 9급 공무원 행정법 기출문제집',aliases:[]},'5급 공채',false],
+ [{category:'수능',subCategory:'국어·수학·영어·탐구',title:'2027 대비 시대인재 서바이벌 국어 실전모의고사',aliases:[]},'국어',true],
+ [{category:'수능',subCategory:'국어·수학·영어·탐구',title:'2027 대비 시대인재 서바이벌 국어 실전모의고사',aliases:[]},'수학',false],
+ [{category:'수능',subCategory:'국어·수학·영어·탐구',title:'2027 수능 수학 n제 실전편',aliases:[]},'수학',true],
+ [{category:'수능',subCategory:'수학',title:'2026 김범찬 모의고사',aliases:[]},'수학',true],
+ [{category:'수능',subCategory:'국어',title:'국어 자료에 수학 관련 지문 포함',aliases:[]},'수학',false],
+ [{category:'자격증',subCategory:'기타',title:'정처기 필기',aliases:['정처기']},'정보처리기사',true],
+ [{category:'공무원',subCategory:'5급·7급·9급·경찰',title:'2027 9급 교재',aliases:[]},'5급·7급·9급·경찰',true]
+];
+for(const [book,selected,expected] of subjects){
+ ctx.testBook=book;ctx.testSubject=selected;
+ assert.equal(run('matchesSubcategory(testBook,testSubject)'),expected,book.title+' / '+selected);
+}
+console.log('PASS: 11 legacy/canonical exam-subcategory filter cases');
