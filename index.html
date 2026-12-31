@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <title>큐피북스 (QP-BOOKS) - 가장 빠른 수험서 거래소</title>
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
 <style>
 :root{--green:#00b247;--green-dark:#00873a;--ink:#171a1d;--muted:#697078;--line:#e5e9e9;--bg:#f7f9f8;--surface:#fff;--radius:18px;--shadow:0 4px 18px #152f2610}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.035em}button,input,select{font:inherit}button{border:0;background:none;color:inherit;cursor:pointer}button:disabled{cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #00b24777;outline-offset:3px}h1,h2,h3,p{margin:0}button,input{letter-spacing:inherit}button{padding:0}.hidden,[hidden]{display:none!important}.wrap{max-width:1240px;margin:auto;padding:0 32px}.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}.topbar{height:84px;display:flex;align-items:center;gap:52px}.logo{display:flex;flex-direction:column;text-align:left;flex:none;line-height:1.06}.logo b{font-weight:950;font-size:29px;letter-spacing:-.09em}.logo b span{color:var(--green)}.logo small{margin-top:6px;font-size:10px;color:#6d7374;font-weight:650;letter-spacing:-.03em}.nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:750}.nav button:hover,.nav button.active{color:var(--green-dark)}.topright{margin-left:auto;display:flex;align-items:center;gap:18px}.my-btn{padding:11px 20px;border:1.6px solid var(--ink);border-radius:100px;white-space:nowrap;font-size:14px;font-weight:750}.my-btn:hover{border-color:var(--green);color:var(--green-dark)}.icon-button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%}.icon-button:hover{background:var(--bg)}.search-icon{display:inline-block;width:17px;height:17px;border:2px solid currentColor;border-radius:100%;position:relative;flex:none;margin-right:3px}.search-icon:after{content:"";position:absolute;width:8px;height:2px;background:currentColor;transform:rotate(44deg);bottom:-4px;right:-5px;border-radius:2px}.person-icon{width:21px;height:21px;position:relative;display:block}.person-icon:before{content:"";position:absolute;left:7px;top:0;width:8px;height:8px;border-radius:50%;border:1.7px solid currentColor}.person-icon:after{content:"";position:absolute;left:2px;bottom:0;width:18px;height:10px;border:1.7px solid currentColor;border-radius:12px 12px 5px 5px}.home-icon{width:19px;height:17px;border:1.8px solid currentColor;border-top:0;border-radius:2px;position:relative;margin-top:6px}.home-icon:before{content:"";position:absolute;left:1px;top:-7px;width:13px;height:13px;border-top:1.8px solid currentColor;border-left:1.8px solid currentColor;transform:rotate(45deg)}.hamburger{display:none;gap:4px;flex-direction:column}.hamburger i{display:block;width:21px;height:2px;background:var(--ink);border-radius:2px}.header-search{position:absolute;top:calc(100% + 8px);right:max(32px,calc((100% - 1240px)/2 + 32px));width:min(492px,calc(100% - 64px));padding:12px;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px #152f2626}.header-search-form{display:flex;align-items:center;gap:8px;min-width:0}.header-search-form input{flex:1;min-width:0;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:14px}.header-search-form input:focus{border-color:var(--green);outline:2px solid #00b24730;outline-offset:0}.header-search-submit{flex:none;height:44px;padding:0 19px;background:var(--ink);color:white;border-radius:9px;font-size:14px;font-weight:750}.header-search-submit:hover{background:var(--green-dark)}.header-search-close{flex:none;width:32px;height:40px;border-radius:8px;font-size:25px;color:var(--muted);line-height:1}.header-search-close:hover{background:var(--bg);color:var(--ink)}#headerSearchToggle[aria-expanded=true]{background:var(--bg);color:var(--green-dark)}.mobile-menu{display:none}.preview-note{background:#f0f6f2;color:#52665b;text-align:center;padding:7px 12px;font-size:12px;font-weight:650}
@@ -13,51 +14,208 @@
 .home-content{padding-top:28px;padding-bottom:32px}.categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.category{min-width:0;text-align:left;position:relative;min-height:130px;padding:17px 20px 18px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:white;transition:transform .15s,border-color .15s}.category:hover{transform:translateY(-3px);border-color:#91dfad}.category .cat-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;margin-bottom:9px;font-size:24px;background:#e5f6ec;color:#008b3d;line-height:1}.category:nth-child(2) .cat-icon{background:#e6effb;color:#335d9b}.category:nth-child(3) .cat-icon{background:#e9edf5;color:#263c65}.category:nth-child(4) .cat-icon{background:#e8f0ff;color:#315787}.category h3{font-size:20px;font-weight:850}.category p{color:var(--muted);font-size:13px;line-height:1.4;margin-top:5px;padding-right:20px}.cat-arrow{position:absolute;right:17px;bottom:18px;width:24px;height:24px;border-radius:50%;color:#fff;background:#82929e;display:grid;place-items:center;font-size:16px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 15px}.section-head h2{font-size:25px;font-weight:900;letter-spacing:-.065em}.section-head button{font-size:14px;font-weight:700;white-space:nowrap}.section-head button:hover{color:var(--green-dark)}.book-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.book-card{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:left;transition:transform .15s,border-color .15s}.book-card:hover{transform:translateY(-3px);border-color:#a0dbb3}.cover-zone{height:172px;background:linear-gradient(145deg,#fafbfa,#f0f3f2);display:grid;place-items:center;padding:13px}.cover{position:relative;width:111px;height:146px;padding:13px 12px 13px 15px;border-radius:3px 5px 5px 3px;background:var(--cover,#00663d);box-shadow:6px 5px 8px #172e2c26,inset 5px 0 #0002;color:white;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden}.cover:after{content:"";position:absolute;bottom:0;right:0;width:70px;height:25px;transform:skewX(-24deg) translateX(7px);background:#ffffff25}.cover small{font-size:9px;font-weight:650;line-height:1.2;color:#ffffffca;letter-spacing:0}.cover b{font-size:14px;line-height:1.25;letter-spacing:-.06em;word-break:break-word;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.cover .cover-foot{font-size:9px;font-weight:750;letter-spacing:.04em}.book-info{padding:13px 15px 16px;flex:1;display:flex;flex-direction:column;gap:6px}.book-meta{font-size:11px;color:var(--muted);font-weight:650}.book-name{font-size:15px;line-height:1.45;font-weight:740;min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}.book-price{font-size:14px;color:var(--green-dark);font-weight:850;margin-top:auto}.book-price small{color:var(--muted);font-size:12px;font-weight:600}.benefits{margin-top:27px;padding:17px 24px;border-radius:18px;background:#eaf7ef;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:0;align-items:center}.benefit{display:flex;justify-content:center;align-items:center;gap:12px;border-right:1px solid #b9dcc7;padding:2px 14px}.benefit i{font-size:25px;color:var(--green);font-style:normal}.benefit b{display:block;font-size:14px}.benefit small{font-size:12px;color:#4e6156}.primary,.dark,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;padding:13px 21px;font-weight:800;font-size:14px}.primary{background:var(--green);color:white}.primary:hover{background:var(--green-dark)}.dark{background:#171a1d;color:white;border-radius:100px;margin-left:22px;white-space:nowrap}.secondary{border:1px solid var(--line);background:white}.secondary:hover{border-color:var(--green)}.page{padding-top:34px;padding-bottom:48px;min-height:65vh}.page-title{font-size:29px;font-weight:900;margin-bottom:6px}.page-sub{font-size:14px;color:var(--muted);margin-bottom:24px}.filters{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:24px}.filter-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:8px 0}.filter-row+ .filter-row{border-top:1px solid #f0f2f1}.filter-label{width:82px;flex:none;font-weight:750;font-size:13px}.filter-btn{border:1px solid var(--line);padding:8px 12px;font-size:13px;border-radius:100px;font-weight:600}.filter-btn:hover{border-color:var(--green)}.filter-btn.active{background:#e6f7ed;border-color:#b5e3c8;color:#007b35;font-weight:800}.results-head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px;font-size:14px;color:var(--muted)}.results-head b{color:var(--green-dark)}.empty{grid-column:1/-1;padding:40px 20px;text-align:center;border:1px dashed #d4dcd8;border-radius:15px;background:#f9fbfa;color:var(--muted);font-size:14px}.panel{max-width:800px;padding:24px;border:1px solid var(--line);border-radius:18px;background:white;box-shadow:var(--shadow)}.panel p{line-height:1.6;color:var(--muted);font-size:14px}.panel h2{font-size:19px;margin-bottom:12px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.step{padding:16px;background:var(--bg);border-radius:12px;font-size:14px;font-weight:750;text-align:center}.step span{display:block;color:var(--green-dark);margin-bottom:8px;font-size:23px}.footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px}.footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.bottom-nav{display:none}.modal{position:fixed;inset:0;z-index:100;background:#15201d80;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.modal-box{width:min(100%,840px);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:28px;position:relative;box-shadow:0 25px 80px #0003}.close{position:absolute;top:16px;right:16px;font-size:29px;line-height:1;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--muted)}.close:hover{color:var(--ink)}.detail-grid{display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:start}.detail-cover{padding:20px;min-height:260px;background:var(--bg);display:grid;place-items:center;border-radius:15px}.detail-cover .cover{width:145px;height:195px}.detail-cover .cover b{font-size:21px}.detail-title{font-size:23px;line-height:1.4;font-weight:850;margin:7px 34px 14px 0;word-break:keep-all}.grade-row{display:flex;gap:8px;margin:14px 0}.grade-row button{flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:13px;font-weight:750}.grade-row button.active{color:var(--green-dark);background:#e7f7ed;border-color:var(--green)}.order-placeholder{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px;margin:12px 0;color:var(--muted)}.order-placeholder b{display:block;color:var(--ink);margin-bottom:8px}.notice{border-radius:12px;background:#f1f8f4;padding:14px;font-size:13px;line-height:1.6;color:#44624f;margin-top:14px}.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#1b2420;color:white;padding:13px 20px;border-radius:13px;font-size:14px;z-index:200;max-width:90vw;box-shadow:var(--shadow);text-align:center}.auth-form{display:grid;gap:12px;margin-top:18px}.auth-form input{padding:13px;border:1px solid var(--line);border-radius:10px;width:100%}.auth-actions{display:flex;gap:10px}.auth-actions button{flex:1}.auth-msg{min-height:22px;color:#a34a3f;font-size:13px;line-height:1.45}
 @media(max-width:1000px){.topbar{gap:28px}.nav{gap:18px}.wrap{padding-left:24px;padding-right:24px}.hero-inner{min-height:310px}.hero-art{transform:scale(.9)}.category{padding:15px}.category p{font-size:11px}.book-name{font-size:14px}.benefit{padding:0 8px;gap:8px}}
 @media(max-width:720px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.wrap{padding:0 18px}.topbar{height:66px;gap:10px}.logo b{font-size:24px}.logo small{font-size:9px;margin-top:4px}.nav,.topright .my-btn{display:none!important}.header-search{left:12px;right:12px;width:auto;top:calc(100% + 5px);padding:9px}.header-search-form{gap:5px}.header-search-form input{height:43px;font-size:16px;padding:0 10px}.header-search-submit{height:43px;padding:0 13px}.header-search-close{width:28px}.topright{gap:10px}.hamburger{display:flex;align-items:center;justify-content:center}.mobile-menu.open{display:flex;position:absolute;top:66px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:15px 20px;gap:18px;justify-content:space-between;font-size:14px;font-weight:750;box-shadow:var(--shadow)}.hero:after{right:-330px;bottom:-345px}.hero-inner{display:block;min-height:auto;padding-top:25px;padding-bottom:24px}.hero h1{font-size:clamp(26px,6.9vw,35px);line-height:1.24;letter-spacing:-.08em}.hero p{font-size:13px;line-height:1.5;margin:12px 0 0}.hero-art{display:none}.search-form{height:47px;max-width:none}.search-form input{padding:0 15px;font-size:13px}.search-form button{width:49px}.home-content{padding-top:18px;padding-bottom:22px}.categories{gap:8px}.category{padding:11px 3px 12px;min-height:83px;display:flex;flex-direction:column;align-items:center;border-radius:12px;text-align:center}.category .cat-icon{width:33px;height:33px;font-size:21px;margin-bottom:5px}.category h3{font-size:13px;letter-spacing:-.055em}.category p,.cat-arrow{display:none}.section-head{margin:24px 0 10px}.section-head h2{font-size:21px}.section-head button{font-size:12px}.book-grid{grid-template-columns:1fr;gap:8px}.book-card{flex-direction:row;align-items:center;min-height:96px;border-radius:12px;padding:8px;box-shadow:0 2px 8px #152f2607}.cover-zone{width:81px;height:86px;padding:6px;flex:none;border-radius:8px}.cover{width:55px;height:73px;padding:6px 6px 6px 8px}.cover b{font-size:8px;line-height:1.2;-webkit-line-clamp:4}.cover small,.cover .cover-foot{font-size:6px}.cover:after{height:10px;width:30px}.book-info{padding:5px 10px;gap:4px;min-width:0;width:100%}.book-meta{font-size:10px}.book-name{font-size:14px;min-height:0;-webkit-line-clamp:2}.book-price{font-size:12px;margin-top:3px}.book-price small{font-size:11px}.benefits{margin-top:21px;padding:15px 10px;grid-template-columns:repeat(3,1fr);border-radius:14px;gap:10px 0}.benefit{flex-direction:column;gap:3px;text-align:center;padding:0 5px}.benefit:nth-child(3){border-right:0}.benefit i{font-size:18px}.benefit b{font-size:12px}.benefit small{font-size:10px}.benefits .dark{grid-column:1/-1;margin:0;border-radius:11px;padding:11px}.bottom-nav{display:grid;position:fixed;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);z-index:30}.bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;color:#525b61}.bottom-nav button.active{color:var(--green-dark)}.bottom-nav .plus{background:var(--green);color:white;width:31px;height:31px;font-size:23px;line-height:31px;border-radius:50%;margin-top:-5px}.bottom-nav .search-icon{width:18px;height:18px}.page{padding-top:23px;padding-bottom:30px}.page-title{font-size:25px}.page-sub{font-size:13px}.filters{padding:12px}.filter-label{width:100%;margin-bottom:3px}.filter-btn{font-size:12px;padding:7px 10px}.steps{grid-template-columns:repeat(2,1fr)}.modal{padding:12px}.modal-box{padding:20px;max-height:88vh;border-radius:16px}.detail-grid{grid-template-columns:1fr;gap:16px}.detail-cover{min-height:145px;padding:12px}.detail-cover .cover{width:90px;height:120px}.detail-cover .cover b{font-size:14px}.detail-title{font-size:20px;margin-right:0}.toast{bottom:88px}.footer{padding:20px 0}.preview-note{font-size:11px}}
+
+/* QP BOOKS: four dedicated markets, responsive typography and layout */
+:root{--ink:#111715;--muted:#65706b;--line:#e6ebe8;--green:#00b247;--green-dark:#008a37;--radius:16px;--shadow:none}
+body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;letter-spacing:-.025em}
+button,input,select{font-family:inherit}
+.qp-icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.icon-sprite{display:none}
+.topbar{max-width:1500px;height:78px;gap:22px;justify-content:space-between}
+.logo{flex-shrink:0;display:flex;flex-direction:row;align-items:center;gap:14px;white-space:nowrap}
+.logo b{font-size:30px;letter-spacing:-.055em;font-weight:850;line-height:1}
+.logo small{font-size:12px;letter-spacing:-.025em;font-weight:500;margin:0 0 0 0;padding-left:14px;border-left:1px solid var(--line)}
+.market-nav{display:flex;gap:22px;align-items:stretch;height:100%;white-space:nowrap}
+.market-nav button{position:relative;font-weight:650;font-size:15px}
+.market-nav button[aria-current="page"]{color:var(--green-dark);font-weight:800}
+.market-nav button[aria-current="page"]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green)}
+.header-inline-search{flex:1;max-width:350px;min-width:145px;display:flex;align-items:center;border:1px solid #a9cdb6;border-radius:8px;height:43px;overflow:hidden}
+.header-inline-search:focus-within{border-color:var(--green);outline:2px solid #00b24726}
+.header-inline-search input{flex:1;min-width:0;padding:0 13px;height:100%;border:none;outline:none;background:transparent;font-size:13px}
+.header-inline-search input:focus-visible{outline:none}
+.header-inline-search button{background:var(--green);color:white;height:100%;width:48px;display:grid;place-items:center;flex:none}
+.header-inline-search .qp-icon{width:20px;height:20px}
+.topright{margin-left:0;gap:13px;flex:none}
+.topright .text-action{font-size:13px;font-weight:650;white-space:nowrap}
+.topright .text-action:hover{color:var(--green-dark)}
+.topright .my-btn{padding:9px 14px;font-size:13px;border:1px solid #d9dfdb}
+#headerSearchToggle{display:none}
+#view-home .wrap{max-width:1240px}
+.portal{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 155px);padding:80px 0 48px;background:linear-gradient(180deg,#f9fcfa 0,#fff 52%)}
+.portal:before,.portal:after{content:"";position:absolute;z-index:-1;pointer-events:none;width:470px;height:130px;background:linear-gradient(100deg,#dff7e9,#f3fbf6);border-radius:50%;transform:rotate(-31deg);opacity:.72}
+.portal:before{top:8px;left:-200px}.portal:after{top:54px;right:-220px}
+.portal-heading{text-align:center;margin-bottom:44px}
+.portal-heading h1{font-size:clamp(38px,4.3vw,60px);font-weight:800;line-height:1.2;letter-spacing:-.055em;word-break:keep-all}
+.portal-heading h1 strong{color:var(--green-dark);font-weight:800}
+.portal-heading p{margin-top:16px;font-size:18px;font-weight:450;color:#58635d;line-height:1.55;word-break:keep-all}
+.portal-heading .mobile-break{display:none}
+.portal .categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.market-card,.market-symbol{--market-bg:#eaf9ef;--market-border:#d8eee0;--market-color:#078e3e}
+.market-card[data-market="국가고시"],.market-symbol[data-market="국가고시"]{--market-bg:#f2f1fc;--market-border:#e6e3f6;--market-color:#554a86}
+.market-card[data-market="공무원"],.market-symbol[data-market="공무원"]{--market-bg:#eaf3fd;--market-border:#dce9f8;--market-color:#3267a0}
+.market-card[data-market="자격증"],.market-symbol[data-market="자격증"]{--market-bg:#fcf7ea;--market-border:#f3ead5;--market-color:#a77712}
+.market-card{min-height:284px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 20px 22px;background:var(--market-bg);border:1px solid var(--market-border);border-radius:22px;box-shadow:0 2px 3px #132b1b07;transition:transform .18s,border-color .18s,box-shadow .18s}
+.market-card:hover{transform:translateY(-4px);border-color:var(--market-color);box-shadow:0 8px 22px #132b1b0c}
+.market-card .qp-icon{width:66px;height:66px;stroke-width:1.65;color:var(--market-color);margin-bottom:15px}
+.market-card h2{font-size:32px;font-weight:780;letter-spacing:-.05em;line-height:1.2;white-space:nowrap}
+.market-card p{font-size:14px;font-weight:480;color:#47544d;margin:10px 0 24px;line-height:1.5;word-break:keep-all}
+.market-enter{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#fff;width:100%;min-height:47px;border-radius:12px;font-size:16px;font-weight:700}
+.market-enter .qp-icon{width:17px;height:17px;margin:0;color:#fff;stroke-width:2.2}
+.portal-benefits{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:white;border:1px solid var(--line);padding:22px 12px;border-radius:18px;margin-top:40px;box-shadow:0 3px 12px #14281b05}
+.portal-benefit{display:flex;align-items:center;justify-content:center;gap:12px;padding:3px 12px}
+.portal-benefit+.portal-benefit{border-left:1px solid var(--line)}
+.portal-benefit .qp-icon{width:29px;height:29px;stroke-width:1.8;color:var(--green-dark)}
+.portal-benefit strong{display:block;font-size:15px;font-weight:720;line-height:1.4}
+.portal-benefit small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+.portal-benefit .shipping-price{color:var(--green-dark);font-size:18px;font-weight:760}
+.portal-tools{margin-top:23px;display:flex;justify-content:center;align-items:center;gap:21px;font-size:14px;font-weight:600;color:#59645d}
+.portal-tools button:hover{color:var(--green-dark)}
+.market-page{max-width:1500px;padding-top:27px}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0 27px;border-bottom:1px solid var(--line)}
+.market-title-group{display:flex;align-items:center;gap:18px;min-width:0}
+.market-symbol{height:74px;width:74px;display:grid;place-items:center;color:var(--market-color);background:var(--market-bg);border:1px solid var(--market-border);border-radius:17px;flex:none}
+.market-symbol .qp-icon{width:43px;height:43px;stroke-width:1.65}
+.market-page .page-title{font-size:39px;line-height:1.15;letter-spacing:-.045em;font-weight:780;margin:0}
+.market-page .page-sub{font-size:15px;margin:7px 0 0;color:#59645d;font-weight:450}
+.market-perks{display:flex;align-items:center;gap:19px;flex:none}
+.market-perks span{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:650;white-space:nowrap}
+.market-perks .qp-icon{width:22px;height:22px;color:var(--green-dark)}
+.market-perks b{color:var(--green-dark)}
+.market-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,355px);gap:23px;align-items:start;padding-top:9px}
+.market-catalog{min-width:0}
+.market-tabs{display:flex;gap:27px;overflow-x:auto;scrollbar-width:thin;border-bottom:1px solid var(--line);min-height:52px}
+.market-tab{flex:none;position:relative;font-size:15px;font-weight:570;padding:14px 6px;white-space:nowrap}
+.market-tab[aria-pressed="true"]{font-weight:750;color:var(--green-dark)}
+.market-tab[aria-pressed="true"]:after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--green)}
+.market-search{margin:20px 0 12px;display:flex;align-items:center;gap:10px}
+.market-search input{height:41px;flex:1;min-width:0;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.market-search input::placeholder{color:#8b938e}
+.market-search button{height:41px;padding:0 16px;border-radius:8px;background:var(--green);color:white;font-size:14px;font-weight:650}
+.market-filters{display:flex;gap:8px;flex-wrap:wrap}
+.market-filters select{height:38px;min-width:0;max-width:100%;padding:0 30px 0 12px;background:#fff;border:1px solid var(--line);border-radius:100px;color:#414c45;font-size:13px;font-weight:530;cursor:pointer}
+.market-filters select.active{border-color:#88d5a8;color:var(--green-dark);background:#f3fbf6}
+.market-filters label{display:flex;min-width:0}
+.market-page .results-head{margin:18px 0 12px;color:#27342d;font-size:15px;font-weight:650}
+.market-page .results-head button{font-size:12px;color:var(--muted);font-weight:550}
+.market-page .book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.market-page .book-card{border-radius:13px;box-shadow:none}
+.market-page .book-card.is-selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.market-page .cover-zone{height:158px;background:#f8faf9}
+.market-page .cover{width:97px;height:130px}
+.market-page .book-info{padding:12px 12px 15px}
+.market-page .book-name{font-size:14px;font-weight:640;line-height:1.43}
+.market-page .book-price{font-weight:650;font-size:13px;color:var(--green-dark)}
+.market-detail{position:sticky;top:96px;border:1px solid var(--line);border-radius:16px;background:white;padding:20px;margin-top:15px;min-width:0}
+.market-detail h2{font-size:18px;font-weight:740}
+.market-detail .detail-grid{display:block}
+.market-detail .detail-cover{min-height:175px;margin-bottom:16px}
+.market-detail .detail-cover .cover{width:112px;height:148px}
+.market-detail .detail-cover .cover b{font-size:15px}
+.market-detail .detail-title{font-size:19px;margin:7px 0 17px;font-weight:720}
+.market-detail .detail-heading{margin-top:20px;font-size:16px;padding-top:15px;border-top:1px solid var(--line);font-weight:720}
+.market-detail .notice{margin-top:12px}
+.market-detail .order-placeholder{padding:14px;line-height:1.5}
+.market-detail .grade-row button{font-weight:650}
+.market-detail .detail-empty{font-size:14px;line-height:1.6;color:var(--muted);padding:14px 0}
+.market-page .empty{padding:45px 14px}
+@media(min-width:721px) and (max-width:1190px){.logo small{display:none}.market-nav{gap:14px}.topbar{gap:16px}.topright{gap:9px}.market-page .book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.market-layout{grid-template-columns:minmax(0,1fr) 310px}.market-perks{gap:10px}.market-perks span{font-size:12px}}
+@media(min-width:721px) and (max-width:970px){.market-perks{display:none}.market-nav button{font-size:14px}.market-page .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-layout{grid-template-columns:minmax(0,1fr) 280px;gap:16px}.topright .text-action{display:none}.portal .categories{gap:12px}.market-card{padding:25px 12px 18px;min-height:260px}.market-card h2{font-size:27px}.market-card p{font-size:12px}.portal-benefit{gap:7px;padding:3px 8px}.portal-benefit strong{font-size:13px}.portal-benefit small{font-size:11px}}
+@media(max-width:720px){
+  .topbar{height:65px;gap:12px;padding:0 18px}.logo b{font-size:25px;font-weight:850}.logo small,.header-inline-search,.market-nav,.topright .text-action,.topright .my-btn{display:none!important}
+  .topright{gap:8px;margin-left:auto}#headerSearchToggle{display:grid}.topright .hamburger{display:flex}.mobile-menu.open{top:65px;flex-wrap:wrap;gap:15px;padding:15px 20px}
+  .mobile-menu button{padding:5px 0}
+  .portal{min-height:auto;padding:39px 0 32px}.portal:before{left:-245px;top:-40px}.portal:after{right:-290px;top:115px}
+  .portal-heading{margin-bottom:27px}.portal-heading h1{font-size:clamp(30px,8vw,43px);line-height:1.22;letter-spacing:-.05em}.portal-heading .mobile-break{display:block}
+  .portal-heading p{font-size:14px;line-height:1.55;margin-top:11px;max-width:260px;margin-left:auto;margin-right:auto}
+  .portal .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .market-card{padding:17px 14px 13px;min-height:160px;align-items:flex-start;text-align:left;border-radius:16px;position:relative}
+  .market-card .qp-icon{width:35px;height:35px;margin-bottom:9px}.market-card h2{font-size:23px;font-weight:760}
+  .market-card p{font-size:12px;line-height:1.45;margin:7px 0 14px;padding-right:9px}
+  .market-enter{position:absolute;bottom:13px;right:11px;background:transparent;color:var(--market-color);width:20px;height:24px;min-height:0;border-radius:0;font-size:0}
+  .market-enter .qp-icon{width:17px;height:17px;color:var(--market-color);margin:0;stroke-width:2.2}
+  .portal-benefits{grid-template-columns:1fr;gap:0;margin-top:22px;padding:6px 16px;border-radius:16px}
+  .portal-benefit{justify-content:flex-start;padding:12px 5px;gap:12px}.portal-benefit+.portal-benefit{border-left:0;border-top:1px solid var(--line)}.portal-benefit .qp-icon{width:25px;height:25px}
+  .portal-benefit strong{font-size:14px;line-height:1.35}.portal-benefit small{font-size:11px}.portal-benefit .shipping-price{font-size:15px}
+  .portal-tools{margin-top:17px;font-size:12px}
+  .market-page{padding-top:14px}.market-heading{padding:15px 0 18px}.market-title-group{gap:13px}.market-symbol{width:57px;height:57px;border-radius:13px}.market-symbol .qp-icon{width:33px;height:33px}.market-page .page-title{font-size:29px;line-height:1.18}.market-page .page-sub{font-size:13px;line-height:1.45;margin-top:4px}.market-perks{display:none}
+  .market-layout{display:block;padding-top:0}.market-detail{display:none}.market-tabs{gap:19px;min-height:46px}.market-tab{font-size:14px;padding:12px 4px}
+  .market-search{margin-top:15px;gap:7px}.market-search input{height:42px;font-size:16px;padding:0 10px}.market-search button{height:42px;padding:0 13px}.market-filters{gap:6px}.market-filters select{font-size:12px;height:34px;padding-left:10px;padding-right:22px;max-width:145px}
+  .market-page .results-head{font-size:14px;margin:15px 0 12px}.market-page .book-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .market-page .book-card{display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0}.market-page .cover-zone{width:100%;height:148px;border-radius:0;padding:10px}.market-page .cover{width:88px;height:120px;padding:11px 9px 10px 12px}
+  .market-page .cover b{font-size:12px}.market-page .cover small,.market-page .cover .cover-foot{font-size:8px}
+  .market-page .book-info{padding:11px;gap:5px;min-height:100px}.market-page .book-name{font-size:13px;min-height:37px}.market-page .book-price{font-size:12px;margin-top:auto}
+}
+@media(min-width:721px) and (max-width:840px){.header-inline-search{display:none}#headerSearchToggle{display:grid}.portal .categories{grid-template-columns:repeat(2,minmax(0,1fr))}.portal{padding-top:52px}.market-layout{grid-template-columns:minmax(0,1fr) 255px}.market-detail{padding:14px}.portal-benefits{grid-template-columns:repeat(2,1fr);gap:18px 0}.portal-benefit:nth-child(3){border-left:0}}
+@media(prefers-reduced-motion:reduce){.market-card,.book-card{transition:none}}
+
 </style>
 </head>
 <body>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v7"/><path d="M22 16v2"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v17M6 21h12M3 7h18M5 7l-4 8h8L5 7Zm14 0-4 8h8l-4-8Z"/><path d="M1 15c0 2 8 2 8 0M15 15c0 2 8 2 8 0"/></symbol>
+  <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3ZM4 21h16M3 18h18M6 10v6m4-6v6m4-6v6m4-6v6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m9 14-3 7 4-2 2 3 2-3 4 2-3-7"/><path d="m12 6 .9 2 2.1.2-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.2l2.1-.2.9-2Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 3 7v5c0 4.7 3.8 8.2 9 10 5.2-1.8 9-5.3 9-10V7l-9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2" fill="white"/><circle cx="18" cy="18" r="2" fill="white"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="10" cy="6" rx="7" ry="3"/><path d="M3 6v5c0 1.7 3.1 3 7 3 1.7 0 3-.2 4-.6M3 11v5c0 1.7 3.1 3 7 3a12 12 0 0 0 3-.3"/><ellipse cx="17" cy="13" rx="5" ry="2.5"/><path d="M12 13v5c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5v-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l4-1 3 15-4 1z"/></symbol>
+</svg>
 <header class="top">
 <div class="wrap topbar">
-<button class="logo" onclick="navigate('home')" aria-label="큐피북스 홈"><b><span>큐피</span>북스</b><small>가장 빠른 수험서 거래소</small></button>
-<nav class="nav" aria-label="메인 메뉴"><button data-page="explore" onclick="openCategory('전체')">교재 탐색</button><button data-page="sell" onclick="navigate('sell')">판매하기</button><button data-page="guide" onclick="navigate('guide')">거래 안내</button></nav>
-<div class="topright"><button class="icon-button" id="headerSearchToggle" onclick="toggleHeaderSearch()" aria-label="검색" aria-expanded="false" aria-controls="headerSearchPanel"><i class="search-icon" aria-hidden="true"></i></button><button class="my-btn" onclick="navigate('mypage')">마이페이지</button><button class="icon-button hamburger" onclick="toggleMenu()" aria-label="메뉴"><i></i><i></i><i></i></button></div>
+<button class="logo" onclick="navigate('home')" aria-label="큐피북스 홈"><b><span>QP</span> BOOKS</b><small>가장 빠른 수험서 거래소</small></button>
+<nav class="market-nav" id="marketNav" aria-label="전문 거래소" hidden><button data-market="수능" onclick="openCategory('수능')">수능</button><button data-market="국가고시" onclick="openCategory('국가고시')">국가고시</button><button data-market="공무원" onclick="openCategory('공무원')">공무원</button><button data-market="자격증" onclick="openCategory('자격증')">자격증</button></nav>
+<form class="header-inline-search" role="search" aria-label="교재 검색" onsubmit="event.preventDefault();submitHeaderSearch('desktopSearch')"><input id="desktopSearch" type="search" placeholder="교재명, 저자, 출판사 검색" aria-label="검색어" autocomplete="off"><button type="submit" aria-label="검색"><svg class="qp-icon"><use href="#i-search"/></svg></button></form>
+<div class="topright"><button class="text-action" onclick="navigate('sell')">판매하기</button><button class="text-action" onclick="navigate('guide')">거래 안내</button><button class="my-btn" onclick="navigate('mypage')">마이페이지</button><button class="icon-button" id="headerSearchToggle" onclick="toggleHeaderSearch()" aria-label="검색" aria-expanded="false" aria-controls="headerSearchPanel"><svg class="qp-icon"><use href="#i-search"/></svg></button><button class="icon-button hamburger" onclick="toggleMenu()" aria-label="메뉴" aria-expanded="false" id="menuToggle"><i></i><i></i><i></i></button></div>
 </div>
 <div class="header-search" id="headerSearchPanel" hidden>
-  <form class="header-search-form" role="search" aria-label="교재 검색" onsubmit="event.preventDefault();submitHeaderSearch()">
-    <input id="appSearchInput" type="search" placeholder="교재명, 학원·강사명 검색" aria-label="교재명, 학원·강사명 검색" autocomplete="off" enterkeyhint="search">
+  <form class="header-search-form" role="search" aria-label="교재 검색" onsubmit="event.preventDefault();submitHeaderSearch('appSearchInput')">
+    <input id="appSearchInput" type="search" placeholder="교재명, 저자, 출판사 검색" aria-label="교재 검색어" autocomplete="off" enterkeyhint="search">
     <button class="header-search-submit" type="submit">검색</button>
     <button class="header-search-close" type="button" onclick="closeHeaderSearch(true)" aria-label="검색창 닫기">×</button>
   </form>
 </div>
-<nav class="mobile-menu" id="mobileMenu"><button onclick="openCategory('전체')">교재 탐색</button><button onclick="navigate('sell')">판매하기</button><button onclick="navigate('guide')">거래 안내</button><button onclick="navigate('mypage')">마이페이지</button></nav>
+<nav class="mobile-menu" id="mobileMenu" aria-label="모바일 거래소 메뉴"><button onclick="openCategory('수능')">수능</button><button onclick="openCategory('국가고시')">국가고시</button><button onclick="openCategory('공무원')">공무원</button><button onclick="openCategory('자격증')">자격증</button><button onclick="openCategory('전체')">전체 교재</button><button onclick="navigate('sell')">판매하기</button><button onclick="navigate('guide')">거래 안내</button><button onclick="navigate('mypage')">마이페이지</button></nav>
 </header>
 <div id="previewNote" class="preview-note hidden">로컬 미리보기 · 예시 교재 4권 · 실제 거래 및 결제는 연결되지 않았습니다</div>
 <main>
 <section id="view-home">
-  <div class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1>필요한 교재를<br><strong>가장 빠르게</strong> 거래하세요.</h1>
-        <p>수능 · 공무원 · 국가고시 · 자격증까지<br>큐피북스에서 더 스마트하게!</p>
-      </div>
-      <div class="hero-art" aria-hidden="true"><div class="spark"></div><div class="book-stack"><div class="hero-book back"></div><div class="hero-book topbook"><div class="emblem">QP<small>BOOKS</small></div></div></div></div>
+  <div class="portal"><div class="wrap">
+    <div class="portal-heading"><h1>가장 빠른 <br class="mobile-break"><strong>수험서 거래소</strong></h1><p>당신이 준비하는 시험에 맞는 전문 거래소를 선택하세요.</p></div>
+    <div class="categories" aria-label="전문 거래소 선택">
+      <button class="market-card" data-market="수능" onclick="openCategory('수능')"><svg class="qp-icon" aria-hidden="true"><use href="#i-cap"/></svg><h2>수능</h2><p>수능 · N제 · 실전 모의고사</p><span class="market-enter">거래소 입장 <svg class="qp-icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      <button class="market-card" data-market="국가고시" onclick="openCategory('국가고시')"><svg class="qp-icon" aria-hidden="true"><use href="#i-scale"/></svg><h2>국가고시</h2><p>의사 · 변호사 · 회계사 등</p><span class="market-enter">거래소 입장 <svg class="qp-icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      <button class="market-card" data-market="공무원" onclick="openCategory('공무원')"><svg class="qp-icon" aria-hidden="true"><use href="#i-bank"/></svg><h2>공무원</h2><p>5급 · 7급 · 9급 · 경찰 · 소방</p><span class="market-enter">거래소 입장 <svg class="qp-icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+      <button class="market-card" data-market="자격증" onclick="openCategory('자격증')"><svg class="qp-icon" aria-hidden="true"><use href="#i-award"/></svg><h2>자격증</h2><p>기사 · 산업기사 · 컴활 등</p><span class="market-enter">거래소 입장 <svg class="qp-icon" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
     </div>
+    <div class="portal-benefits">
+      <div class="portal-benefit"><svg class="qp-icon" aria-hidden="true"><use href="#i-shield"/></svg><div><strong>QP 검수 시스템</strong><small>S · A · B 등급 기준</small></div></div>
+      <div class="portal-benefit"><svg class="qp-icon" aria-hidden="true"><use href="#i-truck"/></svg><div><strong>안전한 배송</strong><small>QP 직접 검수 후 출고</small></div></div>
+      <div class="portal-benefit"><svg class="qp-icon" aria-hidden="true"><use href="#i-bolt"/></svg><div><strong>호가 거래</strong><small>희망 가격을 등록하는 방식</small></div></div>
+      <div class="portal-benefit"><svg class="qp-icon" aria-hidden="true"><use href="#i-coins"/></svg><div><strong>고정 배송비</strong><small class="shipping-price">3,500원</small></div></div>
+    </div>
+    <div class="portal-tools"><button onclick="navigate('guide')">거래 안내</button><button onclick="openCategory('전체')">전체 교재 탐색</button><button onclick="navigate('sell')">판매하기</button></div>
+  </div></div>
+</section>
+<section id="view-explore" class="wrap page market-page hidden">
+  <div class="market-heading">
+    <div class="market-title-group"><div class="market-symbol" id="marketSymbol"><svg class="qp-icon" aria-hidden="true"><use id="marketIcon" href="#i-books"/></svg></div><div><h1 class="page-title" id="marketTitle">교재 탐색</h1><p class="page-sub" id="marketSubtitle">전체 수험서를 검색하세요.</p></div></div>
+    <div class="market-perks"><span><svg class="qp-icon" aria-hidden="true"><use href="#i-shield"/></svg>QP 검수 시스템</span><span><svg class="qp-icon" aria-hidden="true"><use href="#i-truck"/></svg>안전한 배송</span><span><svg class="qp-icon" aria-hidden="true"><use href="#i-coins"/></svg>고정 배송비 <b>3,500원</b></span></div>
   </div>
-  <div class="wrap home-content">
-    <div class="categories">
-      <button onclick="openCategory('자격증')" class="category"><span class="cat-icon" aria-hidden="true">🪪</span><h3>자격증</h3><p>기사 · 공인중개사 · 한능검</p><span class="cat-arrow">↗</span></button>
-      <button onclick="openCategory('국가고시')" class="category"><span class="cat-icon" aria-hidden="true">🏛️</span><h3>국가고시</h3><p>변호사 · CPA · 세무사</p><span class="cat-arrow">↗</span></button>
-      <button onclick="openCategory('공무원')" class="category"><span class="cat-icon" aria-hidden="true">🛡️</span><h3>공무원</h3><p>9급 · 7급 · 경찰 · 소방</p><span class="cat-arrow">↗</span></button>
-      <button onclick="openCategory('수능')" class="category"><span class="cat-icon" aria-hidden="true">🎓</span><h3>수능</h3><p>국어 · 수학 · 영어 · 탐구</p><span class="cat-arrow">↗</span></button>
+  <div class="market-layout">
+    <div class="market-catalog">
+      <div class="market-tabs" id="marketTabs" aria-label="과목 및 시험 분류"></div>
+      <form class="market-search" role="search" onsubmit="event.preventDefault();handleSearch(document.getElementById('exploreSearch').value)"><input id="exploreSearch" type="search" placeholder="교재명, 학원·강사명 검색" aria-label="거래소 내 교재 검색" oninput="handleSearch(this.value)"><button type="submit">검색</button></form>
+      <div id="filters" class="market-filters" aria-label="교재 필터"></div>
+      <div class="results-head"><span>전체 상품 <b id="exploreCount" aria-live="polite">0</b>권</span><button onclick="resetFilters()">필터 초기화</button></div>
+      <div class="book-grid" id="exploreGrid" aria-live="polite"></div>
     </div>
-    <div class="section-head"><h2>등록 교재</h2><button onclick="openCategory('전체')">더보기　›</button></div>
-    <div id="homeGrid" class="book-grid" aria-live="polite"><div class="empty">교재 정보를 불러오는 중입니다.</div></div>
-    <div class="benefits"><div class="benefit"><i>✓</i><div><b>QP 직접 검수</b><small>S · A · B 등급</small></div></div><div class="benefit"><i>▣</i><div><b>고정 배송비</b><small>3,500원</small></div></div><div class="benefit"><i>↗</i><div><b>호가 거래</b><small>희망 가격 등록</small></div></div><button class="dark" onclick="navigate('sell')">판매하기 <span>›</span></button></div>
+    <aside id="marketDetail" class="market-detail" aria-label="상품 상세 및 호가 정보"><h2>상품 상세</h2><p class="detail-empty">교재를 선택하면 상태 등급과 호가 정보를 확인할 수 있습니다.</p></aside>
   </div>
 </section>
-<section id="view-explore" class="wrap page hidden"><h1 class="page-title">교재 탐색</h1><p class="page-sub">원하는 수험서를 검색하고 교재별 거래 정보를 확인하세요.</p>
-<form class="search-form" onsubmit="event.preventDefault();handleSearch(document.getElementById('exploreSearch').value)" style="margin-bottom:18px;max-width:650px"><input id="exploreSearch" placeholder="교재명, 학원·강사명, 자격증 줄임말 검색" aria-label="교재 탐색 검색" oninput="handleSearch(this.value)"><button aria-label="검색"><i class="search-icon"></i></button></form>
-<div class="filters" id="filters"></div><div class="results-head"><span>검색 결과 <b id="exploreCount">0</b>권</span><button onclick="resetFilters()">필터 초기화</button></div><div class="book-grid" id="exploreGrid"></div></section>
 <section id="view-sell" class="wrap page hidden"><h1 class="page-title">판매하기</h1><p class="page-sub">판매할 교재를 선택하고 상태 등급을 확인하세요.</p><div class="panel"><h2>판매할 교재 선택</h2><p>등록 교재를 검색한 뒤 상세 화면에서 S·A·B 등급을 확인할 수 있어요. 판매 호가 등록은 주문 시스템 연동 후 제공됩니다.</p><button class="primary" style="margin-top:20px" onclick="openCategory('전체')">교재 찾기　›</button><div class="notice">판매자와 구매자 간 직배송은 진행하지 않습니다. 모든 교재는 QP에 입고하여 검수한 뒤 출고됩니다.</div></div></section>
 <section id="view-guide" class="wrap page hidden"><h1 class="page-title">거래 안내</h1><p class="page-sub">모든 교재는 QP 오피스를 거쳐 거래됩니다.</p><div class="panel"><h2>거래 과정</h2><div class="steps"><div class="step"><span>1</span>호가 등록 및 매칭</div><div class="step"><span>2</span>QP로 교재 발송</div><div class="step"><span>3</span>QP 입고·검수</div><div class="step"><span>4</span>구매자에게 출고</div></div><h2>상태 등급</h2><p>S · A · B 등급은 필기 상태와 훼손 정도에 따라 구분됩니다. 세부 검수 기준은 확정 후 안내할 예정입니다.</p><div class="notice">고정 배송비 3,500원 · 판매자와 구매자 간 직배송 불가</div></div></section>
 <section id="view-mypage" class="wrap page hidden"><h1 class="page-title">마이페이지</h1><p class="page-sub">회원 정보와 구매·판매 내역을 관리하세요.</p><div class="panel"><h2 id="memberName">로그인이 필요합니다</h2><p id="memberDetail">로그인 또는 회원가입을 해 주세요.</p><button class="primary" id="memberAction" onclick="openAuthModal()" style="margin-top:18px">로그인 / 회원가입</button><div class="notice">구매·판매 내역은 주문 시스템 연결 이후 표시됩니다.</div></div></section>
@@ -68,7 +226,7 @@
 <div id="qpAuthModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="회원 인증" onclick="if(event.target===this)closeAuthModal()"><div class="modal-box" style="max-width:430px"><button class="close" onclick="closeAuthModal()" aria-label="닫기">×</button><h2>큐피북스 로그인</h2><div id="qpLoggedInBox" hidden><p id="qpUserInfo" style="margin:20px 0"></p><button class="secondary" id="qpLogoutBtn">로그아웃</button></div><form id="qpAuthForm" class="auth-form" ><input id="qpEmail" type="email" placeholder="이메일" aria-label="이메일" autocomplete="email" required><input id="qpPassword" type="password" placeholder="비밀번호 (6자 이상)" aria-label="비밀번호" autocomplete="current-password" minlength="6" required><input id="qpNickname" type="text" placeholder="닉네임 (회원가입 시)" aria-label="닉네임" autocomplete="nickname"><div class="auth-actions"><button id="qpLoginBtn" type="submit" class="dark" style="border-radius:11px;margin:0">로그인</button><button id="qpSignupBtn" type="button" class="primary">회원가입</button></div></form><p id="qpAuthMsg" class="auth-msg" aria-live="polite"></p></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script>
-    const MAIN_CATEGORIES = ['자격증', '국가고시', '공무원', '수능'];
+    const MAIN_CATEGORIES = ['수능', '국가고시', '공무원', '자격증'];
 
     // 1st-level Sub-categories
     const SUB_CATEGORIES = {
@@ -125,7 +283,7 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const preview=location.protocol==='file:'||new URLSearchParams(location.search).get('preview')==='1';
 let books=[]; // Single catalog source; keep historical BOOKS name as a dynamic alias.
 Object.defineProperty(window,'BOOKS',{get:()=>books, configurable:true});
-let selectedCategory='전체',selectedSubCategory='전체',selectedYear='전체',selectedType='전체',selectedAcademy='전체',selectedInstructor='전체',searchQuery='',currentBookId=null,currentGrade='S',currentView='home',loadState='loading',member=null;
+let currentSort='title',selectedCategory='전체',selectedSubCategory='전체',selectedYear='전체',selectedType='전체',selectedAcademy='전체',selectedInstructor='전체',searchQuery='',currentBookId=null,currentGrade='S',currentView='home',loadState='loading',member=null;
 const demoRows=[
 {id:'preview-1',title:'2026 시나공 정보처리기사 (필기)',category:'자격증',sub_category:'정보처리기사',year_tag:2026,book_type:'기출',academy:'시나공',instructor:'길벗 편집부',aliases:['정처기']},
 {id:'preview-2',title:'2027 9급 공무원 행정법 (기본서)',category:'공무원',sub_category:'9급 공채',year_tag:2027,book_type:'개념서',academy:'공단기',instructor:'자체/강사 없음'},
@@ -133,27 +291,83 @@ const demoRows=[
 {id:'preview-4',title:'2027 수능 수학 n제 실전편',category:'수능',sub_category:'수학',year_tag:2027,book_type:'N제',academy:'',instructor:''}];
 function normalizeYear(v){if(v==null||v==='')return '';const s=String(v).trim();return /^\d{4}$/.test(s)?s+' 대비':s}
 function asBook(r){return {id:String(r.id),title:String(r.title??''),category:String(r.category??''),subCategory:String(r.sub_category??''),yearTag:normalizeYear(r.year_tag),typeTag:String(r.book_type??''),academy:String(r.academy??''),instructor:String(r.instructor??''),aliases:Array.isArray(r.aliases)?r.aliases.map(String):[]}}
-async function hydrateBooksFromDB(){loadState='loading';renderHome();if(currentView==='explore')renderExplore();try{const rows=preview?demoRows:await window.qpFetchBooks();if(!Array.isArray(rows))throw new Error('유효하지 않은 교재 데이터');books=rows.filter(r=>r.id!=null).map(asBook);loadState='ready'}catch(e){console.error('교재 조회 실패',e);loadState='error'}renderHome();if(currentView==='explore')renderExplore();return books}
+async function hydrateBooksFromDB(){loadState='loading';if(currentView==='explore')renderExplore();try{const rows=preview?demoRows:await window.qpFetchBooks();if(!Array.isArray(rows))throw new Error('유효하지 않은 교재 데이터');books=rows.filter(r=>r.id!=null).map(asBook);loadState='ready'}catch(e){console.error('교재 조회 실패',e);loadState='error'}if(currentView==='explore')renderExplore();return books}
 function coverFor(b,i=0){const cover=el('div','cover');const palette=['#064c33','#075dab','#7843a0','#2457a2'];cover.style.setProperty('--cover',palette[i%palette.length]);cover.append(el('small','',b.yearTag||b.category),el('b','',b.title.replace(/^\d{4}\s*(대비\s*)?/,'')),el('small','cover-foot',b.academy||'QP BOOKS'));cover.setAttribute('aria-label','교재 정보 그래픽');return cover}
-function cardFor(b,i){const card=el('button','book-card');card.type='button';card.onclick=()=>openOrderbook(b.id);const zone=el('div','cover-zone');zone.append(coverFor(b,i));const info=el('div','book-info');info.append(el('div','book-meta',[b.category,b.subCategory].filter(Boolean).join(' · ')),el('div','book-name',b.title));const price=el('div','book-price','호가 확인　›');info.append(price);card.append(zone,info);return card}
+function cardFor(b,i){const card=el('button','book-card');card.type='button';card.dataset.bookId=b.id;card.onclick=()=>openOrderbook(b.id);const zone=el('div','cover-zone');zone.append(coverFor(b,i));const info=el('div','book-info');info.append(el('div','book-meta',[b.category,b.subCategory].filter(Boolean).join(' · ')),el('div','book-name',b.title));const price=el('div','book-price','호가 확인　›');info.append(price);card.append(zone,info);return card}
 function renderList(grid,items){grid.replaceChildren();if(loadState==='loading'){grid.append(el('div','empty','교재 정보를 불러오는 중입니다.'));return}if(loadState==='error'){const box=el('div','empty','교재 정보를 불러오지 못했습니다. '),retry=el('button','secondary','다시 시도');retry.onclick=()=>window.qpFetchBooks||preview?hydrateBooksFromDB():initSupabase();box.append(retry);grid.append(box);return}if(!items.length){grid.append(el('div','empty','일치하는 교재가 없습니다.'));return}items.forEach((b,i)=>grid.append(cardFor(b,i)))}
-function renderHome(){renderList($('homeGrid'),books.slice(0,4))}
-function navigate(view){currentView=view;for(const v of ['home','explore','sell','guide','mypage'])$('view-'+v).classList.toggle('hidden',v!==view);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===view));$('mobileMenu').classList.remove('open');closeHeaderSearch();if(view==='explore')renderExplore();if(view==='mypage')renderMypage();window.scrollTo(0,0)}
-function toggleMenu(){closeHeaderSearch();$('mobileMenu').classList.toggle('open')}
+const MARKET_INFO={
+  '전체':{path:'/explore',title:'교재 탐색',subtitle:'전체 수험서를 검색하세요.',icon:'books'},
+  '수능':{path:'/suneung',title:'수능',subtitle:'수능 · N제 · 실전 모의고사',icon:'cap'},
+  '국가고시':{path:'/national',title:'국가고시',subtitle:'의사 · 변호사 · 회계사 등 전문직 수험서',icon:'scale'},
+  '공무원':{path:'/civil',title:'공무원',subtitle:'5급 · 7급 · 9급 · 경찰 · 소방',icon:'bank'},
+  '자격증':{path:'/certificate',title:'자격증',subtitle:'기사 · 산업기사 · 컴퓨터활용능력 등',icon:'award'}
+};
+const VIEW_PATHS={home:'/',sell:'/sell',guide:'/guide',mypage:'/mypage'};
+function routePath(){return currentView==='explore'?MARKET_INFO[selectedCategory].path:VIEW_PATHS[currentView]}
+function updateRoute(){const path=routePath();if(location.protocol==='file:'){if(location.hash!=='#'+path)location.hash=path;return}if(location.pathname!==path)history.pushState({},'',path+location.search)}
+function syncRoute(){const path=location.protocol==='file:'?(location.hash.slice(1)||'/'):location.pathname.replace(/\/$/,'')||'/';const category=Object.keys(MARKET_INFO).find(key=>MARKET_INFO[key].path===path);if(category){openCategory(category,false);return}const view=Object.keys(VIEW_PATHS).find(key=>VIEW_PATHS[key]===path);navigate(view||'home',false)}
+window.addEventListener('popstate',syncRoute);
+if(location.protocol==='file:')window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==routePath())syncRoute()});
+function navigate(view,push=true){
+  currentView=view;for(const v of ['home','explore','sell','guide','mypage'])$('view-'+v).classList.toggle('hidden',v!==view);
+  document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===view));
+  $('mobileMenu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');closeHeaderSearch();
+  if(!$('orderbookModal').classList.contains('hidden'))closeOrderbook();
+  $('marketNav').hidden=view!=='explore';
+  document.querySelectorAll('#marketNav [data-market]').forEach(b=>{if(view==='explore'&&b.dataset.market===selectedCategory)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  const market=MARKET_INFO[selectedCategory];document.title=(view==='explore'?market.title+' 거래소 – ':view==='home'?'':'')+'큐피북스 (QP-BOOKS) – 가장 빠른 수험서 거래소';
+  const query=view==='explore'?searchQuery:'';$('desktopSearch').value=$('appSearchInput').value=query;
+  if(view==='explore'){ $('exploreSearch').value=searchQuery;$('desktopSearch').placeholder=selectedCategory==='전체'?'교재명, 저자, 출판사 검색':selectedCategory+' 교재 검색';renderExplore()}
+  else $('desktopSearch').placeholder='교재명, 저자, 출판사 검색';
+  if(view==='mypage')renderMypage();if(push)updateRoute();window.scrollTo(0,0)
+}
+function toggleMenu(){closeHeaderSearch();const open=$('mobileMenu').classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open))}
 function closeHeaderSearch(restoreFocus=false){const panel=$('headerSearchPanel');if(panel.hidden)return;panel.hidden=true;$('headerSearchToggle').setAttribute('aria-expanded','false');if(restoreFocus)$('headerSearchToggle').focus()}
-function toggleHeaderSearch(){const panel=$('headerSearchPanel');if(!panel.hidden){closeHeaderSearch(true);return}$('mobileMenu').classList.remove('open');panel.hidden=false;$('headerSearchToggle').setAttribute('aria-expanded','true');$('appSearchInput').value=currentView==='explore'?searchQuery:'';$('appSearchInput').focus()}
-function submitHeaderSearch(){selectedCategory='전체';cleanFilters();searchQuery=$('appSearchInput').value.trim();$('appSearchInput').value=$('exploreSearch').value=searchQuery;navigate('explore')}
+function toggleHeaderSearch(){const panel=$('headerSearchPanel');if(!panel.hidden){closeHeaderSearch(true);return}$('mobileMenu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');panel.hidden=false;$('headerSearchToggle').setAttribute('aria-expanded','true');$('appSearchInput').value=currentView==='explore'?searchQuery:'';$('appSearchInput').focus()}
+function submitHeaderSearch(source='appSearchInput'){if(currentView!=='explore')selectedCategory='전체';cleanFilters();currentBookId=null;searchQuery=$(source).value.trim();navigate('explore')}
 document.addEventListener('click',e=>{const panel=$('headerSearchPanel');if(!panel.hidden&&!panel.contains(e.target)&&!$('headerSearchToggle').contains(e.target))closeHeaderSearch()});
-function cleanFilters(){selectedSubCategory=selectedYear=selectedType=selectedAcademy=selectedInstructor='전체'}
-function openCategory(cat){selectedCategory=cat;cleanFilters();searchQuery='';$('appSearchInput').value=$('exploreSearch').value='';navigate('explore')}
-function selectMainCategory(cat){selectedCategory=cat;cleanFilters();renderExplore()}
-function handleSearch(val){searchQuery=String(val??'').trim();$('appSearchInput').value=$('exploreSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
-function resetFilters(){cleanFilters();searchQuery='';$('appSearchInput').value=$('exploreSearch').value='';renderExplore()}
+function cleanFilters(){selectedSubCategory=selectedYear=selectedType=selectedAcademy=selectedInstructor='전체';currentSort='title'}
+function openCategory(cat,push=true){if(!MARKET_INFO[cat])cat='전체';selectedCategory=cat;cleanFilters();currentBookId=null;currentGrade='S';searchQuery='';navigate('explore',push)}
+function handleSearch(val){searchQuery=String(val??'').trim();$('appSearchInput').value=$('desktopSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
+function resetFilters(){cleanFilters();searchQuery='';$('appSearchInput').value=$('desktopSearch').value=$('exploreSearch').value='';renderExplore()}
 function uniq(a){return [...new Set(a.filter(Boolean))]}
-function filterRow(label,values,current,onChange){const row=el('div','filter-row');row.append(el('span','filter-label',label));for(const val of uniq(['전체',...values])){const btn=el('button','filter-btn'+(current===val?' active':''),val);btn.type='button';btn.setAttribute('aria-pressed',current===val);btn.onclick=()=>{onChange(val);renderExplore()};row.append(btn)}return row}
-function renderExplore(){const scope=books.filter(b=>selectedCategory==='전체'||b.category===selectedCategory);const f=$('filters');f.replaceChildren(filterRow('카테고리',MAIN_CATEGORIES,selectedCategory,v=>{selectedCategory=v;cleanFilters()}),filterRow('세부 과목',scope.map(b=>b.subCategory),selectedSubCategory,v=>selectedSubCategory=v),filterRow('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v),filterRow('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterRow('학원·출판사',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterRow('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v));const q=searchQuery.toLowerCase();const alias=ALIAS_RULES.find(r=>r.keywords.some(k=>k.toLowerCase()===q));const target=alias?.target.toLowerCase();const match=(a,v)=>a==='전체'||a===v;const result=scope.filter(b=>match(selectedSubCategory,b.subCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target)))));$('exploreCount').textContent=result.length;renderList($('exploreGrid'),result)}
-function openOrderbook(id){currentBookId=String(id);currentGrade='S';renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
-function renderOrderbookModal(){const b=books.find(x=>x.id===currentBookId);if(!b)return;const root=$('orderbookModalContent');root.replaceChildren();const grid=el('div','detail-grid'),cover=el('div','detail-cover'),info=el('div');cover.append(coverFor(b,Math.max(books.indexOf(b),0)));info.append(el('div','book-meta',[b.category,b.subCategory,b.yearTag].filter(Boolean).join(' · ')),el('h2','detail-title',b.title),el('div','book-meta','상태 등급 선택'));const grades=el('div','grade-row');for(const g of ['S','A','B']){const btn=el('button',currentGrade===g?'active':'',g+'등급');btn.setAttribute('aria-pressed',currentGrade===g);btn.onclick=()=>{currentGrade=g;renderOrderbookModal()};grades.append(btn)}info.append(grades);const placeholder=el('div','order-placeholder');placeholder.append(el('b','',currentGrade+'등급 호가창'),el('p','','호가 및 체결 정보는 주문 시스템 연동 후 제공됩니다.'));info.append(placeholder,el('div','notice','QP 입고 → 정품·필기·훼손 검수 → 구매자에게 출고. 배송비 3,500원.'));grid.append(cover,info);root.append(grid)}
+function filterSelect(label,values,current,onChange,allLabel=label){
+  const wrap=el('label');const select=el('select',current==='전체'?'':'active');select.setAttribute('aria-label',label);
+  for(const val of uniq(['전체',...values])){const opt=el('option','',val==='전체'?allLabel:val);opt.value=val;select.append(opt)}
+  select.value=current;select.onchange=()=>{onChange(select.value);renderExplore();const next=[...$('filters').querySelectorAll('select')].find(n=>n.getAttribute('aria-label')===label);next?.focus()};wrap.append(select);return wrap;
+}
+function renderExplore(){
+  const market=MARKET_INFO[selectedCategory],scope=books.filter(b=>selectedCategory==='전체'||b.category===selectedCategory);
+  $('marketTitle').textContent=market.title;$('marketSubtitle').textContent=market.subtitle;$('marketIcon').setAttribute('href','#i-'+market.icon);$('marketSymbol').dataset.market=selectedCategory;
+  const tabs=$('marketTabs');tabs.replaceChildren();
+  const categories=selectedCategory==='전체'?['전체',...MAIN_CATEGORIES]:uniq(['전체',...(SUB_CATEGORIES[selectedCategory]||[]),...scope.map(b=>b.subCategory)]);
+  const active=selectedCategory==='전체'?'전체':selectedSubCategory;
+  for(const val of categories){const btn=el('button','market-tab',val);btn.type='button';btn.setAttribute('aria-pressed',String(active===val));btn.onclick=()=>{if(selectedCategory==='전체'&&val!=='전체'){openCategory(val);return}selectedSubCategory=val;renderExplore();[...tabs.children].find(x=>x.textContent===val)?.focus()};tabs.append(btn)}
+  const f=$('filters');
+  f.replaceChildren(filterSelect('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterSelect('출판사·학원',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterSelect('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v),filterSelect('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v));
+  const sort=el('select');sort.setAttribute('aria-label','정렬');for(const [value,label] of [['title','교재명순'],['title-desc','교재명 역순']]){const option=el('option','',label);option.value=value;sort.append(option)}sort.value=currentSort;sort.onchange=()=>{currentSort=sort.value;renderExplore();$('filters').querySelector('[aria-label="정렬"]')?.focus()};f.append(sort);
+  const q=searchQuery.toLowerCase(),alias=ALIAS_RULES.find(r=>r.keywords.some(k=>k.toLowerCase()===q)),target=alias?.target.toLowerCase(),match=(a,v)=>a==='전체'||a===v;
+  const result=scope.filter(b=>match(selectedSubCategory,b.subCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target))))).sort((a,b)=>currentSort==='title-desc'?b.title.localeCompare(a.title,'ko'):a.title.localeCompare(b.title,'ko'));
+  $('exploreCount').textContent=result.length;renderList($('exploreGrid'),result);
+  if(!result.some(b=>b.id===currentBookId)){currentBookId=result[0]?.id||null;currentGrade='S'}
+  renderMarketDetail();
+}
+const desktopDetail=()=>window.matchMedia('(min-width:721px)').matches&&currentView==='explore';
+function openOrderbook(id){currentBookId=String(id);currentGrade='S';renderMarketDetail();if(desktopDetail()){return}renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function renderMarketDetail(){
+  document.querySelectorAll('#exploreGrid .book-card').forEach(c=>{const selected=c.dataset.bookId===currentBookId;c.classList.toggle('is-selected',selected);c.setAttribute('aria-pressed',String(selected))});
+  renderBookDetail($('marketDetail'),true)
+}
+function renderOrderbookModal(){renderBookDetail($('orderbookModalContent'),false)}
+function renderBookDetail(root,inline){
+  const b=books.find(x=>x.id===currentBookId);root.replaceChildren();
+  if(!b){root.append(el('h2','','상품 상세'),el('p','detail-empty','교재를 선택하면 상태 등급과 호가 정보를 확인할 수 있습니다.'));return}
+  const grid=el('div','detail-grid'),cover=el('div','detail-cover'),info=el('div');
+  cover.append(coverFor(b,Math.max(books.indexOf(b),0)));info.append(el('div','book-meta',[b.category,b.subCategory,b.yearTag,b.academy].filter(Boolean).join(' · ')),el('h2','detail-title',b.title),el('div','book-meta','상태 등급 선택'));
+  const grades=el('div','grade-row');for(const g of ['S','A','B']){const btn=el('button',currentGrade===g?'active':'',g+'등급');btn.type='button';btn.setAttribute('aria-pressed',String(currentGrade===g));btn.onclick=()=>{currentGrade=g;renderMarketDetail();if(!inline)renderOrderbookModal()};grades.append(btn)}info.append(grades);
+  const heading=el('h3','detail-heading','호가창');const placeholder=el('div','order-placeholder');placeholder.append(el('b','',currentGrade+'등급 호가'),el('p','','호가 및 체결 정보는 주문 시스템 연동 후 제공됩니다.'));
+  info.append(heading,placeholder,el('div','notice','QP 입고 → 정품·필기·훼손 검수 → 구매자에게 출고. 배송비 3,500원.'));grid.append(cover,info);root.append(grid)
+}
 function closeOrderbook(){$('orderbookModal').classList.add('hidden');document.body.style.overflow=''}
 function showToast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 async function renderMypage(){let info=null;try{if(!preview&&window.qpGetUser)info=await window.qpGetUser()}catch(e){console.error(e)}member=info;$('memberName').textContent=info?.user?(info.nickname||'큐피회원')+'님':'로그인이 필요합니다';$('memberDetail').textContent=info?.user?info.user.email:'로그인 또는 회원가입을 해 주세요.';$('memberAction').textContent=info?.user?'회원 정보 / 로그아웃':'로그인 / 회원가입'}
@@ -211,6 +425,7 @@ window.qpFetchBooks=async()=>{const client=window.qpSupabase;if(!client)throw ne
 }catch(e){console.error(e)}
 await hydrateBooksFromDB();
 }
+syncRoute();
 initSupabase();
 </script>
 </body>

@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/suneung", "destination": "/index.html" },
+    { "source": "/national", "destination": "/index.html" },
+    { "source": "/civil", "destination": "/index.html" },
+    { "source": "/certificate", "destination": "/index.html" },
+    { "source": "/explore", "destination": "/index.html" },
+    { "source": "/sell", "destination": "/index.html" },
+    { "source": "/guide", "destination": "/index.html" },
+    { "source": "/mypage", "destination": "/index.html" }
+  ]
+}
