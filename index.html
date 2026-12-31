@@ -387,6 +387,13 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
   .bottom-nav button:focus-visible{outline-offset:-3px}
 }
 
+
+/* Actual uploaded book covers; the existing graphic is the no-image fallback. */
+.book-cover-image{display:block;width:97px;height:130px;object-fit:contain;background:white;box-shadow:2px 3px 5px #172e2c22}
+.market-detail .book-cover-image{width:65px;height:90px;box-shadow:none}
+.modal-box .book-cover-image{width:145px;height:195px;box-shadow:none}
+@media(min-width:721px) and (max-width:970px){.market-detail .book-cover-image{width:56px;height:79px}}
+@media(max-width:720px){.book-cover-image{width:88px;height:120px}.modal-box .book-cover-image{width:90px;height:120px}}
 </style>
 </head>
 <body>
@@ -461,7 +468,7 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
 </section>
 <section id="view-sell" class="wrap page hidden"><h1 class="page-title">판매하기</h1><p class="page-sub">판매할 교재를 선택하고 상태 등급을 확인하세요.</p><div class="panel"><h2>판매할 교재 선택</h2><p>등록 교재를 검색한 뒤 상세 화면에서 S·A·B 등급을 확인할 수 있어요. 판매 호가 등록은 주문 시스템 연동 후 제공됩니다.</p><button class="primary" style="margin-top:20px" onclick="openCategory('전체')">교재 찾기　›</button><div class="notice">판매자와 구매자 간 직배송은 진행하지 않습니다. 모든 교재는 QP에 입고하여 검수한 뒤 출고됩니다.</div></div></section>
 <section id="view-guide" class="wrap page hidden"><h1 class="page-title">거래 안내</h1><p class="page-sub">모든 교재는 QP 오피스를 거쳐 거래됩니다.</p><div class="panel"><h2>거래 과정</h2><div class="steps"><div class="step"><span>1</span>호가 등록 및 매칭</div><div class="step"><span>2</span>QP로 교재 발송</div><div class="step"><span>3</span>QP 입고·검수</div><div class="step"><span>4</span>구매자에게 출고</div></div><h2>상태 등급</h2><p>S · A · B 등급은 필기 상태와 훼손 정도에 따라 구분됩니다. 세부 검수 기준은 확정 후 안내할 예정입니다.</p><div class="notice">고정 배송비 3,500원 · 판매자와 구매자 간 직배송 불가</div></div></section>
-<section id="view-mypage" class="wrap page hidden"><h1 class="page-title">마이페이지</h1><p class="page-sub">회원 정보와 구매·판매 내역을 관리하세요.</p><div class="panel"><h2 id="memberName">로그인이 필요합니다</h2><p id="memberDetail">로그인 또는 회원가입을 해 주세요.</p><button class="primary" id="memberAction" onclick="openAuthModal()" style="margin-top:18px">로그인 / 회원가입</button><div class="notice">구매·판매 내역은 주문 시스템 연결 이후 표시됩니다.</div></div></section>
+<section id="view-mypage" class="wrap page hidden"><h1 class="page-title">마이페이지</h1><p class="page-sub">회원 정보와 구매·판매 내역을 관리하세요.</p><div class="panel"><h2 id="memberName">로그인이 필요합니다</h2><p id="memberDetail">로그인 또는 회원가입을 해 주세요.</p><button class="primary" id="memberAction" onclick="openAuthModal()" style="margin-top:18px">로그인 / 회원가입</button><a id="operatorLink" class="secondary" href="/admin.html?view=books" hidden style="margin:18px 0 0 8px;text-decoration:none">운영자 관리</a><div class="notice">구매·판매 내역은 주문 시스템 연결 이후 표시됩니다.</div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><b>QP-BOOKS · 큐피북스</b><span>가장 빠른 수험서 거래소</span></div></footer>
 <nav class="bottom-nav" aria-label="하단 메뉴">
@@ -539,9 +546,15 @@ const demoRows=[
 {id:'preview-3',title:'2027 대비 시대인재 서바이벌',category:'수능',sub_category:'수학',year_tag:2027,book_type:'실모·모의고사',academy:'시대인재',instructor:'자체/강사 없음'},
 {id:'preview-4',title:'2027 수능 수학 n제 실전편',category:'수능',sub_category:'수학',year_tag:2027,book_type:'N제',academy:'',instructor:''}];
 function normalizeYear(v){if(v==null||v==='')return '';const s=String(v).trim();return /^\d{4}$/.test(s)?s+' 대비':s}
-function asBook(r){return {id:String(r.id),title:String(r.title??''),category:String(r.category??''),subCategory:String(r.sub_category??''),yearTag:normalizeYear(r.year_tag),typeTag:String(r.book_type??''),academy:String(r.academy??''),instructor:String(r.instructor??''),aliases:Array.isArray(r.aliases)?r.aliases.map(String):[]}}
+function asBook(r){return {id:String(r.id),title:String(r.title??''),category:String(r.category??''),subCategory:String(r.sub_category??''),yearTag:normalizeYear(r.year_tag),typeTag:String(r.book_type??''),academy:String(r.academy??''),instructor:String(r.instructor??''),aliases:Array.isArray(r.aliases)?r.aliases.map(String):[],coverPath:typeof r.cover_path==='string'?r.cover_path:null}}
 async function hydrateBooksFromDB(){loadState='loading';if(currentView==='explore')renderExplore();try{const rows=preview?demoRows:await window.qpFetchBooks();if(!Array.isArray(rows))throw new Error('유효하지 않은 교재 데이터');books=rows.filter(r=>r.id!=null).map(asBook);loadState='ready'}catch(e){console.error('교재 조회 실패',e);loadState='error'}if(currentView==='explore')renderExplore();return books}
-function coverFor(b,i=0){const cover=el('div','cover');const palette=['#064c33','#075dab','#7843a0','#2457a2'];cover.style.setProperty('--cover',palette[i%palette.length]);cover.append(el('small','',b.yearTag||b.category),el('b','',b.title.replace(/^\d{4}\s*(대비\s*)?/,'')),el('small','cover-foot',b.academy||'QP BOOKS'));cover.setAttribute('aria-label','교재 정보 그래픽');return cover}
+function graphicCoverFor(b,i=0){const cover=el('div','cover');const palette=['#064c33','#075dab','#7843a0','#2457a2'];cover.style.setProperty('--cover',palette[i%palette.length]);cover.append(el('small','',b.yearTag||b.category),el('b','',b.title.replace(/^\d{4}\s*(대비\s*)?/,'')),el('small','cover-foot',b.academy||'QP BOOKS'));cover.setAttribute('aria-label','교재 정보 그래픽');return cover}
+function coverFor(b,i=0){
+ if(!preview&&b.coverPath&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/.test(b.coverPath)){
+  const img=el('img','book-cover-image');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>img.replaceWith(graphicCoverFor(b,i));
+  img.src='https://nkcfjzshvchanjdsgmgl.supabase.co/storage/v1/object/public/qp-book-covers/'+b.coverPath;return img
+ }return graphicCoverFor(b,i)
+}
 function cardFor(b,i){const card=el('button','book-card');card.type='button';card.dataset.bookId=b.id;card.onclick=()=>openOrderbook(b.id);const zone=el('div','cover-zone');zone.append(coverFor(b,i));const info=el('div','book-info');info.append(el('div','book-meta',[b.category,b.subCategory].filter(Boolean).join(' · ')),el('div','book-name',b.title));const price=el('div','book-price','호가 확인　›');info.append(price);card.append(zone,info);return card}
 function renderList(grid,items){grid.replaceChildren();if(loadState==='loading'){grid.append(el('div','empty','교재 정보를 불러오는 중입니다.'));return}if(loadState==='error'){const box=el('div','empty','교재 정보를 불러오지 못했습니다. '),retry=el('button','secondary','다시 시도');retry.onclick=()=>window.qpFetchBooks||preview?hydrateBooksFromDB():initSupabase();box.append(retry);grid.append(box);return}if(!items.length){grid.append(el('div','empty','일치하는 교재가 없습니다.'));return}items.forEach((b,i)=>grid.append(cardFor(b,i)))}
 const MARKET_INFO={
@@ -619,7 +632,16 @@ function renderBookDetail(root,inline){
 }
 function closeOrderbook(){$('orderbookModal').classList.add('hidden');document.body.style.overflow=''}
 function showToast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
-async function renderMypage(){let info=null;try{if(!preview&&window.qpGetUser)info=await window.qpGetUser()}catch(e){console.error(e)}member=info;$('memberName').textContent=info?.user?(info.nickname||'큐피회원')+'님':'로그인이 필요합니다';$('memberDetail').textContent=info?.user?info.user.email:'로그인 또는 회원가입을 해 주세요.';$('memberAction').textContent=info?.user?'회원 정보 / 로그아웃':'로그인 / 회원가입'}
+let memberLoadSeq=0;
+async function renderMypage(){
+ const seq=++memberLoadSeq;const admin=$('operatorLink');admin.hidden=true;
+ let info=null;try{if(!preview&&window.qpGetUser)info=await window.qpGetUser()}catch(e){console.error(e)}
+ if(seq!==memberLoadSeq)return;member=info;
+ $('memberName').textContent=info?.user?(info.nickname||'큐피회원')+'님':'로그인이 필요합니다';
+ $('memberDetail').textContent=info?.user?info.user.email:'로그인 또는 회원가입을 해 주세요.';
+ $('memberAction').textContent=info?.user?'회원 정보 / 로그아웃':'로그인 / 회원가입';
+ if(info?.user&&window.qpSupabase){try{const {data,error}=await window.qpSupabase.rpc('qp_is_operator');if(seq===memberLoadSeq&&!error&&data===true)admin.hidden=false}catch(e){console.error('운영자 권한 조회 실패')}}
+}
 async function refreshModal(){await renderMypage();$('qpLoggedInBox').hidden=!member?.user;$('qpAuthForm').hidden=!!member?.user;$('qpUserInfo').textContent=member?.user?(member.nickname||'큐피회원')+' ('+member.user.email+')':''}
 async function openAuthModal(){$('qpAuthModal').classList.remove('hidden');document.body.style.overflow='hidden';$('qpAuthMsg').textContent=preview?'로컬 미리보기에서는 회원 가입과 로그인을 진행하지 않습니다.':'';await refreshModal()}
 function closeAuthModal(){$('qpAuthModal').classList.add('hidden');document.body.style.overflow=''}
@@ -670,12 +692,13 @@ window.qpGetUser = async () => {
   return { user: data.user, nickname: profile?.nickname || '' };
 };
 
-window.qpFetchBooks=async()=>{const client=window.qpSupabase;if(!client)throw new Error('DB 연결이 초기화되지 않았습니다.');const {data,error}=await client.from('books').select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases').order('title',{ascending:true});if(error)throw error;return data||[]};
+window.qpFetchBooks=async()=>{const client=window.qpSupabase;if(!client)throw new Error('DB 연결이 초기화되지 않았습니다.');const rows=[],pageSize=500;for(let from=0;;from+=pageSize){const {data,error}=await client.from('books').select('id,title,category,sub_category,year_tag,book_type,academy,instructor,aliases,cover_path').order('title',{ascending:true}).order('id',{ascending:true}).range(from,from+pageSize-1);if(error)throw error;rows.push(...(data||[]));if(!data||data.length<pageSize)break}return rows};
 }catch(e){console.error(e)}
-await hydrateBooksFromDB();
+await hydrateBooksFromDB();if(currentView==='mypage')await renderMypage();
 }
 syncRoute();
 initSupabase();
 </script>
 </body>
 </html>
+

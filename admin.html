@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>QP-BOOKS 운영자 관리</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+<style>
+:root{--green:#00b247;--green-dark:#00863c;--ink:#171a1d;--muted:#697078;--line:#e2e8e5;--bg:#f6f8f7;--soft:#ecf9f1;--amber:#956419;--amber-bg:#fff5e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",Arial,sans-serif;letter-spacing:-.025em;font-size:14px}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #00b24755;outline-offset:2px}a{color:inherit}button{border:0;background:none}h1,h2,h3,p{margin:0}button,input,select,textarea{letter-spacing:inherit}[hidden]{display:none!important}
+.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;position:sticky;top:0;z-index:20}.brand{font-size:25px;font-weight:950;letter-spacing:-.075em;text-decoration:none;white-space:nowrap}.brand b{color:var(--green)}.brand small{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:-.03em;margin-left:12px}.top-actions{display:flex;gap:10px;align-items:center}.top-actions a,.outline{border:1px solid var(--line);padding:10px 14px;border-radius:8px;background:white;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap}.outline:hover,.top-actions a:hover{border-color:var(--green)}.primary{padding:11px 17px;background:var(--green-dark);color:white;border-radius:8px;font-weight:800;font-size:14px;text-align:center}.primary:hover{background:#006f31}.danger{color:#a03c32}.notice{background:#e9f8ef;border:1px solid #b9e8c9;border-radius:10px;padding:14px 16px;color:var(--green-dark);line-height:1.5}.notice.demo{background:#fff8e8;border-color:#eddbad;color:#815a19}.notice small{font-size:12px}.gate{max-width:560px;margin:90px auto;padding:36px;background:white;border:1px solid var(--line);border-radius:15px;text-align:center}.gate h1{font-size:24px;font-weight:900}.gate p{color:var(--muted);line-height:1.65;margin:14px 0 22px}.gate-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.gate a{text-decoration:none}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto;min-height:calc(100vh - 72px)}.side{padding:28px 18px;background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:9px}.side h2{font-size:12px;color:var(--muted);font-weight:750;margin:0 12px 3px}.nav-btn{text-align:left;padding:13px 13px;border-radius:9px;font-size:15px;font-weight:760;display:flex;align-items:center;gap:9px}.nav-btn:hover{background:var(--bg)}.nav-btn.active{background:var(--soft);color:var(--green-dark);font-weight:850}.nav-icon{width:18px;height:18px;display:grid;place-items:center;border:1.5px solid currentColor;border-radius:5px;font-size:12px}.side-note{line-height:1.6;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:14px 12px;margin-top:12px}.content{padding:29px 32px 46px;min-width:0}.content>.notice{margin-bottom:23px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}.page-head h1{font-size:28px;font-weight:900;letter-spacing:-.06em}.page-head p{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.5}.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:24px}.stat{padding:17px 15px;background:white;border:1px solid var(--line);border-radius:11px;min-width:0;min-height:103px}.stat span{font-size:12px;color:var(--muted);font-weight:750;display:block}.stat strong{font-size:28px;font-variant-numeric:tabular-nums;display:block;margin-top:9px;letter-spacing:-.06em;font-weight:900}.stat .green{color:var(--green-dark)}.stat .amber{color:var(--amber)}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;min-width:0;padding:22px}.panel h2{font-size:18px;font-weight:850;margin-bottom:16px}.filterbar{display:flex;gap:10px;align-items:end;margin-bottom:14px;flex-wrap:wrap}.field{display:grid;gap:6px;min-width:0;font-weight:650;font-size:13px}.grow{flex:1;min-width:170px}.field input,.field select,.field textarea,select.control{background:white;border:1px solid #cfd9d3;border-radius:8px;padding:10px 11px;min-width:0;width:100%;font-size:14px;outline-offset:1px}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green)}.field textarea{resize:vertical;min-height:85px}.muted{color:var(--muted);font-size:13px;line-height:1.6}.error{color:#a33e34;font-size:13px;line-height:1.55}.ok{color:var(--green-dark);font-size:13px;font-weight:700}.table-meta{display:flex;justify-content:space-between;align-items:center;margin:15px 1px 10px;color:var(--muted);font-size:12px;gap:5px}.table-scroll{overflow-x:auto;min-width:0;border:1px solid var(--line);border-radius:9px}.trade-table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;font-variant-numeric:tabular-nums;text-align:left}.trade-table th{padding:12px 14px;background:var(--bg);color:var(--muted);font-weight:750;font-size:12px;white-space:nowrap}.trade-table td{padding:15px 14px;border-top:1px solid var(--line);vertical-align:middle}.trade-table tbody tr:hover{background:#fafcfb}.book-title{font-weight:800;line-height:1.45;max-width:310px;overflow-wrap:anywhere}.minor{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;overflow-wrap:anywhere}.nowrap{white-space:nowrap}.status{display:inline-flex;align-items:center;white-space:nowrap;padding:5px 8px;border-radius:7px;background:#edf1ee;color:#59625c;font-weight:750;font-size:11px}.status.inspection_passed,.status.delivered,.status.shipped{background:var(--soft);color:var(--green-dark)}.status.on_hold{background:var(--amber-bg);color:var(--amber)}.status.inspecting,.status.received{background:#eaf1ff;color:#365d98}.status.pending_photo,.status.awaiting_intake{background:#f2f3f4;color:#56616c}.pager{display:flex;justify-content:center;gap:11px;align-items:center;margin-top:15px;font-size:13px;color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:48px 15px;line-height:1.6}.flat{margin:0}.fee-form{display:grid;max-width:850px;gap:18px}.fee-switch{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:15px;display:flex;align-items:flex-start;gap:10px}.fee-switch input{width:18px;height:18px;accent-color:var(--green-dark);flex:none}.fee-switch b{display:block;font-size:14px}.fee-switch p{color:var(--muted);font-size:12px;line-height:1.5;margin-top:4px}.fee-table{width:100%;table-layout:fixed;border-collapse:collapse}.fee-table th,.fee-table td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);font-size:13px}.fee-table th{background:var(--bg);font-size:12px;color:var(--muted)}.fee-table td:first-child{font-weight:750}.fee-table input{width:100%;min-width:0;padding:9px 8px;border:1px solid #cfd9d3;border-radius:7px;text-align:right;font-variant-numeric:tabular-nums}.fee-table .fee-effective{font-size:11px;color:var(--green-dark);margin-top:4px}.fee-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}.policy-rev{font-size:12px;color:var(--muted)}.policy-msg{min-height:16px}.fee-form .shipping{max-width:260px}
+dialog{border:1px solid var(--line);border-radius:16px;background:white;color:var(--ink);max-width:min(740px,calc(100vw - 26px));width:100%;max-height:calc(100vh - 32px);padding:0;box-shadow:0 22px 70px #12281940;overflow:auto}dialog::backdrop{background:#17231977}dialog .dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 23px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.dialog-head h2{font-size:20px;font-weight:850}.dialog-body{padding:22px 24px}.dialog-section{border-top:1px solid var(--line);padding-top:17px;margin-top:17px}.dialog-section h3{font-size:15px;margin:0 0 12px;font-weight:850}.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}.summary-grid>div{padding:12px;border-radius:8px;background:var(--bg);min-width:0}.summary-grid small{color:var(--muted);font-size:11px;display:block}.summary-grid strong{font-size:16px;font-weight:850;display:block;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.stage-flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0 8px}.stage-flow span{padding:9px 3px;background:var(--bg);color:var(--muted);font-size:10.5px;border-radius:6px;text-align:center;line-height:1.4}.stage-flow .done{color:var(--green-dark);background:var(--soft)}.stage-flow .current{font-weight:850;outline:1px solid var(--green);color:var(--green-dark);background:#e0f7e9}.stage-flow .held{font-weight:850;background:var(--amber-bg);color:var(--amber);outline:1px solid #e1c583}.action-form{display:grid;gap:11px}.action-form .primary{justify-self:end}.audit-list{display:grid;gap:0}.audit-row{border-top:1px solid var(--line);padding:11px 0}.audit-row:first-child{border-top:0}.audit-row b{font-size:13px}.audit-row p{font-size:12px;color:var(--muted);line-height:1.5;margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}.audit-row time{font-size:11px;color:var(--muted);display:block;margin-top:5px}
+@media(max-width:1180px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.content{padding:24px}.layout{grid-template-columns:185px minmax(0,1fr)}.top{padding:0 23px}}
+@media(max-width:740px){.top{height:62px;padding:0 14px}.brand{font-size:21px}.brand small{display:none}.top-actions{gap:6px}.top-actions a,.outline{padding:9px 10px;font-size:12px}.layout{display:block;min-height:calc(100vh - 62px)}.side{padding:10px 14px;display:flex;flex-direction:row;border-right:0;border-bottom:1px solid var(--line);gap:6px}.side h2,.side-note{display:none}.nav-btn{padding:10px 12px;font-size:13px}.content{padding:17px 14px 30px}.content>.notice{margin-bottom:17px}.page-head h1{font-size:23px}.page-head p{font-size:12px}.stats{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.stat{padding:12px;min-height:76px}.stat span{font-size:11px}.stat strong{font-size:23px;margin-top:5px}.panel{padding:13px}.filterbar{gap:7px}.field input,.field select,.field textarea{font-size:16px}.trade-table{min-width:710px}.trade-table th,.trade-table td{padding:12px 11px}.gate{margin:35px 15px;padding:25px 18px}.fee-table th,.fee-table td{padding:9px 5px;font-size:11px}.fee-table input{font-size:15px}.dialog-head{padding:15px!important}.dialog-body{padding:16px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-flow{grid-template-columns:repeat(4,minmax(0,1fr))}.stage-flow span{padding:8px 3px}.notice{padding:11px;font-size:12px}.field select{min-width:0}}
+
+/* Catalog management */
+.catalog-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.catalog-table{min-width:780px}.catalog-info{display:flex;gap:12px;align-items:center;min-width:230px}.catalog-thumb{width:44px;height:59px;border-radius:4px;flex:none;display:grid;place-items:center;background:#edf3ef;color:#537460;font-size:12px;font-weight:850;overflow:hidden}.catalog-thumb img{width:100%;height:100%;object-fit:contain;background:#f6f8f7}
+.catalog-title{font-weight:800;line-height:1.42;overflow-wrap:anywhere;max-width:310px}.catalog-actions{display:flex;gap:8px;flex-wrap:wrap}.catalog-status.visible{background:var(--soft);color:var(--green-dark)}.catalog-status.hidden-book{background:#f1f2f3;color:#637078}
+#bookDialog{max-width:min(820px,calc(100vw - 26px))}.catalog-form{display:grid;gap:18px}.catalog-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.catalog-full{grid-column:1/-1}.catalog-form .subtle{font-size:12px;color:var(--muted);line-height:1.5}.cover-editor{border:1px solid var(--line);border-radius:12px;background:var(--bg);display:grid;grid-template-columns:113px minmax(0,1fr);gap:16px;padding:14px;align-items:center}.cover-editor .catalog-thumb{width:113px;height:145px;background:white;border:1px solid var(--line);font-size:14px}.upload-controls{display:grid;gap:8px;align-content:start}.upload-controls input{max-width:100%;font-size:12px}.cover-editor .outline{justify-self:start}.catalog-publish{display:flex;gap:10px;align-items:start;padding:13px;background:var(--soft);border:1px solid #bfe6cd;border-radius:9px}.catalog-publish input{accent-color:var(--green-dark);width:18px;height:18px;flex:none}.catalog-publish b{font-size:14px}.catalog-publish p{margin-top:4px;line-height:1.5;color:var(--muted);font-size:12px}.catalog-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}#bookSaveMsg{min-height:18px}
+@media(max-width:720px){.catalog-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.catalog-stats .stat{min-height:80px;padding:12px}.catalog-stats .stat strong{font-size:23px}.catalog-fields{grid-template-columns:minmax(0,1fr)}.cover-editor{grid-template-columns:90px minmax(0,1fr);gap:11px;padding:10px}.cover-editor .catalog-thumb{width:90px;height:117px}.catalog-foot .primary{width:100%}}
+
+/* Private seller evidence: keep previews inside the authenticated dialog. */
+.photo-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.photo-review-item{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0;background:var(--bg)}.photo-review-item.expanded{grid-column:1/-1}.photo-review-caption{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;gap:6px;font-size:12px;font-weight:750}.photo-review-view{display:grid;place-items:center;width:100%;min-height:135px;background:#f1f4f2;padding:0;position:relative;color:var(--muted);border-top:1px solid var(--line);border-radius:0;overflow:hidden}.photo-review-view img{display:block;max-width:100%;width:100%;height:170px;object-fit:contain;background:#fff}.photo-review-item.expanded img{height:auto;max-height:70vh;object-fit:contain}.photo-review-view:disabled{opacity:1;cursor:default}.photo-review-placeholder{font-size:13px;padding:18px;text-align:center;line-height:1.5}.photo-review-confirm{display:flex;align-items:flex-start;gap:9px;padding:12px;background:var(--soft);border:1px solid #bfe6cd;border-radius:9px;line-height:1.55;font-size:13px;font-weight:700}.photo-review-confirm input{width:18px;height:18px;accent-color:var(--green-dark);flex:none}.photo-review-note{margin-top:8px;padding:11px;background:var(--amber-bg);color:var(--amber);border-radius:8px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.photo-review-status{font-size:12px;color:var(--muted);line-height:1.55;margin-top:7px}.photo-review-submitted{color:var(--green-dark);font-weight:750}
+@media(max-width:540px){.photo-review-grid{gap:8px}.photo-review-view img{height:125px}.photo-review-caption{padding:8px;font-size:11px}.photo-review-view{min-height:105px}.photo-review-item.expanded img{max-height:60vh}}
+
+/* Keep the operator UI consistent with QP BOOKS. */
+:root{--green:#00b247;--green-dark:#008638;--ink:#171a1c;--muted:#62686d;--line:#dfe3e5;--bg:#f5f6f6;--soft:#eef6f0}
+body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
+.gate,.panel,.stat,.nav-btn,.nav-icon,.notice,.outline,.primary,.top-actions a,.field input,.field select,.field textarea,select.control,.cover-editor,dialog{border-radius:3px;box-shadow:none}
+.page-head h1{font-weight:720;letter-spacing:-.035em}
+.nav-btn.active{} .nav-btn.active{box-shadow:inset 3px 0 var(--green-dark)}
+#bulkDialog{width:min(920px,calc(100vw - 26px));max-width:920px}
+.bulk-instructions{display:grid;gap:10px;margin:0 0 18px}.bulk-instructions button{justify-self:start}
+.bulk-upload{margin-bottom:10px}.bulk-summary{padding:12px 0;font-weight:650;color:#35423b}
+.bulk-scroll{max-height:310px;overflow:auto;border:1px solid var(--line);margin:4px 0 18px}
+.bulk-table{width:100%;min-width:660px}.bulk-table td:nth-child(2){max-width:270px;word-break:keep-all}
+.bulk-status{font-weight:650;white-space:nowrap}.bulk-ready,.bulk-saved{color:var(--green-dark)}.bulk-duplicate{color:#956419}.bulk-invalid,.bulk-failed,.bulk-unknown{color:#a03c32}
+.bulk-confirm{display:flex;gap:9px;align-items:flex-start;line-height:1.55;margin:15px 0;font-size:13px}
+.bulk-confirm input{margin-top:3px;flex:none;accent-color:var(--green-dark)}
+@media(max-width:740px){.catalog-actions{flex-wrap:wrap;gap:5px}.catalog-actions button{font-size:12px;padding:9px 10px}.bulk-scroll{max-height:240px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/"><b>QP</b>BOOKS <small>운영자 관리</small></a>
+ <div class="top-actions"><a href="/">홈페이지</a><button class="outline" id="logoutBtn" hidden>로그아웃</button></div>
+</header>
+<section class="gate" id="gate">
+ <h1 id="gateTitle">운영자 권한 확인 중</h1><p id="gateText">보안 연결을 확인하고 있습니다.</p>
+ <div class="gate-actions"><a class="outline" href="/mypage">홈페이지 로그인</a><a class="outline" href="./admin.html?preview=1">예시 화면 미리보기</a><button id="retryGate" class="primary" hidden>다시 확인</button></div>
+</section>
+<div class="layout" id="app" hidden>
+ <aside class="side">
+  <h2>관리 메뉴</h2>
+  <button class="nav-btn active" data-view="trades"><span class="nav-icon" aria-hidden="true">≡</span>거래 및 검수 관리</button>
+  <button class="nav-btn" data-view="books"><span class="nav-icon" aria-hidden="true">▤</span>교재 관리</button>
+  <button class="nav-btn" data-view="fees"><span class="nav-icon" aria-hidden="true">₩</span>수수료 설정</button>
+  <p class="side-note">테스트 운영 단계<br>실결제 · 실제 발송 미연동</p>
+ </aside>
+ <main class="content">
+  <div id="demoBanner" class="notice demo" hidden><b>예시 데이터 모드</b> · 실제 DB나 회원 정보에 연결되지 않습니다. 변경 내용은 이 화면에서만 유지돼요.</div>
+  <div id="liveBanner" class="notice" hidden><b>테스트 운영</b> · 실제 결제·정산·택배 발송은 실행하지 않습니다. 사진은 비공개로 제출·검토하며 배송 상태는 테스트용 수동 기록입니다.</div>
+  <section id="view-trades">
+   <div class="page-head"><div><h1>거래 및 검수 관리</h1><p>체결된 교재의 입고, 검수, 출고 진행 상황을 관리합니다.</p></div><button class="outline" id="refreshTrades">새로고침</button></div>
+   <div class="stats" id="stats" aria-label="거래 상태별 집계"></div>
+   <section class="panel"><h2>거래 목록</h2>
+    <form class="filterbar" id="filterForm"><label class="field"><span>거래 상태</span><select id="statusFilter"><option value="">전체 상태</option></select></label><label class="field grow"><span>교재명 또는 거래번호</span><input id="search" maxlength="120" placeholder="교재명, 거래번호 검색"></label><button class="primary" type="submit">검색</button><button class="outline" type="button" id="resetSearch">초기화</button></form>
+    <div class="table-meta"><span id="totalText">조회 중</span><span>최신 체결순 · 25건씩</span></div>
+    <p id="listError" class="error" role="alert" hidden></p>
+    <div class="table-scroll"><table class="trade-table" aria-label="테스트 거래 목록"><thead><tr><th>교재 / 거래번호</th><th>체결가</th><th>검수 수수료</th><th>상태</th><th>체결 일시</th><th>관리</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
+    <div class="pager"><button class="outline" id="prevPage" disabled>이전</button><span id="pageText">1 / 1</span><button class="outline" id="nextPage" disabled>다음</button></div>
+   </section>
+  </section>
+
+  <section id="view-books" hidden>
+   <div class="page-head"><div><h1>교재 관리</h1><p>홈페이지의 교재 정보, 표지와 노출 상태를 관리합니다.</p></div><div class="catalog-actions"><button class="outline" id="refreshBooks" type="button">새로고침</button><button class="outline" id="bulkOpen" type="button">CSV 일괄 등록</button><button class="primary" id="newBook" type="button">+ 교재 등록</button></div></div>
+   <div id="catalogStats" class="catalog-stats" aria-label="교재 현황"></div>
+   <section class="panel"><h2>교재 목록</h2>
+    <form id="catalogFilter" class="filterbar"><label class="field"><span>카테고리</span><select id="catalogCategory"><option value="">전체 카테고리</option><option>수능</option><option>공무원</option><option>국가고시</option><option>자격증</option></select></label>
+    <label class="field"><span>노출 상태</span><select id="catalogVisibility"><option value="">전체 상태</option><option value="visible">노출 중</option><option value="hidden">숨김</option></select></label>
+    <label class="field grow"><span>교재명·저자·학원·검색어</span><input id="catalogSearch" maxlength="120" placeholder="교재명 또는 검색 별칭"></label><button class="primary" type="submit">검색</button><button class="outline" id="resetCatalog" type="button">초기화</button></form>
+    <div class="table-meta"><span id="catalogTotal">조회 중</span><span>최근 수정순 · 25건씩</span></div><p id="catalogError" class="error" role="alert" hidden></p><p id="catalogNotice" class="ok" role="status" hidden></p>
+    <div class="table-scroll"><table class="trade-table catalog-table" aria-label="교재 목록"><thead><tr><th>교재</th><th>분류 / 연도</th><th>학원·출판사 / 저자</th><th>노출 상태</th><th>열린 호가</th><th>관리</th></tr></thead><tbody id="catalogRows"></tbody></table></div>
+    <div class="pager"><button class="outline" id="catalogPrev" type="button" disabled>이전</button><span id="catalogPageText">1 / 1</span><button class="outline" id="catalogNext" type="button" disabled>다음</button></div>
+   </section>
+  </section>
+  <section id="view-fees" hidden>
+   <div class="page-head"><div><h1>검수 수수료 설정</h1><p>신규 체결에 적용할 검수 수수료와 베타 면제 정책을 관리합니다.</p></div><button class="outline" id="refreshFees">다시 조회</button></div>
+   <section class="panel"><h2>현재 정책</h2><form id="feeForm" class="fee-form">
+    <label class="fee-switch"><input id="betaMode" type="checkbox"><div><b>베타 기간 판매자 검수 수수료 전액 면제</b><p>켜져 있으면 판매 수수료는 모든 가격 구간에서 0원입니다. 정식 요율은 아래에 보존됩니다.</p></div></label>
+    <table class="fee-table" aria-label="검수 수수료 가격 구간"><thead><tr><th>교재 체결가</th><th>구매자 (원)</th><th>판매자 정식 요율 (원)</th></tr></thead><tbody id="feeRows"></tbody></table>
+    <label class="field shipping"><span>구매자 배송비 (원)</span><input id="shippingFee" type="number" inputmode="numeric" min="0" max="1000000" step="1" required></label>
+    <p class="muted">저장 후 신규 테스트 거래에만 적용됩니다. 기존 체결가와 저장된 검수 수수료는 변경되지 않습니다. 판매자 QP 입고 배송비는 이 항목과 별개입니다.</p>
+    <p id="feeMsg" class="policy-msg" role="status"></p>
+    <div class="fee-footer"><span class="policy-rev" id="policyRevision">정책 조회 중</span><button class="primary" id="saveFee" type="submit" disabled>변경 사항 저장</button></div>
+   </form></section>
+  </section>
+ </main>
+</div>
+<dialog id="tradeDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><h2 id="detailTitle">거래 상세</h2><p class="minor" id="detailId"></p></div><button class="outline" id="closeDialog" type="button">닫기</button></div><div id="tradeDetail" class="dialog-body"></div></dialog>
+
+<dialog id="bookDialog" aria-labelledby="bookDialogTitle">
+ <div class="dialog-head"><div><h2 id="bookDialogTitle">교재 등록</h2><p class="minor" id="bookDialogSubtitle">새 교재 정보를 입력합니다.</p></div><button class="outline" id="closeBookDialog" type="button">닫기</button></div>
+ <div class="dialog-body"><form id="bookForm" class="catalog-form">
+  <div class="cover-editor"><div id="coverPreview" class="catalog-thumb">QP BOOKS</div><div class="upload-controls"><b>교재 표지</b><label class="field"><span>이미지 파일 선택</span><input id="bookCoverFile" type="file" accept="image/jpeg,image/png,image/webp"></label><span class="subtle">JPG·PNG·WEBP, 8MB 이하. 업로드 시 공개용 JPG로 변환합니다. 사용 허락을 받은 표지만 등록해 주세요.</span><button class="outline" type="button" id="clearCover">표지 제거</button><p id="coverMsg" class="muted" role="status"></p></div></div>
+  <div class="catalog-fields">
+   <label class="field catalog-full"><span>교재명 *</span><input id="bookTitle" required maxlength="160" placeholder="예: 2027 대비 수학 실전 N제"></label>
+   <label class="field"><span>카테고리 *</span><select id="bookCategory" required><option value="">선택</option><option>수능</option><option>공무원</option><option>국가고시</option><option>자격증</option></select></label>
+   <label class="field"><span>세부 과목·시험 *</span><input id="bookSub" required maxlength="80" list="subSuggestions" placeholder="예: 수학, 정보처리기사"><datalist id="subSuggestions"></datalist></label>
+   <label class="field"><span>대비 연도 *</span><input id="bookYear" required maxlength="10" pattern="[0-9]{4}( 이하)?" placeholder="2027"></label>
+   <label class="field"><span>교재 유형 *</span><input id="bookType" required maxlength="40" list="typeSuggestions" placeholder="예: 모의고사"><datalist id="typeSuggestions"><option value="기출"><option value="모의고사"><option value="N제"><option value="개념서"><option value="요약집"><option value="기타"></datalist></label>
+   <label class="field"><span>학원·출판사 *</span><input id="bookAcademy" required maxlength="100" placeholder="출판사 또는 학원명"></label>
+   <label class="field"><span>강사·저자 *</span><input id="bookInstructor" required maxlength="100" placeholder="예: 편집부"></label>
+   <label class="field catalog-full"><span>검색 별칭</span><textarea id="bookAliases" maxlength="740" rows="2" placeholder="줄임말, 다른 이름을 쉼표로 구분"></textarea><span class="subtle">최대 12개 · 별칭당 60자. 홈페이지 검색에 반영됩니다.</span></label>
+  </div>
+  <label class="catalog-publish"><input id="bookVisible" type="checkbox"><div><b>홈페이지에 노출하기</b><p>끄면 목록 및 검색에서 숨겨지고 새 호가 등록이 제한됩니다. 기존 호가·거래 기록은 삭제하지 않습니다.</p></div></label>
+  <p id="bookHistoryNote" class="muted" hidden></p><p id="bookSaveMsg" class="policy-msg" role="status"></p>
+  <div class="catalog-foot"><span class="subtle" id="bookRevision">새 교재는 기본적으로 숨김 상태입니다.</span><button id="saveBook" type="submit" class="primary">교재 저장</button></div>
+ </form></div>
+</dialog>
+<dialog id="bulkDialog" aria-labelledby="bulkTitle">
+ <div class="dialog-head"><div><h2 id="bulkTitle">CSV 교재 일괄 등록</h2><p class="minor">교재 정보를 검사한 후 숨김 상태로 등록합니다.</p></div><button id="bulkClose" class="outline" type="button">닫기</button></div>
+ <div class="dialog-body">
+  <div class="bulk-instructions">
+   <button type="button" class="outline" id="bulkTemplate">CSV 양식 다운로드</button>
+   <p class="muted">엑셀에서 양식에 맞춰 입력하고 CSV UTF-8로 저장하세요. 최대 500권 / 2MB. 교재명·카테고리·세부 분류·대비 연도·교재 유형·출판사·저자를 입력하고 검색 별칭은 선택 입력하세요. 표지는 개별 수정에서 등록할 수 있습니다.</p>
+  </div>
+  <div class="filterbar bulk-upload"><label class="field grow"><span>CSV 파일 선택</span><input id="bulkFile" type="file" accept=".csv,text/csv"></label><button id="bulkCheck" class="primary" type="button">파일 검사</button></div>
+  <p id="bulkMessage" class="muted" role="status"></p><p id="bulkSummary" class="bulk-summary" aria-live="polite">CSV를 선택하고 검사하면 결과가 표시됩니다.</p>
+  <div class="table-scroll bulk-scroll"><table class="trade-table bulk-table" aria-label="일괄 등록 검사 결과"><thead><tr><th>번호</th><th>교재명</th><th>분류</th><th>연도</th><th>상태</th><th>안내</th></tr></thead><tbody id="bulkRows"></tbody></table></div>
+  <label class="bulk-confirm"><input type="checkbox" id="bulkConfirm" disabled>등록 가능 교재만 신규 저장하고 기존 교재를 수정하지 않는 것에 동의합니다.</label>
+  <div class="catalog-foot"><span class="minor">등록 후 관리자가 직접 공개 상태로 전환합니다.</span><button id="bulkCommit" class="primary" type="button" disabled>검사된 교재 등록</button></div>
+ </div>
+</dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const demo=location.protocol==='file:'||new URLSearchParams(location.search).get('preview')==='1';
+const labels={pending_photo:'사진 확인 대기',awaiting_intake:'입고 대기',received:'입고 완료',inspecting:'검수 진행 중',inspection_passed:'검수 통과',shipped:'출고 완료',delivered:'배송 완료',on_hold:'검수·처리 보류'};
+const stages=['pending_photo','awaiting_intake','received','inspecting','inspection_passed','shipped','delivered'];
+const stageShort=['사진 확인','입고 대기','입고 완료','검수','검수 통과','출고','배송 완료'];
+const actionLabels={submit_photo:'판매자 사진 제출',request_photo_changes:'사진 보완 요청',approve_photo:'사진 확인 완료',receive:'입고 완료 처리',start_inspection:'검수 시작',pass_inspection:'검수 통과 처리',hold:'보류 처리',resume:'보류 해제 및 이전 단계 복귀',ship:'출고 완료 처리',complete_delivery:'배송 완료 처리'};
+const primaryActions={pending_photo:'approve_photo',awaiting_intake:'receive',received:'start_inspection',inspecting:'pass_inspection',inspection_passed:'ship',shipped:'complete_delivery',on_hold:'resume'};
+const nextStatus={request_photo_changes:'pending_photo',approve_photo:'awaiting_intake',receive:'received',start_inspection:'inspecting',pass_inspection:'inspection_passed',ship:'shipped',complete_delivery:'delivered'};
+const feeTiers=[['lt_10000','1만원 미만'],['lt_30000','1만~3만원 미만'],['lt_50000','3만~5만원 미만'],['gte_50000','5만원 이상']];
+const money=v=>Number.isSafeInteger(v)?v.toLocaleString('ko-KR')+'원':'—';
+const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
+const badge=status=>el('span','status '+status,labels[status]||'상태 확인 필요');
+let sb=null,authorized=false,activeView=new URLSearchParams(location.search).get('view')==='books'?'books':'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
+const samplePolicy={id:1,revision:1,beta_mode:true,buyer_shipping_fee:3500,buyer_lt_10000:1000,buyer_lt_30000:2000,buyer_lt_50000:3000,buyer_gte_50000:4000,seller_lt_10000:1000,seller_lt_30000:2000,seller_lt_50000:3000,seller_gte_50000:4000};
+let demoPolicy={...samplePolicy};
+const sampleBooks=['2027 수능 수학 실전 N제 (예시)','2026 정보처리기사 필기 (예시)','2027 9급 행정법 (예시)','2027 국어 실전 모의고사 (예시)','2027 수학 기출 문제집 (예시)','2027 공무원 영어 교재 (예시)'];
+const demoStates=['pending_photo','awaiting_intake','inspecting','inspection_passed','shipped','on_hold'];
+const demoData=demoStates.map((s,i)=>({id:'DEMO-'+(1007-i),title:sampleBooks[i],grade:['S','A','A','B','S','A'][i],price:[25000,15000,32000,9000,50000,22000][i],inspection_status:s,created_at:new Date(Date.now()-i*3600000).toISOString(),workflow_revision:0,workflow_updated_at:null,observed_grade:['inspection_passed','shipped'].includes(s)?['S','A','A','B','S','A'][i]:null,hold_from_status:s==='on_hold'?'inspecting':null,buyer_inspection_fee:[2000,2000,3000,1000,4000,2000][i],seller_inspection_fee:0,buyer_shipping_fee:3500,fee_policy_revision:1,fee_beta_mode:true,photo_status:s==='pending_photo'?'submitted':'approved',photo_attempt:1}));
+demoData.push({...demoData[0],id:'DEMO-1000',title:'2027 수능 영어 기출 (사진 대기 예시)',photo_status:'not_submitted',photo_attempt:null});
+const demoLogs=new Map();const copy=x=>JSON.parse(JSON.stringify(x));
+function actionsFor(r){if(!primaryActions[r.inspection_status])return [];if(r.inspection_status==='pending_photo')return r.photo_status==='submitted'?['approve_photo','request_photo_changes','hold']:['hold'];const a=[primaryActions[r.inspection_status]];if(stages.indexOf(r.inspection_status)>=0&&stages.indexOf(r.inspection_status)<=4)a.push('hold');return a}
+function checkedTransition(row,action,grade,memo){
+ if(!actionsFor(row).includes(action))throw Error('현재 상태에서 진행할 수 없는 작업입니다.');
+ if(grade&&(!['S','A','B'].includes(grade)||row.inspection_status!=='inspecting'||!['hold','pass_inspection'].includes(action)))throw Error('검수 등급을 확인해 주세요.');
+ if(action==='pass_inspection'&&grade!==row.grade)throw Error('체결 등급과 검수 등급이 다릅니다. 보류 처리해 주세요.');
+ if(['hold','resume','request_photo_changes'].includes(action)&&!memo.trim())throw Error('보완 요청, 보류 또는 해제 사유를 입력해 주세요.');
+ if(memo.length>500)throw Error('메모는 500자 이하로 입력해 주세요.');
+ let next=nextStatus[action],hold=null,observed=row.observed_grade;
+ if(action==='hold'){next='on_hold';hold=row.inspection_status;if(grade)observed=grade}
+ if(action==='resume')next=row.hold_from_status;
+ if(action==='pass_inspection')observed=grade;
+ return {...row,inspection_status:next,hold_from_status:hold,observed_grade:observed,workflow_revision:row.workflow_revision+1,workflow_updated_at:new Date().toISOString(),photo_status:action==='approve_photo'?'approved':action==='request_photo_changes'?'changes_requested':row.photo_status,photo_review_note:action==='request_photo_changes'?memo.trim():row.photo_review_note}
+}
+function checkedFees(beta,shipping,buyer,seller){
+ if(typeof beta!=='boolean'||![shipping,...buyer,...seller].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000)||buyer.length!==4||seller.length!==4)throw Error('0~1,000,000원의 정수 금액을 입력해 주세요.');
+ for(const list of [buyer,seller])for(let i=1;i<4;i++)if(list[i]<list[i-1])throw Error('높은 가격 구간의 수수료는 이전 구간보다 낮을 수 없습니다.');
+ return {beta,shipping,buyer,seller}
+}
+async function rpc(name,args={}){if(!sb||!authorized)throw Error('운영자 권한이 필요합니다.');const {data,error}=await sb.rpc(name,args);if(error){if(error.code==='42501')showGate('운영자 권한이 필요합니다','지정된 운영자 계정만 접근할 수 있습니다. 권한을 확인해 주세요.',true);throw error}return data}
+async function apiList(status,search,page){
+ if(!demo)return rpc('qp_operator_list_trades',{p_status:status||null,p_search:search,p_page:page});
+ const counts={};for(const row of demoData)counts[row.inspection_status]=(counts[row.inspection_status]||0)+1;
+ const needle=search.toLowerCase(),rows=demoData.filter(r=>(!status||status===r.inspection_status)&&(!needle||(r.title+' '+r.id).toLowerCase().includes(needle)));
+ return copy({counts,total:rows.length,rows:rows.slice(page*25,page*25+25),page})
+}
+async function apiLog(id){return demo?copy((demoLogs.get(id)||[]).slice().reverse()):rpc('qp_operator_trade_log',{p_trade_id:id})}
+async function apiTransition(row,action,grade,memo){
+ if(!demo)return rpc('qp_operator_transition',{p_trade_id:row.id,p_expected_revision:row.workflow_revision,p_action:action,p_observed_grade:grade||null,p_memo:memo||null});
+ const idx=demoData.findIndex(r=>r.id===row.id);if(idx<0||demoData[idx].workflow_revision!==row.workflow_revision)throw Error('거래가 변경되었습니다. 다시 조회해 주세요.');
+ const updated=checkedTransition(demoData[idx],action,grade,memo);
+ demoLogs.set(row.id,[...(demoLogs.get(row.id)||[]),{action,previous_status:row.inspection_status,next_status:updated.inspection_status,observed_grade:grade,memo,workflow_revision:updated.workflow_revision,created_at:updated.workflow_updated_at}]);demoData[idx]=updated;return copy(updated)
+}
+async function apiFees(){if(demo)return copy(demoPolicy);if(!authorized||!sb)throw Error('운영자 권한이 필요합니다.');const {data,error}=await sb.from('inspection_fee_policy').select('*').eq('id',1).single();if(error)throw error;return data}
+async function apiSaveFees(revision,values){
+ if(!demo)return rpc('qp_operator_update_fee_policy',{p_expected_revision:revision,p_beta_mode:values.beta,p_shipping:values.shipping,p_buyer_fees:values.buyer,p_seller_fees:values.seller});
+ if(demoPolicy.revision!==revision)throw Error('정책이 변경되었습니다. 다시 조회해 주세요.');
+ const next={...demoPolicy,beta_mode:values.beta,buyer_shipping_fee:values.shipping};feeTiers.forEach(([k],i)=>{next['buyer_'+k]=values.buyer[i];next['seller_'+k]=values.seller[i]});
+ if(JSON.stringify(next)!==JSON.stringify(demoPolicy))next.revision++;demoPolicy=next;return copy(demoPolicy)
+}
+function msg(error){if(error?.code==='40001')return '다른 곳에서 정보가 변경되었습니다. 다시 조회한 뒤 시도해 주세요.';if(error?.code==='42501')return '운영자 권한을 확인해 주세요.';if(error?.code==='22023')return /photos must be submitted|Required photos are missing/i.test(error?.message||'')?'필수 사진 제출 및 조회 상태를 확인해 주세요.':'입력값 또는 처리 순서를 확인해 주세요.';return demo&&error?.message?error.message:'요청을 처리하지 못했습니다. 저장 여부를 새로고침으로 확인해 주세요.'}
+function showGate(title,text,retry=false){
+ authorized=false;activeUser=null;++listSeq;++detailSeq;++feeSeq;$('app').hidden=true;$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=text;$('retryGate').hidden=!retry;
+ $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
+}
+async function openApp(){
+ authorized=true;$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
+ await switchView(activeView)
+}
+async function checkAuth(){
+ const seq=++authSeq;if(demo)return openApp();if(!sb)return;
+ try{
+  const {data,error}=await sb.auth.getUser();if(seq!==authSeq)return;
+  if(error||!data?.user){showGate('운영자 로그인이 필요합니다','홈페이지에서 지정된 회원 계정으로 로그인한 뒤 이 페이지를 다시 열어 주세요.',true);return}
+  const {data:ok,error:accessError}=await sb.rpc('qp_is_operator');if(seq!==authSeq)return;
+  if(accessError){showGate('운영자 권한 확인 실패','연결 상태를 확인하고 다시 시도해 주세요.',true);return}
+  if(ok!==true){showGate('접근 권한이 없습니다','아직 운영자로 지정되지 않은 계정입니다. 일반 회원은 관리자 기능을 이용할 수 없습니다.',true);return}
+  if(activeUser===data.user.id&&authorized)return;
+  activeUser=data.user.id;await openApp()
+ }catch(e){if(seq===authSeq)showGate('관리자 연결 실패','잠시 후 다시 확인해 주세요.',true)}
+}
+async function switchView(view){
+ if(!authorized)return;activeView=view;for(const name of ['trades','books','fees'])$('view-'+name).hidden=name!==view;
+ for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')}
+ if(view==='trades')await loadTrades();else if(view==='books')await loadCatalog();else await loadFees()
+}
+function renderStats(c){
+ const n=s=>Number(c[s]||0);
+ const data=[['전체 거래',Object.values(c).reduce((a,b)=>a+Number(b),0),''],['사진·입고 대기',n('pending_photo')+n('awaiting_intake'),''],['입고·검수 중',n('received')+n('inspecting'),''],['출고·배송 중',n('inspection_passed')+n('shipped'),'green'],['보류',n('on_hold'),'amber'],['배송 완료',n('delivered'),'green']];
+ $('stats').replaceChildren(...data.map(([label,v,cls])=>{const e=el('div','stat');e.append(el('span','',label),el('strong',cls,v.toLocaleString('ko-KR')));return e}))
+}
+function tableMessage(text){const tr=el('tr'),td=el('td','empty',text);td.colSpan=6;tr.append(td);$('tradeRows').replaceChildren(tr)}
+function renderTrades(result){
+ renderStats(result.counts||{});lastTotal=Number(result.total)||0;currentRows=result.rows||[];
+ $('totalText').textContent=lastTotal.toLocaleString('ko-KR')+'건';
+ const pages=Math.max(1,Math.ceil(lastTotal/25));$('pageText').textContent=(activePage+1)+' / '+pages;$('prevPage').disabled=activePage<=0;$('nextPage').disabled=activePage+1>=pages;
+ $('tradeRows').replaceChildren();
+ if(!currentRows.length){tableMessage('조건에 맞는 체결 거래가 없습니다. 구매·판매 호가가 체결되면 이곳에 표시됩니다.');return}
+ for(const row of currentRows){
+  const tr=el('tr'),book=el('td'),title=el('div','book-title',row.title||'등록 교재');
+  book.append(title,el('div','minor',row.grade+'등급 · '+row.id));const fee=row.fee_policy_revision==null?null:row.buyer_inspection_fee+row.seller_inspection_fee;
+  const st=el('td');st.append(badge(row.inspection_status));if(row.inspection_status==='pending_photo')st.append(el('p','photo-review-status'+(row.photo_status==='submitted'?' photo-review-submitted':''),photoStateLabels[row.photo_status]||'사진 제출 대기'));
+  const action=el('td'),button=el('button','outline','관리');button.type='button';button.onclick=()=>openTrade(row);action.append(button);
+  tr.append(book,el('td','nowrap',money(row.price)),el('td','nowrap',money(fee)),st,el('td','nowrap',date(row.created_at)),action);$('tradeRows').append(tr)
+ }
+}
+async function loadTrades(){
+ if(!authorized)return;const seq=++listSeq;$('listError').hidden=true;$('refreshTrades').disabled=true;$('prevPage').disabled=$('nextPage').disabled=true;tableMessage('거래를 불러오는 중입니다.');$('totalText').textContent='조회 중';
+ try{const result=await apiList($('statusFilter').value,$('search').value.trim(),activePage);if(seq!==listSeq||!authorized)return;if(!Array.isArray(result?.rows))throw Error('Invalid list');renderTrades(result)}
+ catch(e){if(seq!==listSeq||!authorized)return;tableMessage('거래를 불러오지 못했습니다.');$('listError').textContent=msg(e);$('listError').hidden=false}
+ finally{if(seq===listSeq)$('refreshTrades').disabled=false}
+}
+function summary(label,value){const e=el('div');e.append(el('small','',label),el('strong','',value));return e}
+function flowFor(row){
+ const flow=el('div','stage-flow'),active=stages.indexOf(row.inspection_status==='on_hold'?row.hold_from_status:row.inspection_status);
+ for(const [i,step] of stageShort.entries()){const cls=i===active?(row.inspection_status==='on_hold'?'held':'current'):i<active?'done':'';const x=el('span',cls,step);if(i===active)x.setAttribute('aria-current','step');flow.append(x)}return flow
+}
+function renderHistory(root,records){root.replaceChildren();if(!records.length){root.append(el('p','muted','아직 기록된 상태 변경이 없습니다.'));return}for(const e of records){const row=el('div','audit-row');row.append(el('b','',actionLabels[e.action]||'상태 변경'),el('p','',(labels[e.previous_status]||e.previous_status)+' → '+(labels[e.next_status]||e.next_status)+(e.observed_grade?' · 확인 등급 '+e.observed_grade:'')));if(e.memo)row.append(el('p','',e.memo));row.append(el('time','',date(e.created_at)));root.append(row)}}
+
+const photoStateLabels={not_submitted:'사진 제출 대기',draft:'판매자 사진 준비 중',submitted:'사진 제출 완료 · 검토 대기',changes_requested:'사진 보완 요청',approved:'사진 확인 완료'};
+const reviewPhotoSlots=[['front','앞표지',true],['back','뒷표지',true],['inside','내부·필기 상태',true],['damage','훼손 부위',false]];
+let tradePhotoUrls=[];
+function releaseTradePhotoUrls(){for(const url of tradePhotoUrls)URL.revokeObjectURL(url);tradePhotoUrls=[]}
+async function apiPhotoDetails(id){
+ if(!demo)return rpc('qp_operator_get_trade_photos',{p_trade_id:id});
+ const b=demoData.find(x=>x.id===id);if(!b)throw Error('예시 거래를 찾을 수 없습니다.');
+ return {trade_id:id,workflow_revision:b.workflow_revision,photo_status:b.photo_status,attempt:b.photo_attempt,review_note:b.photo_review_note||null,submitted_at:b.photo_status==='submitted'?b.created_at:null,files:['submitted','changes_requested','approved'].includes(b.photo_status)?reviewPhotoSlots.filter(x=>x[2]).map(([slot])=>({slot,path:'demo'})):[]}
+}
+function makeReviewPhotoItem(slot,label,required){
+ const item=el('div','photo-review-item'),cap=el('div','photo-review-caption'),view=el('button','photo-review-view');view.type='button';view.disabled=true;view.setAttribute('aria-expanded','false');cap.append(el('span','',label),el('span','minor',required?'필수':'선택'));view.append(el('span','photo-review-placeholder','조회 중'));item.append(cap,view);
+ view.onclick=()=>{const expanded=item.classList.toggle('expanded');view.setAttribute('aria-expanded',String(expanded))};return {item,view}
+}
+async function fillReviewPhoto(item,file,info,seq,label){
+ if(!file){item.view.replaceChildren(el('span','photo-review-placeholder','등록된 사진 없음'));return false}
+ if(demo){item.view.replaceChildren(el('span','photo-review-placeholder','예시 이미지 · '+label));item.view.disabled=false;return true}
+ const expected=info.trade_id+'/'+info.batch_id+'/'+file.slot+'.jpg';
+ if(file.path!==expected)return false;
+ try{
+  const {data,error}=await sb.storage.from('qp-trade-photos').download(file.path);if(error||!data)throw Error('사진 조회 실패');
+  if(seq!==detailSeq||!authorized)return false;
+  const url=URL.createObjectURL(data);tradePhotoUrls.push(url);const image=el('img');image.alt=label+' 상태 사진';image.src=url;await image.decode();if(seq!==detailSeq||!authorized)return false;
+  item.view.replaceChildren(image);item.view.disabled=false;return true
+ }catch(e){if(seq===detailSeq&&authorized)item.view.replaceChildren(el('span','photo-review-placeholder','사진을 불러오지 못했습니다.'));return false}
+}
+async function showTradePhotoPanel(root,row,seq,onReady){
+ const photo=el('section','dialog-section'),heading=el('h3','','판매자 상태 사진'),status=el('p','photo-review-status','제출 상태 확인 중');photo.append(heading,status);root.append(photo);
+ try{
+  const info=await apiPhotoDetails(row.id);if(seq!==detailSeq||!authorized)return;
+  if(!info||info.trade_id!==row.id||info.workflow_revision!==row.workflow_revision){status.textContent='거래 정보가 변경됐습니다. 닫고 목록을 새로고침해 주세요.';onReady(false,true);return}
+  status.textContent=(photoStateLabels[info.photo_status]||'사진 제출 대기')+(info.attempt?' · '+info.attempt+'차':'')+(info.submitted_at?' · '+date(info.submitted_at):'');
+  if(info.review_note)photo.append(el('div','photo-review-note','판매자에게 전달된 보완 사유: '+info.review_note));
+  if(['not_submitted','draft'].includes(info.photo_status)){photo.append(el('p','muted','판매자가 사진을 제출하기 전에는 운영자가 열람하거나 입고 승인을 진행할 수 없습니다.'));onReady(false,false);return}
+  const grid=el('div','photo-review-grid');photo.append(grid);const slots=reviewPhotoSlots.map(([slot,label,required])=>{const item=makeReviewPhotoItem(slot,label,required);grid.append(item.item);return {slot,label,required,item}});
+  const results=await Promise.all(slots.map(s=>fillReviewPhoto(s.item,info.files?.find(f=>f.slot===s.slot),info,seq,s.label)));
+  if(seq!==detailSeq||!authorized)return;
+  const ready=slots.every((s,i)=>!s.required||results[i]);
+  if(!ready)photo.append(el('p','error','필수 사진을 모두 열 수 없습니다. 사진 보완 요청 또는 새로고침 후 재시도해 주세요.'));
+  else if(!demo)photo.append(el('p','muted','사진을 클릭하면 확대됩니다. 사진 확인은 입고 승인용이며 실제 등급은 사무실 실물 검수에서 확정합니다.'));
+  else photo.append(el('p','muted','예시 화면에는 가상 사진 자리만 표시됩니다. 실제 회원 사진은 조회하지 않습니다.'));
+  onReady(ready,false)
+ }catch(e){if(seq===detailSeq&&authorized){status.textContent='사진 정보를 조회하지 못했습니다.';onReady(false,false)}}
+}
+
+async function openTrade(row){
+ if(!authorized||busyAction)return;releaseTradePhotoUrls();const seq=++detailSeq;currentTrade=row;$('detailTitle').textContent='거래 상세';$('detailId').textContent=row.id;
+ const root=$('tradeDetail');root.replaceChildren();const h=el('div');h.append(el('h3','',row.title),el('p','minor','요청 등급 '+row.grade+' · '+date(row.created_at)));root.append(h,badge(row.inspection_status));
+ const g=el('div','summary-grid');g.append(summary('교재 체결가',money(row.price)),summary('검수 등급',row.observed_grade?row.observed_grade+'등급':'미확정'),summary('구매자 검수비',money(row.buyer_inspection_fee)),summary('판매자 검수비',money(row.seller_inspection_fee)),summary('구매자 배송비',money(row.buyer_shipping_fee)),summary('최근 상태 변경',date(row.workflow_updated_at)));root.append(g);
+ if(row.fee_policy_revision!=null){const totals=el('p','muted','구매자 결제 예정액 '+money(row.price+row.buyer_inspection_fee+row.buyer_shipping_fee)+' · 판매자 정산 예정액 '+money(row.price-row.seller_inspection_fee)+' (입고 배송비 제외)');totals.style.marginTop='10px';root.append(totals)}
+ root.append(flowFor(row));if(row.inspection_status==='on_hold')root.append(el('div','notice demo','보류 중입니다. 사유를 확인하기 전 출고 및 상태 진행을 할 수 없습니다.'));
+ let photoReady=false,photoStale=false,photoPaint=()=>{};const photoPanel=showTradePhotoPanel(root,row,seq,(ready,stale)=>{photoReady=ready;photoStale=stale;photoPaint()});
+ const available=actionsFor(row);
+ if(available.length){
+  const section=el('section','dialog-section');section.append(el('h3','','상태 처리'));const form=el('form','action-form'),actionLabel=el('label','field','처리 작업'),action=el('select');
+  for(const a of available){const option=el('option','',actionLabels[a]);option.value=a;action.append(option)}actionLabel.append(action);form.append(actionLabel);
+  const gradeLabel=el('label','field','실제 검수 등급'),grade=el('select');const none=el('option','','선택');none.value='';grade.append(none);for(const v of ['S','A','B']){const option=el('option','',v+'등급');option.value=v;grade.append(option)}gradeLabel.append(grade);form.append(gradeLabel);
+  const memoLabel=el('label','field'),memoTitle=el('span','','운영자 메모'),memo=el('textarea');memo.maxLength=500;memoLabel.append(memoTitle,memo);form.append(memoLabel);const reviewConfirm=el('label','photo-review-confirm'),reviewChecked=el('input');reviewChecked.type='checkbox';reviewConfirm.append(reviewChecked,el('span','','필수 사진 3장을 모두 열어 확인했습니다.'));form.append(reviewConfirm);
+  const info=el('p','muted');form.append(info);
+  const status=el('p','error');status.setAttribute('role','alert');const save=el('button','primary','테스트 상태 저장');save.type='submit';form.append(status,save);
+  const paint=()=>{const v=action.value,showGrade=row.inspection_status==='inspecting'&&['pass_inspection','hold'].includes(v);gradeLabel.hidden=!showGrade;grade.required=v==='pass_inspection';if(!showGrade)grade.value='';memo.required=['hold','resume','request_photo_changes'].includes(v);memoTitle.textContent=v==='request_photo_changes'?'판매자에게 전달할 보완 사유 (필수)':'운영자 메모';memo.placeholder=v==='request_photo_changes'?'예: 필기 상태가 보이도록 내부 사진을 다시 찍어 주세요.':'내부 처리 기록 (개인정보·주소는 입력하지 마세요)';reviewConfirm.hidden=v!=='approve_photo';reviewChecked.disabled=!photoReady;reviewChecked.required=v==='approve_photo';if(v!=='approve_photo'||!photoReady)reviewChecked.checked=false;save.disabled=busyAction||photoStale||(v==='approve_photo'&&(!photoReady||!reviewChecked.checked));info.textContent=v==='approve_photo'?'필수 사진을 모두 열어 확인한 후 입고 대기 상태로 변경합니다.':v==='request_photo_changes'?'작성한 사유는 판매자에게 표시됩니다. 사진을 다시 제출할 때까지 입고 승인을 할 수 없습니다.':v==='pass_inspection'?'실제 등급이 요청 등급과 일치할 때만 통과할 수 있습니다. 불일치하면 보류하세요.':v==='hold'?'보류 사유를 반드시 입력해 주세요.':v==='resume'?'해제 사유를 작성하면 보류 직전 단계로 돌아갑니다.':'실제 택배나 결제를 처리하는 것이 아닌 테스트 기록입니다.'};photoPaint=paint;action.onchange=reviewChecked.onchange=paint;paint();
+  form.onsubmit=async e=>{
+   e.preventDefault();if(busyAction||!authorized||seq!==detailSeq||photoStale)return;status.textContent='';if(action.value==='approve_photo'&&(!photoReady||!reviewChecked.checked)){status.textContent='필수 사진 3장을 모두 확인해 주세요.';return}
+   try{checkedTransition(row,action.value,grade.value,memo.value);if(!confirm(actionLabels[action.value]+' 상태를 기록할까요? 실제 결제나 발송은 실행되지 않습니다.'))return}catch(err){status.textContent=err.message;return}
+   busyAction=true;save.disabled=true;action.disabled=grade.disabled=memo.disabled=true;$('closeDialog').disabled=true;
+   try{await apiTransition(row,action.value,grade.value,memo.value.trim());if(!authorized||seq!==detailSeq)return;$('tradeDialog').close();await loadTrades()}
+   catch(err){if(seq===detailSeq)status.textContent=msg(err)}
+   finally{busyAction=false;action.disabled=grade.disabled=memo.disabled=false;$('closeDialog').disabled=false;paint()}
+  };section.append(form);root.append(section)
+ }else root.append(el('p','notice','배송 완료 상태입니다. 현재 변경할 수 있는 처리 작업이 없습니다.'));
+ const hist=el('section','dialog-section');hist.append(el('h3','','상태 변경 기록'));const logs=el('div','audit-list');logs.append(el('p','muted','기록 조회 중'));hist.append(logs);root.append(hist);if(!$('tradeDialog').open)$('tradeDialog').showModal();
+ try{const records=await apiLog(row.id);if(seq===detailSeq&&authorized)renderHistory(logs,records||[]);await photoPanel}catch(err){if(seq===detailSeq&&authorized)logs.replaceChildren(el('p','error','기록을 불러오지 못했습니다.'))}
+}
+function syncEffective(){for(const [tier] of feeTiers){const out=$('eff_'+tier);if(out)out.textContent=$('betaMode').checked?'베타 적용 0원':'정식 요율 적용'}}
+function renderFees(policy){
+ currentPolicy=policy;$('feeRows').replaceChildren();$('betaMode').checked=!!policy.beta_mode;$('shippingFee').value=String(policy.buyer_shipping_fee);$('policyRevision').textContent='정책 버전 '+policy.revision;
+ for(const [tier,label] of feeTiers){
+  const row=el('tr');row.append(el('td','',label));for(const side of ['buyer','seller']){const td=el('td'),inp=el('input');inp.id=side+'_'+tier;inp.type='number';inp.min='0';inp.max='1000000';inp.step='1';inp.required=true;inp.inputMode='numeric';inp.value=String(policy[side+'_'+tier]);inp.setAttribute('aria-label',label+' '+(side==='buyer'?'구매자':'판매자')+' 수수료');td.append(inp);if(side==='seller'){const text=el('p','fee-effective');text.id='eff_'+tier;td.append(text)}row.append(td)}$('feeRows').append(row)
+ }syncEffective();$('saveFee').disabled=false
+}
+async function loadFees(){
+ if(!authorized)return;const seq=++feeSeq;currentPolicy=null;$('saveFee').disabled=true;$('refreshFees').disabled=true;$('feeMsg').className='policy-msg muted';$('feeMsg').textContent='정책 정보를 불러오는 중입니다.';
+ try{const p=await apiFees();if(seq!==feeSeq||!authorized)return;if(!p||!Number.isSafeInteger(p.revision))throw Error('Invalid policy');renderFees(p);$('feeMsg').textContent=''}
+ catch(e){if(seq===feeSeq&&authorized){$('feeMsg').className='policy-msg error';$('feeMsg').textContent=msg(e);$('policyRevision').textContent='정책 확인 필요'}}
+ finally{if(seq===feeSeq)$('refreshFees').disabled=false}
+}
+function intField(id){const v=$(id).value;if(!/^\d+$/.test(v))throw Error('원 단위 정수 금액을 입력해 주세요.');return Number(v)}
+$('feeForm').onsubmit=async e=>{
+ e.preventDefault();if(busyFee||!currentPolicy||!authorized)return;const caption=$('feeMsg');caption.textContent='';let values;
+ try{values=checkedFees($('betaMode').checked,intField('shippingFee'),feeTiers.map(([k])=>intField('buyer_'+k)),feeTiers.map(([k])=>intField('seller_'+k)));if(!confirm('신규 테스트 거래의 검수비 정책을 변경할까요? 이미 체결된 거래 금액은 그대로 유지됩니다.'))return}catch(err){caption.className='policy-msg error';caption.textContent=err.message;return}
+ const seq=++feeSeq;busyFee=true;const fields=Array.from($('feeForm').querySelectorAll('input,button'));fields.forEach(x=>x.disabled=true);$('refreshFees').disabled=true;
+ try{const result=await apiSaveFees(currentPolicy.revision,values);if(seq!==feeSeq||!authorized)return;renderFees(result);caption.className='policy-msg ok';caption.textContent=demo?'예시 정책이 저장되었습니다. 실제 DB는 변경되지 않았습니다.':'정책을 저장했습니다. 신규 테스트 거래부터 반영됩니다.'}
+ catch(err){if(seq===feeSeq){caption.className='policy-msg error';caption.textContent=msg(err)}}
+ finally{busyFee=false;fields.forEach(x=>x.disabled=false);$('refreshFees').disabled=false;$('saveFee').disabled=!currentPolicy}
+};
+
+/* Catalog console; demo mutations remain entirely in browser memory. */
+const catalogCategories=['수능','공무원','국가고시','자격증'];
+const catalogSubs={'수능':['국어','수학','영어','한국사','사회탐구','과학탐구','직업탐구'],'공무원':['5급','7급','9급','경찰','소방'],'국가고시':['변호사시험','회계사','세무사','변리사','노무사'],'자격증':['정보처리기사','전기기사','산업안전기사','공인중개사','한국사능력검정시험','컴퓨터활용능력']};
+const coverPathPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}[.]jpg$/;
+const catalogDemoRows=[
+ {id:'demo-book-1',title:'2027 대비 수학 실전 모의고사 (예시)',category:'수능',sub_category:'수학',year_tag:'2027',book_type:'모의고사',academy:'QP 예시 학원',instructor:'수학팀',aliases:['수학 실모'],catalog_visible:true,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-30T00:00:00Z',open_offers:2},
+ {id:'demo-book-2',title:'2027 9급 행정법 기출 (예시)',category:'공무원',sub_category:'9급',year_tag:'2027',book_type:'기출',academy:'QP 예시 출판사',instructor:'편집부',aliases:['행정법'],catalog_visible:true,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-29T00:00:00Z',open_offers:1},
+ {id:'demo-book-3',title:'2027 자격증 필기 개념서 (예시)',category:'자격증',sub_category:'정보처리기사',year_tag:'2027',book_type:'개념서',academy:'QP 예시 출판사',instructor:'편집부',aliases:['정처기'],catalog_visible:false,cover_path:null,catalog_revision:1,catalog_updated_at:'2026-12-28T00:00:00Z',open_offers:0}
+];
+const demoCoverUrls=new Map();
+let catalogRows=[],catalogPage=0,catalogTotal=0,catalogSeq=0,bookSession=0,bookDraft=null,bookBusy=false,bookFileBusy=false,bookCoverBlob=null,bookCoverObjectUrl=null,bookCoverPath=null;
+function catalogCoverUrl(path){
+ if(!path||!coverPathPattern.test(path))return null;
+ if(demo)return demoCoverUrls.get(path)||null;
+ return 'https://nkcfjzshvchanjdsgmgl.supabase.co/storage/v1/object/public/qp-book-covers/'+path
+}
+function paintCatalogCover(root,url){
+ root.replaceChildren();if(!url){root.textContent='QP';return}
+ const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.onerror=()=>{if(root.contains(img))root.textContent='QP'};img.src=url;root.append(img)
+}
+function catalogValidate(b){
+ const trim=x=>String(x??'').trim();
+ const v={title:trim(b.title),category:trim(b.category),sub_category:trim(b.sub_category),year_tag:trim(b.year_tag),book_type:trim(b.book_type),academy:trim(b.academy),instructor:trim(b.instructor),aliases:[...new Set((b.aliases||[]).map(trim).filter(Boolean))],cover_path:b.cover_path||null,catalog_visible:b.catalog_visible===true};
+ if(!v.title||v.title.length>160||!catalogCategories.includes(v.category)||!v.sub_category||v.sub_category.length>80||!/^\d{4}( 이하)?$/.test(v.year_tag)||!v.book_type||v.book_type.length>40||!v.academy||v.academy.length>100||!v.instructor||v.instructor.length>100)throw Error('필수 항목과 대비 연도를 확인해 주세요.');
+ if(v.aliases.length>12||v.aliases.some(x=>x.length>60))throw Error('검색 별칭은 최대 12개, 각각 60자 이하로 입력해 주세요.');
+ if(v.cover_path&&!coverPathPattern.test(v.cover_path))throw Error('표지 이미지 경로를 확인해 주세요.');
+ return v
+}
+async function apiCatalogList(search,category,visibility,page){
+ if(!demo)return rpc('qp_operator_list_books',{p_search:search,p_category:category||null,p_visibility:visibility||null,p_page:page});
+ const q=search.toLowerCase();const rows=catalogDemoRows.filter(b=>(!category||b.category===category)&&(!visibility||b.catalog_visible===(visibility==='visible'))&&(!q||[b.title,b.category,b.sub_category,b.year_tag,b.book_type,b.academy,b.instructor,...b.aliases].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.catalog_updated_at.localeCompare(a.catalog_updated_at)||a.id.localeCompare(b.id));
+ return copy({total:rows.length,counts:{all:catalogDemoRows.length,visible:catalogDemoRows.filter(b=>b.catalog_visible).length,hidden:catalogDemoRows.filter(b=>!b.catalog_visible).length,with_cover:catalogDemoRows.filter(b=>b.cover_path).length},rows:rows.slice(page*25,page*25+25),page})
+}
+async function apiCatalogSave(id,revision,payload){
+ const values=catalogValidate(payload);
+ if(!demo)return rpc('qp_operator_save_book',{p_book_id:id||null,p_expected_revision:revision,p_book:values});
+ const index=catalogDemoRows.findIndex(b=>b.id===id);
+ if(id&&(index<0||catalogDemoRows[index].catalog_revision!==revision))throw Object.assign(Error('교재 정보가 변경되었습니다. 다시 조회해 주세요.'),{code:'40001'});
+ const identity=b=>[b.title,b.year_tag,b.academy].map(x=>x.trim().toLowerCase()).join('|');
+ if(catalogDemoRows.some(b=>b.id!==id&&identity(b)===identity(values)))throw Object.assign(Error('이미 동일한 교재명이 등록되어 있습니다.'),{code:'23505'});
+ if(values.cover_path&&!demoCoverUrls.has(values.cover_path))throw Error('표지 이미지를 찾을 수 없습니다.');
+ const previous=id?catalogDemoRows[index]:null;
+ const book={...previous,...values,id:previous?.id||crypto.randomUUID(),catalog_revision:(previous?.catalog_revision||0)+1,catalog_updated_at:new Date().toISOString(),open_offers:previous?.open_offers||0};
+ if(previous)catalogDemoRows[index]=book;else catalogDemoRows.push(book);return copy(book)
+}
+async function apiCatalogUpload(blob){
+ if(!authorized)throw Error('운영자 권한이 필요합니다.');
+ if(!blob||blob.type!=='image/jpeg'||blob.size>5242880)throw Error('JPG 파일 크기 또는 형식이 올바르지 않습니다.');
+ const path=crypto.randomUUID()+'.jpg';
+ if(demo){demoCoverUrls.set(path,URL.createObjectURL(blob));return path}
+ const {error}=await sb.storage.from('qp-book-covers').upload(path,blob,{contentType:'image/jpeg',cacheControl:'3600',upsert:false});if(error)throw error;return path
+}
+function catalogErrorText(err){
+ if(err?.code==='23505')return '같은 교재명·연도·학원/출판사의 교재가 이미 등록되어 있습니다.';
+ if(err?.code==='40001')return '다른 곳에서 교재 정보가 수정되었어요. 닫고 최신 정보를 다시 조회해 주세요.';
+ if(err?.code==='42501')return '운영자 권한 또는 파일 접근 권한을 확인해 주세요.';
+ if(err?.code==='22023')return '입력값이나 표지 파일을 확인해 주세요.';
+ if(demo&&err?.message)return err.message;
+ return '요청을 처리하지 못했습니다. 새로고침 후 저장 여부를 확인해 주세요.'
+}
+function catalogTableMessage(message){
+ const tr=el('tr'),td=el('td','empty',message);td.colSpan=6;tr.append(td);$('catalogRows').replaceChildren(tr)
+}
+function renderCatalog(result){
+ catalogRows=result.rows||[];catalogTotal=Number(result.total)||0;
+ $('catalogStats').replaceChildren(...[['전체 교재','all'],['노출 중','visible'],['숨김','hidden'],['표지 등록','with_cover']].map(([label,key])=>{const card=el('div','stat');card.append(el('span','',label),el('strong',key==='visible'?'green':'',Number(result.counts?.[key]||0).toLocaleString('ko-KR')));return card}));
+ $('catalogTotal').textContent=catalogTotal.toLocaleString('ko-KR')+'건';$('catalogPageText').textContent=(catalogPage+1)+' / '+Math.max(1,Math.ceil(catalogTotal/25));$('catalogPrev').disabled=catalogPage===0;$('catalogNext').disabled=(catalogPage+1)*25>=catalogTotal;
+ if(!catalogRows.length){catalogTableMessage('일치하는 교재가 없습니다.');return}
+ const rows=catalogRows.map(b=>{const tr=el('tr'),bookCell=el('td'),summary=el('div','catalog-info'),img=el('div','catalog-thumb'),title=el('div');
+ paintCatalogCover(img,catalogCoverUrl(b.cover_path));title.append(el('div','catalog-title',b.title),el('p','minor',b.book_type));summary.append(img,title);bookCell.append(summary);
+ const classification=el('td');classification.append(el('b','',b.category+' · '+b.sub_category),el('p','minor',b.year_tag+' 대비'));
+ const author=el('td');author.append(el('b','',b.academy),el('p','minor',b.instructor));
+ const visibility=el('td');visibility.append(el('span','status catalog-status '+(b.catalog_visible?'visible':'hidden-book'),b.catalog_visible?'노출 중':'숨김'));
+ const offers=el('td','nowrap',Number(b.open_offers||0)+'건');const action=el('td'),button=el('button','outline','수정');button.type='button';button.onclick=()=>openBookEditor(b);action.append(button);tr.append(bookCell,classification,author,visibility,offers,action);return tr});
+ $('catalogRows').replaceChildren(...rows)
+}
+async function loadCatalog(){
+ if(!authorized)return;const seq=++catalogSeq;$('catalogError').hidden=true;$('refreshBooks').disabled=true;$('catalogPrev').disabled=$('catalogNext').disabled=true;catalogTableMessage('교재 목록을 불러오는 중입니다.');
+ try{
+ const result=await apiCatalogList($('catalogSearch').value.trim(),$('catalogCategory').value,$('catalogVisibility').value,catalogPage);
+ if(seq!==catalogSeq||!authorized)return;
+ if(!result||!Array.isArray(result.rows))throw Error('Invalid catalog response');
+ if(catalogPage>0&&result.rows.length===0){catalogPage=Math.max(0,Math.ceil(Number(result.total||0)/25)-1);return loadCatalog()}
+ renderCatalog(result)
+ }catch(err){if(seq===catalogSeq&&authorized){catalogTableMessage('교재 목록을 조회하지 못했습니다.');$('catalogError').textContent=catalogErrorText(err);$('catalogError').hidden=false}}
+ finally{if(seq===catalogSeq)$('refreshBooks').disabled=false}
+}
+function releaseBookPreview(){if(bookCoverObjectUrl){URL.revokeObjectURL(bookCoverObjectUrl);bookCoverObjectUrl=null}}
+function paintBookPreview(){paintCatalogCover($('coverPreview'),bookCoverObjectUrl||catalogCoverUrl(bookCoverPath));$('clearCover').disabled=bookBusy||bookFileBusy||(!bookCoverBlob&&!bookCoverPath)}
+function clearCatalogGate(){
+ ++catalogSeq;++bookSession;catalogRows=[];bookDraft=null;bookBusy=false;bookFileBusy=false;bookCoverBlob=null;bookCoverPath=null;releaseBookPreview();$('catalogRows').replaceChildren();$('catalogStats').replaceChildren();$('catalogNotice').hidden=true;$('bookForm').reset();if($('bookDialog').open)$('bookDialog').close()
+}
+function syncSubSuggestions(){
+ $('subSuggestions').replaceChildren(...(catalogSubs[$('bookCategory').value]||[]).map(v=>{const op=el('option');op.value=v;return op}))
+}
+function setBookFormBusy(busy){
+ for(const field of $('bookForm').elements)field.disabled=busy;$('closeBookDialog').disabled=busy;$('saveBook').disabled=busy||bookFileBusy;
+ if(!busy)paintBookPreview()
+}
+function openBookEditor(b=null){
+ if(!authorized||bookBusy||bookFileBusy)return;
+ ++bookSession;bookDraft=b?copy(b):null;releaseBookPreview();bookCoverBlob=null;bookCoverPath=b?.cover_path||null;$('bookForm').reset();setBookFormBusy(false);
+ $('bookDialogTitle').textContent=b?'교재 수정':'신규 교재 등록';$('bookDialogSubtitle').textContent=b?b.title:'교재 정보를 등록하고 노출 상태를 선택하세요.';
+ $('bookTitle').value=b?.title||'';$('bookCategory').value=b?.category||'';$('bookSub').value=b?.sub_category||'';$('bookYear').value=b?.year_tag||'';$('bookType').value=b?.book_type||'';$('bookAcademy').value=b?.academy||'';$('bookInstructor').value=b?.instructor||'';$('bookAliases').value=(b?.aliases||[]).join(', ');$('bookVisible').checked=b?.catalog_visible||false;
+ $('bookRevision').textContent=b?'수정 버전 '+b.catalog_revision:'새 교재는 기본적으로 숨김 상태입니다.';
+ $('bookHistoryNote').hidden=!b;$('bookHistoryNote').textContent=b?'기존 교재 ID와 거래 기록은 유지됩니다. 다른 교재로 바꾸려면 새로 등록해 주세요.'+(b.open_offers?' 현재 열린 호가 '+b.open_offers+'건은 숨겨도 남아 있으며 거래 당사자가 취소할 수 있습니다.':''):'';
+ $('bookSaveMsg').textContent='';$('bookSaveMsg').className='policy-msg';$('coverMsg').textContent='';syncSubSuggestions();paintBookPreview();$('bookDialog').showModal();$('bookTitle').focus()
+}
+function closeBookEditor(){
+ if(bookBusy||bookFileBusy)return;
+ if($('bookDialog').open)$('bookDialog').close()
+}
+async function convertCatalogCover(file){
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8388608||file.size===0)throw Error('JPG·PNG·WEBP 형식, 8MB 이하 파일을 선택해 주세요.');
+ const bitmap=await createImageBitmap(file);
+ try{
+  if(!bitmap.width||!bitmap.height||bitmap.width*bitmap.height>40000000)throw Error('이미지 해상도가 너무 큽니다.');
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const ctx=canvas.getContext('2d');if(!ctx)throw Error('이미지 변환을 지원하지 않는 브라우저입니다.');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('이미지 변환 실패')),'image/jpeg',.86));
+  if(blob.size>5242880)throw Error('변환된 이미지가 5MB를 초과했습니다.');return blob
+ }finally{bitmap.close()}
+}
+async function onCatalogCoverChange(){
+ const file=$('bookCoverFile').files?.[0];if(!file||bookBusy||bookFileBusy)return;
+ const session=bookSession;bookFileBusy=true;$('coverMsg').textContent='이미지를 확인하는 중입니다.';$('saveBook').disabled=$('closeBookDialog').disabled=$('clearCover').disabled=true;$('bookCoverFile').disabled=true;
+ try{
+  const blob=await convertCatalogCover(file);
+  if(session!==bookSession||!authorized)return;
+  releaseBookPreview();bookCoverBlob=blob;bookCoverPath=null;bookCoverObjectUrl=URL.createObjectURL(blob);$('coverMsg').textContent='표지 미리보기 · 저장할 때 업로드합니다.'
+ }catch(err){if(session===bookSession)$('coverMsg').textContent=err?.message||'이미지 파일을 확인해 주세요.'}
+ finally{if(session===bookSession){bookFileBusy=false;$('saveBook').disabled=$('closeBookDialog').disabled=$('bookCoverFile').disabled=false;paintBookPreview()}}
+}
+function readCatalogInput(){
+ return catalogValidate({title:$('bookTitle').value,category:$('bookCategory').value,sub_category:$('bookSub').value,year_tag:$('bookYear').value,book_type:$('bookType').value,academy:$('bookAcademy').value,instructor:$('bookInstructor').value,aliases:$('bookAliases').value.split(/[,\n]/),catalog_visible:$('bookVisible').checked,cover_path:bookCoverPath})
+}
+async function submitCatalog(e){
+ e.preventDefault();if(!authorized||bookBusy||bookFileBusy)return;
+ let values;try{values=readCatalogInput()}catch(err){$('bookSaveMsg').className='error';$('bookSaveMsg').textContent=err.message;return}
+ const session=bookSession,editing=!!bookDraft;bookBusy=true;setBookFormBusy(true);$('bookSaveMsg').className='muted';$('bookSaveMsg').textContent='저장 중입니다.';
+ try{
+  if(bookCoverBlob){bookCoverPath=await apiCatalogUpload(bookCoverBlob);if(session!==bookSession||!authorized)return;bookCoverBlob=null;values.cover_path=bookCoverPath;$('coverMsg').textContent='표지 업로드 완료'}
+  const saved=await apiCatalogSave(bookDraft?.id||null,bookDraft?.catalog_revision||0,values);if(session!==bookSession||!authorized)return;if(!saved?.id)throw Error('Invalid save response');
+  bookBusy=false;setBookFormBusy(false);$('bookDialog').close();catalogPage=0;$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';await loadCatalog();
+  if(authorized){$('catalogNotice').textContent=editing?'교재 정보가 수정되었습니다.':'신규 교재가 등록되었습니다.';$('catalogNotice').hidden=false}
+ }catch(err){if(session===bookSession&&authorized){$('bookSaveMsg').className='error';$('bookSaveMsg').textContent=catalogErrorText(err)}}
+ finally{if(session===bookSession){bookBusy=false;setBookFormBusy(false)}}
+}
+$('catalogFilter').onsubmit=e=>{e.preventDefault();catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('catalogCategory').onchange=$('catalogVisibility').onchange=()=>{catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('resetCatalog').onclick=()=>{$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';catalogPage=0;$('catalogNotice').hidden=true;loadCatalog()};
+$('refreshBooks').onclick=()=>{if(!bookBusy&&!bookFileBusy)loadCatalog()};
+$('catalogPrev').onclick=()=>{if(catalogPage>0){catalogPage--;loadCatalog()}};
+$('catalogNext').onclick=()=>{if((catalogPage+1)*25<catalogTotal){catalogPage++;loadCatalog()}};
+$('newBook').onclick=()=>openBookEditor();$('closeBookDialog').onclick=closeBookEditor;$('bookForm').onsubmit=submitCatalog;
+$('bookCategory').onchange=syncSubSuggestions;$('bookCoverFile').onchange=onCatalogCoverChange;
+$('clearCover').onclick=()=>{if(bookBusy||bookFileBusy)return;releaseBookPreview();bookCoverBlob=null;bookCoverPath=null;$('bookCoverFile').value='';$('coverMsg').textContent='표지가 제거됩니다.';paintBookPreview()};
+$('bookDialog').addEventListener('cancel',e=>{if(bookBusy||bookFileBusy)e.preventDefault()});
+$('bookDialog').addEventListener('close',()=>{++bookSession;bookDraft=null;bookCoverBlob=null;bookCoverPath=null;releaseBookPreview();bookBusy=false;bookFileBusy=false;setBookFormBusy(false)});
+
+for(const [value,label] of Object.entries(labels)){const o=el('option','',label);o.value=value;$('statusFilter').append(o)}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction&&!bookBusy&&!bookFileBusy)switchView(b.dataset.view)};
+$('filterForm').onsubmit=e=>{e.preventDefault();activePage=0;loadTrades()};$('statusFilter').onchange=()=>{activePage=0;loadTrades()};$('resetSearch').onclick=()=>{$('statusFilter').value='';$('search').value='';activePage=0;loadTrades()};$('refreshTrades').onclick=()=>loadTrades();$('prevPage').onclick=()=>{if(activePage>0){activePage--;loadTrades()}};$('nextPage').onclick=()=>{if((activePage+1)*25<lastTotal){activePage++;loadTrades()}};
+$('refreshFees').onclick=()=>{if(!busyFee)loadFees()};$('betaMode').onchange=syncEffective;$('closeDialog').onclick=()=>{if(!busyAction)$('tradeDialog').close()};$('tradeDialog').addEventListener('cancel',e=>{if(busyAction)e.preventDefault()});$('tradeDialog').addEventListener('close',()=>{++detailSeq;currentTrade=null;releaseTradePhotoUrls();$('tradeDetail').replaceChildren()});
+$('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee||bookBusy||bookFileBusy)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
+async function init(){
+ if(demo){await openApp();return}
+ try{if(!window.supabase)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.onload=resolve;script.onerror=reject;document.head.append(script)});
+ if(!sb){sb=window.supabase.createClient('https://nkcfjzshvchanjdsgmgl.supabase.co','sb_publishable_YmAzoN96_Wp-Xu_e2RG_Gw_QV43KT8D');sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){++authSeq;showGate('운영자 로그인이 필요합니다','홈페이지에서 로그인한 뒤 다시 열어 주세요.',true)}else if(['SIGNED_IN','USER_UPDATED','TOKEN_REFRESHED'].includes(event)){if(authorized&&session?.user?.id!==activeUser){++authSeq;showGate('운영자 권한 확인 중','계정 변경 후 권한을 확인하고 있습니다.',true)}setTimeout(checkAuth,0)}})}
+ await checkAuth()}catch(e){showGate('관리자 연결 실패','연결 상태를 확인하고 다시 시도해 주세요.',true)}
+}
+/* CSV catalog import: validate first; only the existing authorized RPC can insert. */
+const BULK_FIELDS=[
+ ['title','교재명'],['category','카테고리'],['sub_category','세부 분류'],['year_tag','대비 연도'],
+ ['book_type','교재 유형'],['academy','출판사·학원'],['instructor','강사·저자'],['aliases','검색 별칭']
+];
+const BULK_LIMIT=500;
+let bulkSeq=0,bulkRows=[],bulkBusy=false;
+function splitCatalogCsv(input){
+ const text=String(input).replace(/^\uFEFF/,'');
+ const rows=[];let row=[],cell='',quoted=false,afterQuote=false;
+ function finishCell(){row.push(cell);cell='';afterQuote=false}
+ function finishRow(){finishCell();if(row.some(v=>v.trim()!==''))rows.push(row);row=[]}
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(quoted){
+   if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;afterQuote=true}}else cell+=c;
+   continue
+  }
+  if(c===','){finishCell();continue}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;finishRow();continue}
+  if(afterQuote){if(c===' '||c==='\t')continue;throw Error('CSV 따옴표 뒤에 잘못된 문자가 있습니다.')}
+  if(c==='"'){if(cell!=='')throw Error('CSV 따옴표 형식이 올바르지 않습니다.');quoted=true;continue}
+  cell+=c
+ }
+ if(quoted)throw Error('닫히지 않은 CSV 따옴표가 있습니다.');
+ if(cell!==''||row.length||afterQuote)finishRow();
+ return rows
+}
+function catalogIdentity(b){return [b.title,b.year_tag,b.academy].map(v=>String(v??'').trim().toLowerCase()).join('\u0000')}
+function parseCatalogCsv(input){
+ const rows=splitCatalogCsv(input);
+ if(rows.length<2)throw Error('헤더와 등록할 교재 행이 필요합니다.');
+ if(rows.length>BULK_LIMIT+1)throw Error('한 번에 최대 '+BULK_LIMIT+'권까지 등록할 수 있습니다.');
+ const headers=rows[0].map(v=>v.trim());const normalized=headers.map(v=>BULK_FIELDS.find(([key,ko])=>v===key||v===ko)?.[0]||null);
+ if(normalized.some(v=>!v)||new Set(normalized).size!==normalized.length||BULK_FIELDS.slice(0,7).some(([key])=>!normalized.includes(key)))throw Error('CSV 양식의 필수 헤더를 확인해 주세요.');
+ const seen=new Set();
+ return rows.slice(1).map((cells,i)=>{
+  const row={line:i+1,title:cells[normalized.indexOf('title')]||'(교재명 없음)',value:null,status:'invalid',message:''};
+  try{
+   if(cells.length!==headers.length)throw Error('열 개수가 양식과 다릅니다.');
+   const v=Object.fromEntries(normalized.map((key,j)=>[key,cells[j]]));
+   v.year_tag=String(v.year_tag).trim().replace(/\s*대비$/,'');
+   v.aliases=String(v.aliases||'').split(/[,;\n]/);v.cover_path=null;v.catalog_visible=false;
+   row.value=catalogValidate(v);row.title=row.value.title;
+   const key=catalogIdentity(row.value);
+   if(seen.has(key)){row.status='duplicate';row.message='파일 안 중복';return row}
+   seen.add(key);row.status='ready';row.message='등록 가능 (숨김)';
+  }catch(e){row.message=e.message||'입력값 확인 필요'}
+  return row
+ })
+}
+async function bulkExistingKeys(seq){
+ const found=new Set();let page=0,total=1;
+ while(page*25<total){
+  if(seq!==bulkSeq||!authorized)throw Error('작업이 취소되었습니다.');
+  const result=await apiCatalogList('','','',page);total=Number(result.total)||0;
+  for(const row of result.rows||[])found.add(catalogIdentity(row));
+  if(!(result.rows||[]).length)break;page++;
+ }
+ return found
+}
+function updateBulkControls(){
+ const count=bulkRows.filter(r=>r.status==='ready').length;
+ $('bulkFile').disabled=$('bulkCheck').disabled=$('bulkClose').disabled=$('bulkTemplate').disabled=bulkBusy;
+ $('bulkConfirm').disabled=bulkBusy||!count;
+ $('bulkCommit').disabled=bulkBusy||!count||!$('bulkConfirm').checked;
+}
+function renderBulkRows(){
+ const root=$('bulkRows');root.replaceChildren();
+ const names={ready:'등록 가능',duplicate:'중복 제외',invalid:'오류',saved:'등록 완료',failed:'실패',unknown:'확인 필요'};
+ for(const r of bulkRows){
+  const tr=el('tr');tr.append(el('td','',String(r.line)),el('td','',r.title),el('td','',r.value?.category||'—'),el('td','',r.value?.year_tag||'—'),el('td','bulk-status bulk-'+r.status,names[r.status]||r.status),el('td','',r.message));root.append(tr)
+ }
+ const n=s=>bulkRows.filter(r=>r.status===s).length;
+ $('bulkSummary').textContent=bulkRows.length?'전체 '+bulkRows.length+'권 · 등록 가능 '+n('ready')+' · 중복 '+n('duplicate')+' · 오류 '+n('invalid')+' · 완료 '+n('saved')+' · 실패/확인 필요 '+(n('failed')+n('unknown')):'CSV를 선택하고 검사하면 결과가 표시됩니다.';
+ updateBulkControls()
+}
+function resetBulk(){
+ ++bulkSeq;bulkRows=[];bulkBusy=false;$('bulkFile').value='';$('bulkConfirm').checked=false;$('bulkMessage').textContent='';renderBulkRows()
+}
+function setBulkBusy(on){bulkBusy=on;bookBusy=on;updateBulkControls()}
+function openBulk(){if(!authorized||bookBusy||bookFileBusy)return;resetBulk();$('bulkDialog').showModal()}
+$('bulkOpen').onclick=openBulk;
+$('bulkClose').onclick=()=>{if(!bulkBusy)$('bulkDialog').close()};
+$('bulkDialog').addEventListener('cancel',e=>{if(bulkBusy)e.preventDefault()});
+$('bulkDialog').addEventListener('close',()=>{if(!bulkBusy)resetBulk()});
+$('bulkFile').onchange=()=>{bulkRows=[];$('bulkConfirm').checked=false;$('bulkMessage').textContent='';renderBulkRows()};
+$('bulkConfirm').onchange=updateBulkControls;
+$('bulkTemplate').onclick=()=>{
+ const csv='\uFEFF'+BULK_FIELDS.map(f=>f[1]).join(',')+'\r\n';
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='QP-BOOKS_교재등록_양식.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+$('bulkCheck').onclick=async()=>{
+ if(!authorized||bulkBusy)return;
+ const file=$('bulkFile').files?.[0];if(!file){$('bulkMessage').textContent='CSV 파일을 먼저 선택해 주세요.';return}
+ const seq=++bulkSeq;bulkRows=[];$('bulkConfirm').checked=false;setBulkBusy(true);renderBulkRows();$('bulkMessage').textContent='파일과 기존 교재 목록을 검사하는 중입니다.';
+ try{
+  if(file.size===0||file.size>2*1024*1024)throw Error('CSV 파일은 2MB 이하로 선택해 주세요.');
+  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}catch{throw Error('CSV UTF-8 형식으로 저장한 후 다시 선택해 주세요.')}
+  const parsed=parseCatalogCsv(text);const found=await bulkExistingKeys(seq);
+  if(seq!==bulkSeq||!authorized)return;
+  for(const row of parsed)if(row.status==='ready'&&found.has(catalogIdentity(row.value))){row.status='duplicate';row.message='이미 등록된 교재 (숨김 포함)'}
+  bulkRows=parsed;$('bulkMessage').textContent='검사 완료. 등록할 내용을 확인해 주세요.';
+ }catch(e){if(seq===bulkSeq&&authorized)$('bulkMessage').textContent=e.message||'파일 검사에 실패했습니다.'}
+ finally{if(seq===bulkSeq&&authorized){setBulkBusy(false);renderBulkRows()}}
+};
+$('bulkCommit').onclick=async()=>{
+ if(!authorized||bulkBusy||!$('bulkConfirm').checked)return;
+ const pending=bulkRows.filter(r=>r.status==='ready');if(!pending.length)return;
+ const seq=++bulkSeq;$('bulkConfirm').checked=false;setBulkBusy(true);
+ try{
+  let done=0;
+  for(const row of pending){
+   if(seq!==bulkSeq||!authorized)return;
+   $('bulkMessage').textContent='등록 중 '+(done+1)+' / '+pending.length+' (숨김 상태)';
+   try{
+    const result=await apiCatalogSave(null,0,row.value);if(seq!==bulkSeq||!authorized)return;
+    if(!result?.id)throw Error('저장 응답 확인 필요');row.status='saved';row.message='숨김 상태로 신규 등록';
+   }catch(e){
+    if(seq!==bulkSeq||!authorized)return;
+    if(e?.code==='23505'){row.status='duplicate';row.message='DB 중복 검사에서 제외'}
+    else if(e?.code==='22023'){row.status='failed';row.message='DB 입력값 검증 실패'}
+    else{row.status='unknown';row.message='저장 여부 확인 필요';$('bulkMessage').textContent='연결 또는 저장 응답 오류로 중지했습니다. 교재 목록을 확인한 뒤 파일을 다시 검사해 주세요.';for(const r of pending)if(r.status==='ready'){r.status='failed';r.message='등록 중지 · 미처리'};break}
+   }
+   done++;renderBulkRows();
+  }
+  if(seq!==bulkSeq||!authorized)return;
+  if(!bulkRows.some(r=>r.status==='unknown'))$('bulkMessage').textContent='등록 완료. 신규 교재는 숨김 상태입니다. 교재 목록에서 검토 후 공개해 주세요.';
+  catalogPage=0;$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';await loadCatalog()
+ }finally{if(seq===bulkSeq&&authorized){setBulkBusy(false);renderBulkRows()}}
+};
+
+init();
+</script>
+</body>
+</html>
