@@ -49,6 +49,18 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
 
 .finance-queue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}.finance-queue button{min-width:0;background:white;border:1px solid #d7ded9;border-radius:4px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:#17231c;font-size:13px;cursor:pointer}.finance-queue button strong{font-size:20px;font-weight:800;color:#167642;font-variant-numeric:tabular-nums}.finance-queue button[aria-pressed="true"]{background:#ecf8f0;border-color:#158243;box-shadow:inset 0 0 0 1px #158243}.finance-queue button:focus-visible{outline:2px solid #158243;outline-offset:2px}.filterbar{flex-wrap:wrap}.filterbar .field{min-width:145px}.filterbar .field.grow{min-width:200px}
 @media(max-width:720px){.finance-queue{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-queue button{padding:12px 10px}.filterbar .field,.filterbar .field.grow{min-width:0}}
+.bulk-source{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;margin:0 0 10px}.bulk-source>label:first-child,.bulk-source>label:first-child select{width:100%;min-width:0;grid-column:1/-1}.bulk-source .field{min-width:0}.bulk-source textarea{width:100%;min-width:0;resize:vertical;font-size:16px}.bulk-source input[type=file]{max-width:100%;min-width:0}.bulk-source #bulkCheck{min-height:42px}.bulk-results-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin:0 0 10px}.bulk-results-tools .field{min-width:0}.bulk-results-tools button{min-height:40px}
+@media(max-width:540px){.bulk-source{grid-template-columns:minmax(0,1fr)}.bulk-source #bulkCheck{width:100%}.bulk-results-tools{display:grid;grid-template-columns:minmax(0,1fr)}.bulk-results-tools .field select,.bulk-results-tools button{width:100%}.bulk-table td:nth-child(2){overflow-wrap:anywhere;word-break:normal}}
+
+/* Operator tools remain usable on narrow phones without page-wide scrolling. */
+@media(max-width:740px){
+ .side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.nav-btn{min-width:0;white-space:normal;justify-content:center;padding:8px 5px;line-height:1.35;min-height:44px;text-align:center}.nav-icon{display:none}
+ .page-head{flex-wrap:wrap;align-items:flex-start;gap:12px}.page-head>div:first-child{min-width:0}.catalog-actions{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.catalog-actions button{min-width:0;white-space:normal;min-height:42px;padding:7px 5px}
+ .field input:not([type=checkbox]),.field textarea,.field select,select.control{font-size:16px;max-width:100%;min-width:0}
+ .table-scroll{max-width:100%;overscroll-behavior-x:contain}.panel,.content{min-width:0}.dialog-body{min-width:0}
+ dialog{max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+ .filterbar .grow{flex:1 1 100%;min-width:0}.filterbar .field select{min-width:0;max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -84,7 +96,7 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   </section>
 
   <section id="view-books" hidden>
-   <div class="page-head"><div><h1>교재 관리</h1><p>홈페이지의 교재 정보, 표지와 노출 상태를 관리합니다.</p></div><div class="catalog-actions"><button class="outline" id="refreshBooks" type="button">새로고침</button><button class="outline" id="bulkOpen" type="button">CSV 일괄 등록</button><button class="primary" id="newBook" type="button">+ 교재 등록</button></div></div>
+   <div class="page-head"><div><h1>교재 관리</h1><p>홈페이지의 교재 정보, 표지와 노출 상태를 관리합니다.</p></div><div class="catalog-actions"><button class="outline" id="refreshBooks" type="button">새로고침</button><button class="outline" id="bulkOpen" type="button">교재 일괄 등록</button><button class="primary" id="newBook" type="button">+ 교재 등록</button></div></div>
    <div id="catalogStats" class="catalog-stats" aria-label="교재 현황"></div>
    <section class="panel"><h2>교재 목록</h2>
     <form id="catalogFilter" class="filterbar"><label class="field"><span>카테고리</span><select id="catalogCategory"><option value="">전체 카테고리</option><option>수능</option><option>공무원</option><option>국가고시</option><option>자격증</option></select></label>
@@ -130,15 +142,19 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
  </form></div>
 </dialog>
 <dialog id="bulkDialog" aria-labelledby="bulkTitle">
- <div class="dialog-head"><div><h2 id="bulkTitle">CSV 교재 일괄 등록</h2><p class="minor">교재 정보를 검사한 후 숨김 상태로 등록합니다.</p></div><button id="bulkClose" class="outline" type="button">닫기</button></div>
+ <div class="dialog-head"><div><h2 id="bulkTitle">교재 일괄 등록</h2><p class="minor">교재 정보를 검사한 후 숨김 상태로 등록합니다.</p></div><button id="bulkClose" class="outline" type="button">닫기</button></div>
  <div class="dialog-body">
   <div class="bulk-instructions">
    <button type="button" class="outline" id="bulkTemplate">CSV 양식 다운로드</button>
-   <p class="muted">엑셀에서 양식에 맞춰 입력하고 CSV UTF-8로 저장하세요. 최대 500권 / 2MB. 교재명·카테고리·세부 분류·대비 연도·교재 유형·출판사·저자를 입력하고 검색 별칭은 선택 입력하세요. 표지는 개별 수정에서 등록할 수 있습니다.</p>
+   <p class="muted">CSV 양식에 맞춰 입력하거나 엑셀의 헤더와 교재 행을 복사해 붙여넣으세요. 최대 500권 / 2MB. 검색 별칭은 선택 사항이며 표지는 개별 수정에서 등록할 수 있습니다.</p>
   </div>
-  <div class="filterbar bulk-upload"><label class="field grow"><span>CSV 파일 선택</span><input id="bulkFile" type="file" accept=".csv,text/csv"></label><button id="bulkCheck" class="primary" type="button">파일 검사</button></div>
-  <p id="bulkMessage" class="muted" role="status"></p><p id="bulkSummary" class="bulk-summary" aria-live="polite">CSV를 선택하고 검사하면 결과가 표시됩니다.</p>
-  <div class="table-scroll bulk-scroll"><table class="trade-table bulk-table" aria-label="일괄 등록 검사 결과"><thead><tr><th>번호</th><th>교재명</th><th>분류</th><th>연도</th><th>상태</th><th>안내</th></tr></thead><tbody id="bulkRows"></tbody></table></div>
+  <div class="bulk-source"><label class="field"><span>등록 방식</span><select id="bulkMode"><option value="file">CSV / TSV 파일 업로드</option><option value="paste">엑셀에서 복사해 붙여넣기</option></select></label>
+  <label class="field" id="bulkFileWrap"><span>파일 선택</span><input id="bulkFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain"></label>
+  <label class="field" id="bulkPasteWrap" hidden><span>엑셀 데이터</span><textarea id="bulkPaste" rows="5" maxlength="2097152" placeholder="헤더(교재명, 카테고리 등)를 포함해 엑셀에서 복사한 데이터를 붙여넣으세요."></textarea></label>
+  <button id="bulkCheck" class="primary" type="button">교재 검사</button></div>
+  <p id="bulkMessage" class="muted" role="status"></p><p id="bulkSummary" class="bulk-summary" aria-live="polite">교재 정보를 입력하고 검사하면 결과가 표시됩니다.</p>
+  <div class="bulk-results-tools"><label class="field"><span>결과 필터</span><select id="bulkResultFilter" disabled><option value="">전체 결과</option><option value="ready">등록 가능</option><option value="duplicate">중복 제외</option><option value="invalid">입력 오류</option><option value="saved">등록 완료</option><option value="failed">등록 실패</option><option value="unknown">확인 필요</option></select></label><button type="button" class="outline" id="bulkReport" disabled>검사 결과 CSV 다운로드</button></div>
+  <div class="table-scroll bulk-scroll"><table class="trade-table bulk-table" aria-label="일괄 등록 검사 결과"><thead><tr><th>원본 행</th><th>교재명</th><th>분류</th><th>연도</th><th>상태</th><th>안내</th></tr></thead><tbody id="bulkRows"></tbody></table></div>
   <label class="bulk-confirm"><input type="checkbox" id="bulkConfirm" disabled>등록 가능 교재만 신규 저장하고 기존 교재를 수정하지 않는 것에 동의합니다.</label>
   <div class="catalog-foot"><span class="minor">등록 후 관리자가 직접 공개 상태로 전환합니다.</span><button id="bulkCommit" class="primary" type="button" disabled>검사된 교재 등록</button></div>
  </div>
@@ -549,48 +565,67 @@ async function init(){
  if(!sb){sb=window.supabase.createClient('https://nkcfjzshvchanjdsgmgl.supabase.co','sb_publishable_YmAzoN96_Wp-Xu_e2RG_Gw_QV43KT8D');sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){++authSeq;showGate('운영자 로그인이 필요합니다','홈페이지에서 로그인한 뒤 다시 열어 주세요.',true)}else if(['SIGNED_IN','USER_UPDATED','TOKEN_REFRESHED'].includes(event)){if(authorized&&session?.user?.id!==activeUser){++authSeq;showGate('운영자 권한 확인 중','계정 변경 후 권한을 확인하고 있습니다.',true)}setTimeout(checkAuth,0)}})}
  await checkAuth()}catch(e){showGate('관리자 연결 실패','연결 상태를 확인하고 다시 시도해 주세요.',true)}
 }
-/* CSV catalog import: validate first; only the existing authorized RPC can insert. */
+/* Bounded CSV/Excel import: validate, check exact identities, then create hidden books in batches. */
 const BULK_FIELDS=[
  ['title','교재명'],['category','카테고리'],['sub_category','세부 분류'],['year_tag','대비 연도'],
  ['book_type','교재 유형'],['academy','출판사·학원'],['instructor','강사·저자'],['aliases','검색 별칭']
 ];
-const BULK_LIMIT=500;
+const BULK_LIMIT=500,BULK_BATCH_SIZE=25,BULK_BYTES=2*1024*1024;
+const bulkNames={ready:'등록 가능',duplicate:'중복 제외',invalid:'오류',saved:'등록 완료',failed:'실패',unknown:'확인 필요'};
 let bulkSeq=0,bulkRows=[],bulkBusy=false;
-function splitCatalogCsv(input){
+function splitCatalogCsv(input,delimiter=','){
  const text=String(input).replace(/^\uFEFF/,'');
- const rows=[];let row=[],cell='',quoted=false,afterQuote=false;
+ const rows=[];let row=[],cell='',quoted=false,afterQuote=false,line=1,rowStart=1;
  function finishCell(){row.push(cell);cell='';afterQuote=false}
- function finishRow(){finishCell();if(row.some(v=>v.trim()!==''))rows.push(row);row=[]}
+ function finishRow(){finishCell();if(row.some(v=>v.trim()!=='')){row.line=rowStart;rows.push(row)}row=[];rowStart=line}
  for(let i=0;i<text.length;i++){
   const c=text[i];
   if(quoted){
-   if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;afterQuote=true}}else cell+=c;
+   if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;afterQuote=true}}
+   else{cell+=c;if(c==='\n'||(c==='\r'&&text[i+1]!=='\n'))line++}
    continue
   }
-  if(c===','){finishCell();continue}
-  if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;finishRow();continue}
-  if(afterQuote){if(c===' '||c==='\t')continue;throw Error('CSV 따옴표 뒤에 잘못된 문자가 있습니다.')}
-  if(c==='"'){if(cell!=='')throw Error('CSV 따옴표 형식이 올바르지 않습니다.');quoted=true;continue}
+  if(c===delimiter){finishCell();continue}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;line++;finishRow();continue}
+  if(afterQuote){if(c===' '||(delimiter!=='\t'&&c==='\t'))continue;throw Error(line+'행: 따옴표 뒤에 잘못된 문자가 있습니다.')}
+  if(c==='"'){if(cell!=='')throw Error(line+'행: 따옴표 형식이 올바르지 않습니다.');quoted=true;continue}
   cell+=c
  }
- if(quoted)throw Error('닫히지 않은 CSV 따옴표가 있습니다.');
+ if(quoted)throw Error(rowStart+'행: 닫히지 않은 따옴표가 있습니다.');
  if(cell!==''||row.length||afterQuote)finishRow();
  return rows
 }
-function catalogIdentity(b){return [b.title,b.year_tag,b.academy].map(v=>String(v??'').trim().toLowerCase()).join('\u0000')}
+function decodeCatalogFile(buffer){
+ const bytes=new Uint8Array(buffer);
+ if(!bytes.length||bytes.byteLength>BULK_BYTES)throw Error('파일은 2MB 이하로 선택해 주세요.');
+ try{
+  if(bytes[0]===0xFF&&bytes[1]===0xFE)return new TextDecoder('utf-16le',{fatal:true}).decode(bytes);
+  if(bytes[0]===0xFE&&bytes[1]===0xFF)return new TextDecoder('utf-16be',{fatal:true}).decode(bytes);
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+  catch{return new TextDecoder('euc-kr',{fatal:true}).decode(bytes)}
+ }catch{throw Error('UTF-8, ANSI(한글), UTF-16 또는 엑셀 붙여넣기 형식을 사용해 주세요.')}
+}
+function catalogIdentity(b){return JSON.stringify([b.title,b.year_tag,b.academy].map(v=>String(v??'').trim().toLowerCase()))}
 function parseCatalogCsv(input){
- const rows=splitCatalogCsv(input);
+ const text=String(input).replace(/^\uFEFF/,'');
+ if(new TextEncoder().encode(text).length>BULK_BYTES)throw Error('입력 크기는 2MB 이하로 줄여 주세요.');
+ if(text.includes('\u0000'))throw Error('파일 인코딩이 올바르지 않습니다. CSV UTF-8로 저장하거나 복사해 붙여넣어 주세요.');
+ const headerLine=text.split(/\r?\n|\r/).find(v=>v.trim())||'';
+ const rows=splitCatalogCsv(text,headerLine.includes('\t')?'\t':',');
  if(rows.length<2)throw Error('헤더와 등록할 교재 행이 필요합니다.');
  if(rows.length>BULK_LIMIT+1)throw Error('한 번에 최대 '+BULK_LIMIT+'권까지 등록할 수 있습니다.');
  const headers=rows[0].map(v=>v.trim());const normalized=headers.map(v=>BULK_FIELDS.find(([key,ko])=>v===key||v===ko)?.[0]||null);
- if(normalized.some(v=>!v)||new Set(normalized).size!==normalized.length||BULK_FIELDS.slice(0,7).some(([key])=>!normalized.includes(key)))throw Error('CSV 양식의 필수 헤더를 확인해 주세요.');
+ if(normalized.some(v=>!v)||new Set(normalized).size!==normalized.length||BULK_FIELDS.slice(0,7).some(([key])=>!normalized.includes(key)))throw Error('양식의 필수 헤더를 확인해 주세요. CSV 양식을 다운로드할 수 있습니다.');
  const seen=new Set();
- return rows.slice(1).map((cells,i)=>{
-  const row={line:i+1,title:cells[normalized.indexOf('title')]||'(교재명 없음)',value:null,status:'invalid',message:''};
+ return rows.slice(1).map(cells=>{
+  const raw=Object.fromEntries(normalized.map((key,j)=>[key,cells[j]||'']));
+  const row={line:cells.line,title:raw.title||'(교재명 없음)',raw,value:null,status:'invalid',message:''};
   try{
-   if(cells.length!==headers.length)throw Error('열 개수가 양식과 다릅니다.');
-   const v=Object.fromEntries(normalized.map((key,j)=>[key,cells[j]]));
-   v.year_tag=String(v.year_tag).trim().replace(/\s*대비$/,'');
+   if(cells.length!==headers.length)throw Error('열 개수가 양식과 다릅니다 (필요 '+headers.length+'개 / 현재 '+cells.length+'개).');
+   const v={...raw};v.year_tag=String(v.year_tag).trim().replace(/\s*대비$/,'');
+   for(const [key,label] of BULK_FIELDS.slice(0,7))if(!String(v[key]||'').trim())throw Error(label+' 항목이 비어 있습니다.');
+   if(!catalogCategories.includes(v.category.trim()))throw Error('카테고리는 수능·국가고시·공무원·자격증 중 하나로 입력해 주세요.');
+   if(!/^\d{4}( 이하)?$/.test(v.year_tag))throw Error('대비 연도는 2027 또는 2027 이하 형태로 입력해 주세요.');
    v.aliases=String(v.aliases||'').split(/[,;\n]/);v.cover_path=null;v.catalog_visible=false;
    row.value=catalogValidate(v);row.title=row.value.title;
    const key=catalogIdentity(row.value);
@@ -600,34 +635,55 @@ function parseCatalogCsv(input){
   return row
  })
 }
-async function bulkExistingKeys(seq){
- const found=new Set();let page=0,total=1;
- while(page*25<total){
-  if(seq!==bulkSeq||!authorized)throw Error('작업이 취소되었습니다.');
-  const result=await apiCatalogList('','','',page);total=Number(result.total)||0;
-  for(const row of result.rows||[])found.add(catalogIdentity(row));
-  if(!(result.rows||[]).length)break;page++;
+async function bulkExistingMatches(rows){
+ if(!rows.length)return [];
+ if(demo){const found=new Set(catalogDemoRows.map(catalogIdentity));return rows.map(r=>found.has(catalogIdentity(r.value)))}
+ const result=await rpc('qp_operator_catalog_duplicate_checks',{p_books:rows.map(({value:v})=>({title:v.title,year_tag:v.year_tag,academy:v.academy}))});
+ if(!Array.isArray(result)||result.length!==rows.length||result.some(v=>typeof v!=='boolean'))throw Error('중복 검사 응답을 확인하지 못했습니다.');
+ return result
+}
+async function bulkSaveBatch(rows){
+ if(!rows.length||rows.length>BULK_BATCH_SIZE)throw Error('잘못된 저장 묶음');
+ if(!demo)return rpc('qp_operator_catalog_import_batch',{p_books:rows.map(r=>r.value)});
+ const result=[];
+ for(const r of rows){
+  try{const saved=await apiCatalogSave(null,0,{...r.value,catalog_visible:false,cover_path:null});result.push({status:'saved',id:saved.id})}
+  catch(e){if(e.code==='23505')result.push({status:'duplicate'});else if(e.code==='22023')result.push({status:'failed'});else throw e}
  }
- return found
+ return result
+}
+function csvSafeCell(value){
+ let s=String(value??'');if(/^\s*[=+\-@]|^[\t\r\n]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function makeBulkReport(rows){
+ const header=['원본 행',...BULK_FIELDS.map(x=>x[1]),'검사 결과','안내'];
+ return '\uFEFF'+[header,...rows.map(r=>[r.line,...BULK_FIELDS.map(([k])=>r.raw?.[k]||''),bulkNames[r.status],r.message])].map(row=>row.map(csvSafeCell).join(',')).join('\r\n')+'\r\n'
+}
+function downloadBulkCsv(csv,name){
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 function updateBulkControls(){
  const count=bulkRows.filter(r=>r.status==='ready').length;
- $('bulkFile').disabled=$('bulkCheck').disabled=$('bulkClose').disabled=$('bulkTemplate').disabled=bulkBusy;
+ for(const id of ['bulkFile','bulkPaste','bulkMode','bulkCheck','bulkClose','bulkTemplate'])$(id).disabled=bulkBusy;
+ $('bulkReport').disabled=bulkBusy||!bulkRows.length;
+ $('bulkResultFilter').disabled=bulkBusy||!bulkRows.length;
  $('bulkConfirm').disabled=bulkBusy||!count;
  $('bulkCommit').disabled=bulkBusy||!count||!$('bulkConfirm').checked;
 }
 function renderBulkRows(){
- const root=$('bulkRows');root.replaceChildren();
- const names={ready:'등록 가능',duplicate:'중복 제외',invalid:'오류',saved:'등록 완료',failed:'실패',unknown:'확인 필요'};
- for(const r of bulkRows){
-  const tr=el('tr');tr.append(el('td','',String(r.line)),el('td','',r.title),el('td','',r.value?.category||'—'),el('td','',r.value?.year_tag||'—'),el('td','bulk-status bulk-'+r.status,names[r.status]||r.status),el('td','',r.message));root.append(tr)
+ const root=$('bulkRows');root.replaceChildren();const filter=$('bulkResultFilter').value;
+ for(const r of bulkRows.filter(r=>!filter||r.status===filter)){
+  const tr=el('tr');tr.append(el('td','',String(r.line)),el('td','',r.title),el('td','',r.value?.category||r.raw?.category||'—'),el('td','',r.value?.year_tag||r.raw?.year_tag||'—'),el('td','bulk-status bulk-'+r.status,bulkNames[r.status]||r.status),el('td','',r.message));root.append(tr)
  }
  const n=s=>bulkRows.filter(r=>r.status===s).length;
- $('bulkSummary').textContent=bulkRows.length?'전체 '+bulkRows.length+'권 · 등록 가능 '+n('ready')+' · 중복 '+n('duplicate')+' · 오류 '+n('invalid')+' · 완료 '+n('saved')+' · 실패/확인 필요 '+(n('failed')+n('unknown')):'CSV를 선택하고 검사하면 결과가 표시됩니다.';
+ $('bulkSummary').textContent=bulkRows.length?'전체 '+bulkRows.length+'권 · 등록 가능 '+n('ready')+' · 중복 '+n('duplicate')+' · 오류 '+n('invalid')+' · 완료 '+n('saved')+' · 실패/확인 필요 '+(n('failed')+n('unknown')):'교재 정보를 입력하고 검사하면 결과가 표시됩니다.';
  updateBulkControls()
 }
+function clearBulkResults(){bulkRows=[];$('bulkConfirm').checked=false;$('bulkResultFilter').value='';$('bulkMessage').textContent='';renderBulkRows()}
+function paintBulkMode(){const paste=$('bulkMode').value==='paste';$('bulkFileWrap').hidden=paste;$('bulkPasteWrap').hidden=!paste}
 function resetBulk(){
- ++bulkSeq;bulkRows=[];bulkBusy=false;$('bulkFile').value='';$('bulkConfirm').checked=false;$('bulkMessage').textContent='';renderBulkRows()
+ ++bulkSeq;bulkBusy=false;$('bulkFile').value='';$('bulkPaste').value='';$('bulkMode').value='file';paintBulkMode();clearBulkResults()
 }
 function setBulkBusy(on){bulkBusy=on;bookBusy=on;updateBulkControls()}
 function openBulk(){if(!authorized||bookBusy||bookFileBusy)return;resetBulk();$('bulkDialog').showModal()}
@@ -635,48 +691,49 @@ $('bulkOpen').onclick=openBulk;
 $('bulkClose').onclick=()=>{if(!bulkBusy)$('bulkDialog').close()};
 $('bulkDialog').addEventListener('cancel',e=>{if(bulkBusy)e.preventDefault()});
 $('bulkDialog').addEventListener('close',()=>{if(!bulkBusy)resetBulk()});
-$('bulkFile').onchange=()=>{bulkRows=[];$('bulkConfirm').checked=false;$('bulkMessage').textContent='';renderBulkRows()};
-$('bulkConfirm').onchange=updateBulkControls;
-$('bulkTemplate').onclick=()=>{
- const csv='\uFEFF'+BULK_FIELDS.map(f=>f[1]).join(',')+'\r\n';
- const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='QP-BOOKS_교재등록_양식.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
-};
+$('bulkMode').onchange=()=>{paintBulkMode();clearBulkResults()};
+$('bulkFile').onchange=clearBulkResults;$('bulkPaste').oninput=clearBulkResults;
+$('bulkResultFilter').onchange=renderBulkRows;$('bulkConfirm').onchange=updateBulkControls;
+$('bulkTemplate').onclick=()=>downloadBulkCsv('\uFEFF'+BULK_FIELDS.map(f=>f[1]).join(',')+'\r\n','QP-BOOKS_교재등록_양식.csv');
+$('bulkReport').onclick=()=>{if(bulkRows.length&&!bulkBusy)downloadBulkCsv(makeBulkReport(bulkRows),'QP-BOOKS_교재등록_결과.csv')};
 $('bulkCheck').onclick=async()=>{
  if(!authorized||bulkBusy)return;
- const file=$('bulkFile').files?.[0];if(!file){$('bulkMessage').textContent='CSV 파일을 먼저 선택해 주세요.';return}
- const seq=++bulkSeq;bulkRows=[];$('bulkConfirm').checked=false;setBulkBusy(true);renderBulkRows();$('bulkMessage').textContent='파일과 기존 교재 목록을 검사하는 중입니다.';
+ const paste=$('bulkMode').value==='paste',file=$('bulkFile').files?.[0];
+ if((!paste&&!file)||(paste&&!$('bulkPaste').value.trim())){$('bulkMessage').textContent=paste?'엑셀의 헤더와 교재 행을 붙여넣어 주세요.':'파일을 먼저 선택해 주세요.';return}
+ const seq=++bulkSeq;clearBulkResults();setBulkBusy(true);$('bulkMessage').textContent='입력 정보와 기존 교재의 중복을 검사하는 중입니다.';
  try{
-  if(file.size===0||file.size>2*1024*1024)throw Error('CSV 파일은 2MB 이하로 선택해 주세요.');
-  let text;try{text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())}catch{throw Error('CSV UTF-8 형식으로 저장한 후 다시 선택해 주세요.')}
-  const parsed=parseCatalogCsv(text);const found=await bulkExistingKeys(seq);
+  if(!paste&&(file.size===0||file.size>BULK_BYTES))throw Error('파일은 2MB 이하로 선택해 주세요.');
+  const parsed=parseCatalogCsv(paste?$('bulkPaste').value:decodeCatalogFile(await file.arrayBuffer()));
+  const ready=parsed.filter(r=>r.status==='ready');const matches=await bulkExistingMatches(ready);
   if(seq!==bulkSeq||!authorized)return;
-  for(const row of parsed)if(row.status==='ready'&&found.has(catalogIdentity(row.value))){row.status='duplicate';row.message='이미 등록된 교재 (숨김 포함)'}
-  bulkRows=parsed;$('bulkMessage').textContent='검사 완료. 등록할 내용을 확인해 주세요.';
- }catch(e){if(seq===bulkSeq&&authorized)$('bulkMessage').textContent=e.message||'파일 검사에 실패했습니다.'}
+  ready.forEach((row,i)=>{if(matches[i]){row.status='duplicate';row.message='이미 등록된 교재 (숨김 포함)'}});
+  bulkRows=parsed;$('bulkMessage').textContent='검사 완료. 등록 가능 교재를 확인해 주세요.';
+ }catch(e){if(seq===bulkSeq&&authorized)$('bulkMessage').textContent=e.message||'검사에 실패했습니다.'}
  finally{if(seq===bulkSeq&&authorized){setBulkBusy(false);renderBulkRows()}}
 };
 $('bulkCommit').onclick=async()=>{
  if(!authorized||bulkBusy||!$('bulkConfirm').checked)return;
  const pending=bulkRows.filter(r=>r.status==='ready');if(!pending.length)return;
- const seq=++bulkSeq;$('bulkConfirm').checked=false;setBulkBusy(true);
+ const seq=++bulkSeq;$('bulkConfirm').checked=false;$('bulkResultFilter').value='';setBulkBusy(true);
  try{
-  let done=0;
-  for(const row of pending){
+  for(let start=0;start<pending.length;start+=BULK_BATCH_SIZE){
    if(seq!==bulkSeq||!authorized)return;
-   $('bulkMessage').textContent='등록 중 '+(done+1)+' / '+pending.length+' (숨김 상태)';
+   const batch=pending.slice(start,start+BULK_BATCH_SIZE);
+   $('bulkMessage').textContent='등록 중 '+(start+1)+'–'+(start+batch.length)+' / '+pending.length+' (숨김 상태)';
    try{
-    const result=await apiCatalogSave(null,0,row.value);if(seq!==bulkSeq||!authorized)return;
-    if(!result?.id)throw Error('저장 응답 확인 필요');row.status='saved';row.message='숨김 상태로 신규 등록';
+    const result=await bulkSaveBatch(batch);if(seq!==bulkSeq||!authorized)return;
+    if(!Array.isArray(result)||result.length!==batch.length||result.some(r=>!r||!['saved','duplicate','failed'].includes(r.status)||(r.status==='saved'&&!r.id)))throw Error('저장 응답 확인 필요');
+    batch.forEach((row,i)=>{row.status=result[i].status;row.message={saved:'숨김 상태로 신규 등록',duplicate:'DB 중복 검사에서 제외',failed:'DB 입력값 검증 실패'}[row.status]});
    }catch(e){
     if(seq!==bulkSeq||!authorized)return;
-    if(e?.code==='23505'){row.status='duplicate';row.message='DB 중복 검사에서 제외'}
-    else if(e?.code==='22023'){row.status='failed';row.message='DB 입력값 검증 실패'}
-    else{row.status='unknown';row.message='저장 여부 확인 필요';$('bulkMessage').textContent='연결 또는 저장 응답 오류로 중지했습니다. 교재 목록을 확인한 뒤 파일을 다시 검사해 주세요.';for(const r of pending)if(r.status==='ready'){r.status='failed';r.message='등록 중지 · 미처리'};break}
+    for(const row of batch){row.status='unknown';row.message='저장 여부 확인 필요'}
+    for(const row of pending.slice(start+batch.length)){row.status='failed';row.message='등록 중지 · 미처리'}
+    $('bulkMessage').textContent='연결 또는 저장 응답 오류로 중지했습니다. 결과를 내려받고 교재 목록을 확인한 뒤 원본을 다시 검사해 주세요.';break
    }
-   done++;renderBulkRows();
+   renderBulkRows();
   }
   if(seq!==bulkSeq||!authorized)return;
-  if(!bulkRows.some(r=>r.status==='unknown'))$('bulkMessage').textContent='등록 완료. 신규 교재는 숨김 상태입니다. 교재 목록에서 검토 후 공개해 주세요.';
+  if(!bulkRows.some(r=>r.status==='unknown'))$('bulkMessage').textContent='등록 처리 완료. 새 교재는 숨김 상태입니다. 등록 결과를 내려받거나 목록에서 검토 후 공개할 수 있습니다.';
   catalogPage=0;$('catalogSearch').value=$('catalogCategory').value=$('catalogVisibility').value='';await loadCatalog()
  }finally{if(seq===bulkSeq&&authorized){setBulkBusy(false);renderBulkRows()}}
 };
