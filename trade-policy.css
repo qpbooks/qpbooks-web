@@ -52,3 +52,8 @@
 @media(max-width:340px){.policy-grade-name small{display:none}.policy-route strong{font-size:19px}.policy-route-label{font-size:11px}.policy-deadline{grid-template-columns:1fr;gap:4px}.policy-deadline strong{font-size:26px}.policy-grade-table thead th:first-child{width:47%}}
 #view-guide,#view-sell{max-width:1000px}
 .policy-detail-summary{font-size:13px;color:#46554b}
+.policy-stack .panel{width:100%;max-width:none}
+.policy-test-note{margin:0;padding:10px 13px;background:#f5f7f6;color:#536059;font-size:12px;line-height:1.5;border:1px solid #e1e6e3}
+#view-guide .steps{gap:8px}
+#view-guide .step{min-height:70px;padding:12px 8px;font-size:13px;word-break:keep-all}
+@media(max-width:720px){#view-guide .step{min-height:66px;padding:10px 5px;font-size:12px}#view-guide .step span{font-size:19px;margin-bottom:3px}}
