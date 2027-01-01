@@ -10,7 +10,7 @@ const params=new URLSearchParams(location.hash.slice(1));
 const query=new URLSearchParams(location.search);
 const recovery=params.get('type')==='recovery'&&params.has('access_token')&&params.has('refresh_token');
 const linkError=params.has('error')||params.has('error_code')||query.has('error')||query.has('error_code');
-let client=null,recoveryOwner=null,busy=false;
+let client=null,recoveryOwner=null,busy=false,requestUntil=0,requestTimer=null;
 const accepted='요청을 접수했습니다. 등록된 이메일이라면 재설정 링크가 도착합니다. 스팸 메일함도 확인해 주세요.';
 function message(text='',error=false){$('message').textContent=text;$('message').dataset.error=String(error)}
 function clearAddress(){if(location.hash||location.search)history.replaceState(null,'',resetPage)}
@@ -18,10 +18,20 @@ function showRequest(note='',error=false){$('heading').textContent='비밀번호
 function showPassword(){ $('heading').textContent='새 비밀번호 설정';$('intro').textContent='인증이 완료되었습니다. 새로운 비밀번호를 설정해 주세요.';$('requestForm').hidden=true;$('passwordForm').hidden=false;message();$('password').focus()}
 function hideForms(){ $('requestForm').hidden=true;$('passwordForm').hidden=true }
 function clearSecrets(){ $('password').value='';$('confirmPassword').value='' }
+function updateRequestButton(){
+ const remaining=Math.max(0,Math.ceil((requestUntil-Date.now())/1000));const button=$('requestButton');
+ button.disabled=busy||!client||remaining>0;button.textContent=remaining>0?'다시 요청 ('+remaining+'초)':'재설정 메일 요청';
+ $('requestCooldown').hidden=remaining===0;
+ if(remaining===0&&requestTimer!==null){clearInterval(requestTimer);requestTimer=null}
+}
+function startRequestCooldown(){
+ requestUntil=Date.now()+60000;updateRequestButton();
+ if(requestTimer===null)requestTimer=setInterval(updateRequestButton,1000);
+}
 function emailError(error){
  const code=error?.code;
  if(code==='user_not_found'||code==='email_not_found')return {text:accepted,error:false};
- if(error?.status===429||['over_email_send_rate_limit','over_request_rate_limit'].includes(code))return {text:'메일 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',error:true};
+ if(error?.status===429||['over_email_send_rate_limit','over_request_rate_limit'].includes(code))return {text:'메일 요청이 너무 많습니다. 기존 메일 및 스팸함을 확인해 주세요. 서버 발송 제한이 해제된 뒤 다시 시도해야 하며, 60초 후에도 요청이 제한될 수 있습니다.',error:true,cooldown:true};
  return {text:'메일을 요청하지 못했습니다. 잠시 후 다시 시도하거나 운영자에게 문의해 주세요.',error:true};
 }
 async function initialize(){
@@ -54,13 +64,13 @@ async function initialize(){
 }
 $('requestForm').addEventListener('submit',async e=>{
  e.preventDefault();
- if(!client||busy||!e.currentTarget.reportValidity())return;
- busy=true;$('requestButton').disabled=true;message();
+ if(!client||busy||Date.now()<requestUntil||!e.currentTarget.reportValidity())return;
+ busy=true;updateRequestButton();message();
  try{
   const {error}=await client.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:callbackUrl});
-  if(error){const result=emailError(error);message(result.text,result.error)}else message(accepted);
+  if(error){const result=emailError(error);message(result.text,result.error);if(!result.error||result.cooldown)startRequestCooldown()}else{message(accepted);startRequestCooldown()}
  }catch {message('인증 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',true)}
- finally{busy=false;$('requestButton').disabled=false}
+ finally{busy=false;updateRequestButton()}
 });
 $('passwordForm').addEventListener('submit',async e=>{
  e.preventDefault();

@@ -6,7 +6,7 @@ const base=path.join(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(base,p),'utf8');
 const script=read('reset-password.js');
 function setup({hash='',search='',owner='recovery-member',user=owner,event='PASSWORD_RECOVERY',emailError,updateError,sdk=true}={}){
- const nodes=new Map(),calls=[];
+ const nodes=new Map(),calls=[];let now=100000,timer=null;class Clock extends Date{static now(){return now}}
  function node(id){if(!nodes.has(id))nodes.set(id,{id,hidden:true,disabled:false,value:'',textContent:'',dataset:{},events:{},reportValidity(){return true},focus(){},addEventListener(t,fn){this.events[t]=fn}});return nodes.get(id)}
  const auth={
    onAuthStateChange(fn){if(event)queueMicrotask(()=>fn(event,{user:{id:owner}}));return {data:{subscription:{unsubscribe(){calls.push(['unsubscribe'])}}}}},
@@ -16,9 +16,9 @@ function setup({hash='',search='',owner='recovery-member',user=owner,event='PASS
    async signOut(options){calls.push(['signOut',options]);return {error:null}}
  };
  const location={hash,search,protocol:'https:'};
- const context=vm.createContext({document:{getElementById:node},location,history:{replaceState(...args){calls.push(['replace',args[2]]);location.hash='';location.search=''}},window:{supabase:sdk?{createClient(url,key,options){calls.push(['client',options]);return {auth}}}:undefined},URLSearchParams,TextEncoder,setTimeout,clearTimeout,queueMicrotask});
+ const context=vm.createContext({document:{getElementById:node},location,history:{replaceState(...args){calls.push(['replace',args[2]]);location.hash='';location.search=''}},window:{supabase:sdk?{createClient(url,key,options){calls.push(['client',options]);return {auth}}}:undefined},URLSearchParams,TextEncoder,Date:Clock,setInterval:fn=>{timer=fn;return 1},clearInterval:()=>{timer=null},setTimeout,clearTimeout,queueMicrotask});
  vm.runInContext(script,context);
- return {node,calls,context,async submit(id){await node(id).events.submit({currentTarget:node(id),preventDefault(){}})},async tick(){await new Promise(r=>setImmediate(r))}}
+ return {node,calls,context,advance(ms){now+=ms;timer?.()},async submit(id){await node(id).events.submit({currentTarget:node(id),preventDefault(){}})},async tick(){await new Promise(r=>setImmediate(r))}}
 }
 (async()=>{
  const root=read('recovery-forward.js');
@@ -32,8 +32,9 @@ function setup({hash='',search='',owner='recovery-member',user=owner,event='PASS
  request.node('email').value='tester@example.invalid';await request.submit('requestForm');
  assert.equal(request.calls.find(c=>c[0]==='reset')[2].redirectTo,'https://qpbooks-web.vercel.app/');
  assert.match(request.node('message').textContent,/등록된 이메일이라면/);
+ assert.equal(request.node('requestButton').disabled,true);assert.match(request.node('requestButton').textContent,/60초/);await request.submit('requestForm');assert.equal(request.calls.filter(c=>c[0]==='reset').length,1);request.advance(60000);assert.equal(request.node('requestButton').disabled,false);assert.equal(request.node('requestCooldown').hidden,true);
  const unknown=setup({emailError:{code:'user_not_found'}});await unknown.tick();await unknown.submit('requestForm');assert.equal(unknown.node('message').textContent,request.node('message').textContent);
- const rate=setup({emailError:{status:429}});await rate.tick();await rate.submit('requestForm');assert.equal(rate.node('message').dataset.error,'true');assert.match(rate.node('message').textContent,/너무 많습니다/);
+ const rate=setup({emailError:{status:429}});await rate.tick();await rate.submit('requestForm');assert.equal(rate.node('message').dataset.error,'true');assert.match(rate.node('message').textContent,/너무 많습니다/);assert.equal(rate.node('requestButton').disabled,true);assert.match(rate.node('message').textContent,/60초 후에도/);
  const preview=setup({search:'?preview=1'});await preview.tick();assert.equal(preview.calls.length,0);assert.equal(preview.node('requestButton').disabled,true);await preview.submit('requestForm');assert.equal(preview.calls.length,0);
  const sdkFail=setup({sdk:false});await sdkFail.tick();assert.equal(sdkFail.node('requestButton').disabled,true);
  const error=setup({hash:'#error_code=otp_expired'});await error.tick();assert.match(error.node('message').textContent,/만료/);assert.equal(error.node('passwordForm').hidden,true);
