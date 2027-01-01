@@ -1,0 +1,54 @@
+/* Shared trade rules: compact, high-contrast, responsive, no decorative clutter. */
+.policy-stack{display:grid;gap:18px;margin-top:20px}
+.policy-stack .panel{margin:0;min-width:0;padding:24px;border-radius:4px}
+.policy-panel h2{font-size:21px;font-weight:750;letter-spacing:-.035em;margin:0 0 12px}
+.policy-panel p.policy-intro{font-size:14px;line-height:1.6;color:#525e56;margin:0 0 16px}
+.policy-kicker{display:flex;align-items:center;gap:8px;background:#edf7f0;border:1px solid #c9e5d1;border-left:3px solid #00873a;color:#125e2e;padding:12px 14px;margin:12px 0 17px;font-size:14px;line-height:1.5;font-weight:650}
+.policy-kicker .qp-icon{width:19px;height:19px;flex:0 0 19px}
+.policy-grade-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;color:#171a1d;font-size:14px}
+.policy-grade-table th,.policy-grade-table td{padding:13px 11px;border-bottom:1px solid #e0e7e3;vertical-align:middle;overflow-wrap:break-word}
+.policy-grade-table thead th{background:#f5f7f6;color:#495650;font-size:12px;font-weight:650}
+.policy-grade-table thead th:first-child{width:50%}
+.policy-grade-table tbody th{font-weight:700}
+.policy-grade-name{display:flex;align-items:center;gap:11px;min-width:0}
+.policy-grade-mark{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;background:#e0efe4;color:#00682a;font-weight:800;font-size:19px;border:1px solid #c7e1cd;border-radius:3px}
+.policy-grade-mark.s{background:#087d38;color:#fff;border-color:#087d38}
+.policy-grade-mark.b{background:#f1f3f2;border-color:#dce1de;color:#444d48}
+.policy-grade-name strong{font-size:14px;display:block;line-height:1.25}
+.policy-grade-name small{font-size:12px;color:#66736b;display:block;margin-top:4px;font-weight:400;line-height:1.4}
+.policy-allow{color:#087b35;font-weight:700}.policy-deny{color:#4f5953;font-weight:600}
+.policy-caption{color:#5b655e;font-size:13px;line-height:1.6;margin:12px 0 0}
+.policy-reject{border:1px solid #e1e5e2;border-left:3px solid #a84738;background:#faf8f7;padding:13px 15px;margin-top:18px}
+.policy-reject strong{font-size:14px;color:#873c30}.policy-reject ul{margin:8px 0 0;padding-left:18px;color:#4f5551;font-size:13px;line-height:1.65}
+.policy-shipping{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.policy-route{border:1px solid #dbe4de;background:#fff;padding:18px;min-width:0}
+.policy-route-label{font-size:13px;font-weight:700;color:#53645a;display:block;line-height:1.5}
+.policy-route-label span{color:#087b35;font-weight:800}
+.policy-route strong{font-size:25px;letter-spacing:-.045em;display:block;margin-top:8px;font-variant-numeric:tabular-nums;color:#171a1d}
+.policy-route p{font-size:13px;line-height:1.55;margin:7px 0 0;color:#49554d}
+.policy-route.buyer{border-top:3px solid #00873a;padding-top:16px}.policy-route.buyer strong{color:#007a32}
+.policy-notes{display:grid;list-style:none;margin:15px 0 0;padding:0;gap:8px}
+.policy-notes li{display:grid;grid-template-columns:7px minmax(0,1fr);gap:7px;align-items:start;color:#4a554e;font-size:13px;line-height:1.55}.policy-notes li::before{content:"";width:5px;height:5px;background:#00873a;margin-top:7px}
+.policy-deadline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:15px;align-items:center;background:#f1f7f3;border:1px solid #d7e8db;padding:15px;margin-bottom:15px}.policy-deadline strong{color:#067b36;font-size:30px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}.policy-deadline p{font-size:13px;line-height:1.55;color:#435149;margin:0}.policy-deadline p b{color:#233e2a;display:block;margin-bottom:3px;font-size:14px}
+.policy-penalties{margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #dbe3de;list-style:none}
+.policy-penalties li{padding:15px 12px;min-width:0;line-height:1.45;background:white}.policy-penalties li+li{border-left:1px solid #dbe3de}.policy-penalties span{display:block;color:#5c6b62;font-size:12px;font-weight:650;margin-bottom:6px}.policy-penalties strong{display:block;font-size:15px;color:#1d2620;font-weight:750;overflow-wrap:break-word}.policy-penalties li:last-child{background:#f8f9f8}
+.policy-summary-link{display:inline-flex;color:#007b32;font-size:13px;font-weight:650;padding:5px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;align-items:center;text-align:left}
+.policy-detail-summary{border:1px solid #dce7df;background:#f6faf7;padding:10px 11px;line-height:1.45;min-width:0}
+.policy-detail-summary strong{display:block;color:#125f30;font-size:13px;font-weight:750}.policy-detail-summary p{font-size:12px;color:#46554b;margin:4px 0 0;line-height:1.5}
+.policy-detail-fold{border-top:1px solid #e1e7e3;border-bottom:1px solid #e1e7e3;margin:9px 0 0;min-width:0}
+.policy-detail-fold summary,.policy-admin-fold summary{cursor:pointer;display:list-item;font-size:13px;font-weight:700;color:#1b5631;padding:12px 0;line-height:1.45}
+.policy-detail-fold .policy-grade-table{font-size:12px}.policy-detail-fold .policy-grade-table th,.policy-detail-fold .policy-grade-table td{padding:9px 4px}.policy-detail-fold .policy-grade-mark{width:26px;height:26px;flex-basis:26px;font-size:15px}.policy-detail-fold .policy-grade-name{gap:6px}.policy-detail-fold .policy-grade-name strong{font-size:12px}.policy-detail-fold .policy-grade-name small{display:none}
+.policy-detail-fold .policy-caption{margin:9px 0 12px;font-size:12px}
+.policy-entry-rules{border:1px solid #d8e5dc;background:#f4f8f5;padding:12px;border-radius:3px;min-width:0}.policy-entry-rules strong{font-size:14px;color:#164f2a;display:block}.policy-entry-rules p{font-size:13px;line-height:1.55;color:#46544a;margin:5px 0 0}.policy-entry-rules .policy-checks{margin-top:10px}
+.policy-checks{display:grid;gap:9px;border:1px solid #d9e5dd;background:#f6faf7;padding:12px;margin:10px 0}
+.policy-checks legend{font-size:13px;color:#18582e;font-weight:750;padding:0 5px}
+.policy-checks label{display:grid;grid-template-columns:19px minmax(0,1fr);align-items:start;gap:8px;font-size:13px;font-weight:550;line-height:1.5;color:#2d3f33;cursor:pointer}
+.policy-checks input[type=checkbox]{width:18px;height:18px;accent-color:#008c3d;margin:1px 0 0;min-width:0}
+.policy-checks [hidden],.policy-checks[hidden],.policy-entry-rules[hidden]{display:none!important}
+.policy-admin-fold{margin:0 0 16px;padding:0 16px;border:1px solid #d5e4da;background:#fff;border-radius:6px}.policy-admin-fold[open]{padding-bottom:16px}.policy-admin-fold summary{font-size:14px}.policy-admin-fold h3{margin:18px 0 9px;font-size:15px}.policy-admin-fold .policy-reject{margin-top:12px}
+.policy-sell-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.policy-sell-actions .primary{min-height:44px;padding:12px 22px}.policy-sell-actions .policy-summary-link{min-height:44px}
+.grade-row button.policy-grade-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1;padding:9px 3px;min-height:49px}.policy-grade-button b{font-size:14px;font-weight:750}.policy-grade-button small{font-size:11px;color:#56655c;font-weight:550;white-space:nowrap}.policy-grade-button.active small{color:#087b35}
+@media(max-width:720px){.policy-stack{gap:12px;margin-top:14px}.policy-stack .panel{padding:16px 13px}.policy-panel h2{font-size:18px}.policy-panel p.policy-intro{font-size:13px}.policy-kicker{font-size:13px;padding:10px;margin:10px 0 12px}.policy-grade-table th,.policy-grade-table td{padding:11px 6px;font-size:12px}.policy-grade-table thead th:first-child{width:49%}.policy-grade-name{gap:7px}.policy-grade-name strong{font-size:13px}.policy-grade-name small{font-size:11px}.policy-grade-mark{width:29px;height:29px;flex-basis:29px;font-size:17px}.policy-shipping{gap:8px}.policy-route{padding:12px 9px}.policy-route.buyer{padding-top:10px}.policy-route-label{font-size:12px}.policy-route strong{font-size:22px}.policy-route p{font-size:12px}.policy-deadline{gap:10px;padding:11px}.policy-deadline strong{font-size:25px}.policy-penalties{grid-template-columns:repeat(2,minmax(0,1fr))}.policy-penalties li{padding:12px 10px}.policy-penalties li:nth-child(3){border-left:0}.policy-penalties li:nth-child(n+3){border-top:1px solid #dbe3de}.policy-penalties strong{font-size:14px}.policy-admin-fold{padding:0 12px}.policy-sell-actions{gap:9px}}
+@media(max-width:340px){.policy-grade-name small{display:none}.policy-route strong{font-size:19px}.policy-route-label{font-size:11px}.policy-deadline{grid-template-columns:1fr;gap:4px}.policy-deadline strong{font-size:26px}.policy-grade-table thead th:first-child{width:47%}}
+#view-guide,#view-sell{max-width:1000px}
+.policy-detail-summary{font-size:13px;color:#46554b}
