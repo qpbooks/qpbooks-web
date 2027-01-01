@@ -3,6 +3,7 @@
 const el = id => document.getElementById(id);
 const make = (tag, text='', cls='')=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
 const params=new URLSearchParams(location.search),demo=params.get('preview')==='1',operator=params.get('mode')==='operator';
+const privacyRequest=!operator&&params.get('privacy')==='1';
 const cats={catalog:'교재 등록 요청',trade:'호가·거래 문의',inspection:'검수·등급 문의',shipping:'배송·반송 문의',account:'회원·계정 문의',other:'기타'};
 const pageSize=20, demoRows=operator?[{id:'demo-1',category:'catalog',subject:'2027년판 교재 등록 요청',body:'예시 교재의 최신판 등록이 가능할까요?',created_at:new Date().toISOString(),status:'pending',reply:null,replied_at:null}]:[];
 let sb=null,userId=null,authorized=false,authSeq=0,listSeq=0,page=0,busy=false,replyBusy=false,pending=null;
@@ -13,7 +14,17 @@ function gate(title,text,login=false,profile=false){
  authorized=false;userId=null;listSeq++;pending=null;busy=replyBusy=false;
  el('rows').replaceChildren();el('ticketForm').reset();el('profileForm').reset();say('submitMsg','');say('profileMsg','');el('content').hidden=true;el('refresh').hidden=true;el('gate').hidden=false;el('gateTitle').textContent=title;el('gateText').textContent=text;el('loginLink').hidden=!login;el('retry').hidden=false;el('profileForm').hidden=!profile;
 }
-function ready(uid){userId=uid;authorized=true;el('gate').hidden=true;el('content').hidden=false;el('refresh').hidden=false;el('composePanel').hidden=operator;el('content').querySelector('.layout').classList.toggle('operator',operator);page=0;if(!operator&&params.get('category')==='catalog')el('category').value='catalog';el('send').disabled=false;for(const id of ['category','subject','body'])el(id).disabled=false;load()}
+function configurePrivacyRequest(reset=false){
+ const enabled=privacyRequest&&!operator;el('privacyGuide').hidden=!enabled;
+ if(!enabled)return;
+ el('category').value='account';
+ if(reset)el('privacyType').value='개인정보 열람 요청';
+ el('subject').value=el('privacyType').value;
+ const body=el('body');if(body.value==='회원탈퇴를 요청합니다.'&&el('privacyType').value!=='회원탈퇴 요청')body.value='';if(el('privacyType').value==='회원탈퇴 요청'&&!body.value.trim())body.value='회원탈퇴를 요청합니다.';
+ el('body').placeholder='요청하시는 내용과 관련 상황을 설명해 주세요. 민감한 개인정보는 입력하지 마세요.';
+}
+el('privacyType').onchange=()=>configurePrivacyRequest(false);
+function ready(uid){userId=uid;authorized=true;el('gate').hidden=true;el('content').hidden=false;el('refresh').hidden=false;el('composePanel').hidden=operator;el('content').querySelector('.layout').classList.toggle('operator',operator);page=0;if(!operator&&params.get('category')==='catalog')el('category').value='catalog';if(privacyRequest)configurePrivacyRequest(true);el('send').disabled=false;for(const id of ['category','subject','body','privacyType'])el(id).disabled=false;if(privacyRequest)el('category').disabled=true;load()}
 async function rpc(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
 async function checkAuth(){
  const seq=++authSeq;
@@ -82,14 +93,14 @@ el('ticketForm').onsubmit=async e=>{
  const category=el('category').value,subject=el('subject').value.trim(),body=el('body').value.trim(),key=JSON.stringify([category,subject,body]);
  if(!Object.hasOwn(cats,category)||subject.length<2||body.length<5){say('submitMsg','제목 2자, 내용 5자 이상 입력해 주세요.','error');return}
  if(!pending||pending.key!==key)pending={key,id:crypto.randomUUID()};
- const owner=userId,seq=authSeq;busy=true;el('send').disabled=true;for(const id of ['category','subject','body'])el(id).disabled=true;say('submitMsg','접수 중…');
+ const owner=userId,seq=authSeq;busy=true;el('send').disabled=true;for(const id of ['category','subject','body','privacyType'])el(id).disabled=true;say('submitMsg','접수 중…');
  try{
   if(demo){if(demoRows.length>=5)throw {message:'Support daily limit'};demoRows.unshift({id:pending.id,category,subject,body,created_at:new Date().toISOString(),status:'pending',reply:null,replied_at:null})}
   else await rpc('qp_create_support_ticket',{p_request_id:pending.id,p_category:category,p_subject:subject,p_body:body});
   if(!authorized||owner!==userId||seq!==authSeq)return;
-  pending=null;el('ticketForm').reset();el('filterStatus').value=el('filterCategory').value='';page=0;say('submitMsg','접수되었습니다. 문의 내역에서 답변을 확인할 수 있습니다.','success');await load()
+  pending=null;el('ticketForm').reset();if(privacyRequest)configurePrivacyRequest(true);el('filterStatus').value=el('filterCategory').value='';page=0;say('submitMsg','접수되었습니다. 문의 내역에서 답변을 확인할 수 있습니다.','success');await load()
  }catch(e){if(authorized&&owner===userId&&seq===authSeq)say('submitMsg',errText(e),'error')}
- finally{if(owner===userId&&seq===authSeq){busy=false;el('send').disabled=false;for(const id of ['category','subject','body'])el(id).disabled=false}}
+ finally{if(owner===userId&&seq===authSeq){busy=false;el('send').disabled=false;for(const id of ['category','subject','body','privacyType'])el(id).disabled=false;if(privacyRequest)el('category').disabled=true}}
 };
 el('profileForm').onsubmit=async e=>{
  e.preventDefault();const seq=authSeq,button=el('profileForm').querySelector('button');button.disabled=true;
@@ -101,5 +112,6 @@ for(const id of ['filterStatus','filterCategory'])el(id).onchange=()=>{page=0;lo
 el('refresh').onclick=()=>load();el('prev').onclick=()=>{if(page>0){page--;load()}};el('next').onclick=()=>{page++;load()};el('retry').onclick=()=>init();
 if(operator){document.title='문의 관리 | 큐피북스';el('title').textContent='문의 관리';el('subtitle').textContent='접수된 요청을 확인하고 회원에게 답변합니다.';el('queueTitle').textContent='문의 처리 대기열';el('filterStatus').value='pending';el('backLink').textContent='관리자 페이지';el('backLink').href='/admin.html'+(demo?'?preview=1':'')}
 else if(demo){el('backLink').href='/mypage?preview=1'}
+if(privacyRequest){document.title='개인정보 요청 | 큐피북스';el('title').textContent='개인정보·회원탈퇴 요청';el('subtitle').textContent='권리행사 요청을 안전하게 접수하고 본인의 답변 내역을 확인할 수 있습니다.'}
 init();
 })();

@@ -19,6 +19,13 @@
     <div class="layout">
       <section class="panel" id="composePanel"><h2>문의 접수</h2><p class="muted">찾는 교재가 없으면 등록 요청을 선택하고 교재명, 출판사, 연도, ISBN(알고 있는 경우)을 입력해 주세요.</p>
         <form id="ticketForm">
+          <div id="privacyGuide" class="privacy-guide" hidden>
+            <h3>개인정보 권리행사 및 회원탈퇴 요청</h3>
+            <p>요청 유형을 선택해 접수해 주세요. 이 신청은 즉시 회원탈퇴 또는 정보 삭제를 실행하지 않습니다. 담당자가 본인 여부, 진행 중인 거래 및 보존 필요 기록을 확인한 후 안내합니다.</p>
+            <label for="privacyType">요청 유형</label>
+            <select id="privacyType"><option value="개인정보 열람 요청">개인정보 열람</option><option value="개인정보 정정 요청">개인정보 정정</option><option value="개인정보 삭제·처리정지 요청">개인정보 삭제·처리정지</option><option value="회원탈퇴 요청">회원탈퇴</option><option value="개인정보 관련 기타 요청">기타</option></select>
+            <p class="small">회원탈퇴 사유는 선택입니다. 계정 비밀번호·주민등록번호·신분증·계좌·전화번호·상세 주소 등을 문의에 적거나 보내지 마세요.</p>
+          </div>
           <label for="category">문의 유형</label><select id="category" required><option value="catalog">교재 등록 요청</option><option value="trade">호가·거래 문의</option><option value="inspection">검수·등급 문의</option><option value="shipping">배송·반송 문의</option><option value="account">회원·계정 문의</option><option value="other">기타</option></select>
           <label for="subject">제목</label><input id="subject" required minlength="2" maxlength="100" placeholder="요청할 교재명 또는 문의 제목">
           <label for="body">내용</label><textarea id="body" required minlength="5" maxlength="1500" rows="7" placeholder="문의 내용을 구체적으로 적어 주세요."></textarea>
