@@ -553,6 +553,13 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
   <button type="button" id="qpInboxClose" class="qp-inbox-close" aria-label="알림함 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  </div>
  <p id="qpInboxPreview" class="qp-inbox-preview" hidden>예시 알림입니다. 읽음 처리 결과는 이 화면에서만 유지됩니다.</p>
+ <section id="qpDispatchPanel" class="qp-dispatch-panel" aria-labelledby="qpDispatchTitle" hidden>
+  <div class="qp-dispatch-head"><h3 id="qpDispatchTitle">판매자 발송 기한</h3><span id="qpDispatchCount"></span></div>
+  <p class="qp-dispatch-note">48시간 기준 · 주말·공휴일 및 QP 사진 검토 시간 제외</p>
+  <p id="qpDispatchStatus" class="qp-dispatch-status" role="status"></p>
+  <ul id="qpDispatchList" class="qp-dispatch-list" aria-label="판매 발송 기한 목록"></ul>
+  <button type="button" id="qpDispatchMore" class="qp-dispatch-more" hidden>전체 판매 내역 확인</button>
+ </section>
  <div class="qp-inbox-toolbar">
   <div class="qp-inbox-tabs" role="group" aria-label="알림 보기">
    <button id="qpInboxAll" type="button" aria-pressed="true">전체</button><button id="qpInboxUnread" type="button" aria-pressed="false">안 읽음</button>
@@ -1117,6 +1124,7 @@ if(window.QPTradeInbox){
  window.qpInboxApi=window.QPTradeInbox.init({preview,client:()=>window.qpSupabase,login:()=>openAuthModal(),openTrade:(id,isDemo)=>{
   navigate('mypage');
   if(isDemo){setTimeout(()=>$('financeDemoPanel').scrollIntoView({block:'start',behavior:'smooth'}),100);return}
+  if(!id){setTimeout(()=>$('myTradeList').scrollIntoView({block:'start',behavior:'smooth'}),100);return}
   const end=Date.now()+7000;
   const target=()=>{const card=[...$('myTradeList').querySelectorAll('[data-trade-id]')].find(e=>e.dataset.tradeId===id);if(card){card.classList.add('qp-inbox-target');card.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>card.classList.remove('qp-inbox-target'),3000)}else if(Date.now()<end&&currentView==='mypage')setTimeout(target,250);else if(currentView==='mypage'){showToast('체결 내역에서 현재 거래 상태를 확인해 주세요.');$('myTradeList').scrollIntoView({block:'start'})}};
   setTimeout(target,100);

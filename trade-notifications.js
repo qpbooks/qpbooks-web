@@ -41,14 +41,72 @@ function normalize(d){
  for(const r of d.rows){if(!r||!idOk(r.id)||seen.has(r.id)||!uuidOk(r.trade_id)||!['buy','sell'].includes(r.side)||typeof r.event_code!=='string'||typeof r.book_title!=='string'||!Number.isFinite(Date.parse(r.created_at))||(r.read_at!==null&&!Number.isFinite(Date.parse(r.read_at))))throw Error('invalid notification row');seen.add(r.id)}
  return d;
 }
+const dispatchLabels={
+ counting:'발송 기한 진행 중',tracking_only:'송장 등록 · 접수 확인 대기',photo_wait:'QP 사진 검토 중 · 시간 제외',
+ due_review:'발송 기한 초과 · 확인 필요',late_acceptance:'기한 이후 접수 · 확인 필요',
+ tracking_changed:'송장 변경 · 재확인 필요',hold:'거래 보류 · QP 확인 중'
+};
+const dispatchClock=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+function normalizeDispatch(d){
+ if(!d||!Array.isArray(d.rows)||d.rows.length>5||!Number.isSafeInteger(d.total)||d.total<d.rows.length||!Number.isFinite(Date.parse(d.as_of)))throw Error('invalid dispatch summary');
+ const seen=new Set();
+ for(const r of d.rows){
+  if(!r||!uuidOk(r.trade_id)||seen.has(r.trade_id)||typeof r.book_title!=='string'||!Object.hasOwn(dispatchLabels,r.status))throw Error('invalid dispatch reminder');
+  const counting=['counting','tracking_only','photo_wait'].includes(r.status);
+  if(counting?(!Number.isSafeInteger(r.remaining_seconds)||r.remaining_seconds<0||r.remaining_seconds>172800):r.remaining_seconds!==null)throw Error('invalid remaining time');
+  if(r.deadline!==null&&(!['counting','tracking_only'].includes(r.status)||!Number.isFinite(Date.parse(r.deadline))))throw Error('invalid deadline');
+  seen.add(r.trade_id);
+ }
+ return d;
+}
+function dispatchPresentation(r){
+ const running=['counting','tracking_only'].includes(r.status),review=['due_review','late_acceptance','tracking_changed'].includes(r.status);
+ const urgent=running&&r.remaining_seconds<=43200;
+ const m=Math.ceil((r.remaining_seconds||0)/60),duration=m>=60?Math.floor(m/60)+'시간 '+m%60+'분':m+'분';
+ return {tone:review?'overdue':urgent?'urgent':'',title:urgent?'발송 기한 임박 · '+dispatchLabels[r.status]:dispatchLabels[r.status],
+  detail:running?(r.deadline?'예상 기한 '+dispatchClock.format(new Date(r.deadline))+' (한국시간) · ':'')+'남은 기준 시간 '+duration:
+  r.status==='photo_wait'?'QP 확인 시간은 제외됩니다. 남은 기준 시간 '+duration:
+  review?'QP가 실제 접수 및 예외 사유를 확인합니다. 자동 제재는 없습니다.':'현재 거래 상태를 확인해 주세요.'};
+}
 function init(opts){
  const $=id=>document.getElementById(id), dialog=$('qpInbox'), list=$('qpInboxList'), status=$('qpInboxStatus');
  const all=$('qpInboxAll'), unread=$('qpInboxUnread'), refresh=$('qpInboxRefresh'), readAll=$('qpInboxReadAll'), more=$('qpInboxMore'), login=$('qpInboxLogin'), badge=$('qpInboxBadge'), trigger=$('qpInboxTrigger');
+ const dispatchPanel=$('qpDispatchPanel'),dispatchList=$('qpDispatchList'),dispatchStatus=$('qpDispatchStatus'),dispatchCount=$('qpDispatchCount'),dispatchMore=$('qpDispatchMore');
+ let dispatchSeq=0,dispatchBusy=false;
  let owner=null,ready=opts.preview,filter=false,rows=[],cursor=null,latest=null,count=0,seq=0,loading=false,writing=false,known=false,failed=false,requestBadge=0,openFrom=null;
  const now=Date.now(), demo=opts.preview?[['6','sell','photo_changes','2027 수능 대비 실전모의고사'],['5','buy','shipped','2027 기출문제집'],['4','sell','settled','2027 정보처리기사 필기'],['3','buy','inspection_passed','2027 한국사능력검정시험'],['2','sell','paid','2027 수능 대비 실전모의고사'],['1','buy','matched','2027 기출문제집']].map((x,i)=>({id:x[0],side:x[1],event_code:x[2],book_title:x[3],trade_id:'00000000-0000-4000-8000-00000000000'+x[0],created_at:new Date(now-i*3600000).toISOString(),read_at:i>=3?new Date(now).toISOString():null})):[];
  const hasAccess=()=>opts.preview||!!owner;
  const current=()=>opts.preview?'demo':owner;
  const node=(tag,cls,content)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(content!=null)e.textContent=content;return e};
+ const demoDispatch=()=>({as_of:new Date().toISOString(),total:3,rows:[
+  {trade_id:'00000000-0000-4000-8000-000000000006',book_title:'2027 수능 대비 실전모의고사',status:'due_review',remaining_seconds:null,deadline:null},
+  {trade_id:'00000000-0000-4000-8000-000000000002',book_title:'2027 행정법총론',status:'counting',remaining_seconds:28800,deadline:new Date(Date.now()+72*3600000).toISOString()},
+  {trade_id:'00000000-0000-4000-8000-000000000004',book_title:'2027 한국사능력검정시험',status:'photo_wait',remaining_seconds:129600,deadline:null}
+ ]});
+ function clearDispatch(){dispatchSeq++;dispatchBusy=false;dispatchPanel.hidden=true;dispatchList.replaceChildren();dispatchStatus.textContent='';dispatchCount.textContent='';dispatchMore.hidden=true}
+ async function refreshDispatch(){
+  if(!dialog.open||!hasAccess()||document.hidden||dispatchBusy)return;
+  const ticket=++dispatchSeq,who=current();dispatchBusy=true;
+  try{
+   let d;
+   if(opts.preview)d=demoDispatch();
+   else{const {data,error}=await opts.client().rpc('qp_my_preview_dispatch_reminders');if(error)throw error;d=data}
+   d=normalizeDispatch(d);
+   if(ticket!==dispatchSeq||who!==current()||!dialog.open)return;
+   dispatchList.replaceChildren();dispatchPanel.hidden=d.total===0;dispatchCount.textContent=d.total+'건';
+   dispatchStatus.textContent=d.total?'확인 시각 '+dispatchClock.format(new Date(d.as_of))+' (한국시간)':'';
+   dispatchMore.hidden=d.total<=d.rows.length;
+   for(const r of d.rows){
+    const view=dispatchPresentation(r),row=node('li','qp-dispatch-row '+view.tone),copy=node('div');
+    copy.append(node('strong','',view.title),node('p','qp-dispatch-title',r.book_title),node('p','',view.detail));
+    const go=node('button','','거래 보기');go.type='button';go.addEventListener('click',()=>openTrade(r));row.append(copy,go);dispatchList.append(row);
+   }
+  }catch(e){
+   if(ticket!==dispatchSeq||who!==current()||!dialog.open)return;
+   dispatchPanel.hidden=false;dispatchList.replaceChildren();dispatchMore.hidden=true;dispatchCount.textContent='';
+   dispatchStatus.textContent=e?.code==='42501'?'이메일 인증 후 발송 기한을 확인할 수 있습니다.':'발송 기한을 확인하지 못했습니다. 새로고침해 주세요.';
+  }finally{if(ticket===dispatchSeq)dispatchBusy=false}
+ }
  function setStatus(message='',error=false){status.textContent=message;status.classList.toggle('error',error)}
  function paintBadge(n){count=n;badge.hidden=!n;badge.textContent=n>99?'99+':String(n);trigger.setAttribute('aria-label',n?'거래 알림, 안 읽은 알림 '+n+'개':'거래 알림')}
  function controls(){
@@ -61,7 +119,7 @@ function init(opts){
   all.setAttribute('aria-pressed',String(!filter));unread.setAttribute('aria-pressed',String(filter));
   list.querySelectorAll('button').forEach(b=>b.disabled=busy);
  }
- function reset(){seq++;requestBadge++;rows=[];cursor=null;latest=null;loading=writing=known=failed=false;filter=false;list.replaceChildren();paintBadge(0);setStatus();controls()}
+ function reset(){clearDispatch();seq++;requestBadge++;rows=[];cursor=null;latest=null;loading=writing=known=failed=false;filter=false;list.replaceChildren();paintBadge(0);setStatus();controls()}
  function paint(){
   list.replaceChildren();
   const fmt=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -110,25 +168,25 @@ function init(opts){
   finally{if(ticket===seq){writing=false;controls()}}
  }
  function close(){if(dialog.open)dialog.close()}
- function open(){if(dialog.open)return;openFrom=document.activeElement;filter=false;dialog.showModal();fetchList()}
+ function open(){if(dialog.open)return;openFrom=document.activeElement;filter=false;dialog.showModal();fetchList();refreshDispatch()}
  function openTrade(r){close();opts.openTrade(r.trade_id,opts.preview)}
  function auth(event,session){
   if(opts.preview)return;
   const incoming=session?.user?.id||null;
-  if(!ready||event==='SIGNED_OUT'||incoming!==owner){owner=incoming;ready=true;reset();if(dialog.open)setTimeout(()=>fetchList(),0)}
+  if(!ready||event==='SIGNED_OUT'||incoming!==owner){owner=incoming;ready=true;reset();if(dialog.open)setTimeout(()=>{fetchList();refreshDispatch()},0)}
   else ready=true;
   if(!dialog.open)setTimeout(()=>refreshBadge(),0);
  }
- dialog.addEventListener('close',()=>{seq++;requestBadge++;loading=writing=false;rows=[];cursor=null;list.replaceChildren();setStatus();controls();if(openFrom?.isConnected)openFrom.focus();refreshBadge()});
+ dialog.addEventListener('close',()=>{clearDispatch();seq++;requestBadge++;loading=writing=false;rows=[];cursor=null;list.replaceChildren();setStatus();controls();if(openFrom?.isConnected)openFrom.focus();refreshBadge()});
  $('qpInboxClose').onclick=close;trigger.onclick=open;$('qpInboxMember').onclick=open;
  all.onclick=()=>{if(filter){filter=false;fetchList()}};
  unread.onclick=()=>{if(!filter){filter=true;fetchList()}};
- refresh.onclick=()=>fetchList();more.onclick=()=>fetchList(true);readAll.onclick=()=>markRead();
+ refresh.onclick=()=>{fetchList();refreshDispatch()};dispatchMore.onclick=()=>{close();opts.openTrade(null,opts.preview)};more.onclick=()=>fetchList(true);readAll.onclick=()=>markRead();
  login.onclick=()=>{close();opts.login()};
  $('qpInboxPreview').hidden=!opts.preview;
- window.addEventListener('focus',refreshBadge);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshBadge()});setInterval(refreshBadge,60000);
+ const refreshVisible=()=>{refreshBadge();refreshDispatch()};window.addEventListener('focus',refreshVisible);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshVisible()});setInterval(refreshVisible,60000);
  controls();if(opts.preview)refreshBadge();
  return {auth,refresh:refreshBadge};
 }
-window.QPTradeInbox={init,titleFor,normalize};
+window.QPTradeInbox={init,titleFor,normalize,normalizeDispatch,dispatchPresentation};
 })();
