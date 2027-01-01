@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin"><title>고객지원 | 큐피북스</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/support.css"><script src="/support.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="/" aria-label="큐피북스 홈">QP<span> BOOKS</span></a><nav><a id="backLink" href="/mypage">마이페이지</a><a href="/guide">거래 안내</a></nav></div></header>
+<main class="wrap">
+  <div class="page-head"><div><p class="eyebrow">QP BOOKS SUPPORT</p><h1 id="title">고객지원</h1><p id="subtitle">교재 등록 요청 및 거래·검수 관련 문의를 남길 수 있습니다.</p></div><button id="refresh" class="outline" type="button" hidden>새로고침</button></div>
+  <p id="demoBanner" class="notice" hidden>예시 화면 · 제출 및 답변은 브라우저 메모리에서만 처리됩니다.</p>
+  <section id="gate" class="panel" aria-live="polite"><h2 id="gateTitle">로그인 정보 확인 중</h2><p id="gateText">잠시만 기다려 주세요.</p><a class="primary" id="loginLink" href="/mypage" hidden>마이페이지에서 로그인</a><button class="outline" id="retry" hidden>다시 확인</button>
+    <form id="profileForm" hidden><label for="nickname">닉네임 (2~20자)</label><input id="nickname" required minlength="2" maxlength="20" autocomplete="nickname"><button class="primary" type="submit">회원 정보 저장</button><p id="profileMsg" role="status"></p></form>
+  </section>
+  <div id="content" hidden>
+    <div class="notice">테스트 운영 중 · 문의로 실제 결제, 환불, 택배 발송이 실행되지는 않습니다.</div>
+    <div class="layout">
+      <section class="panel" id="composePanel"><h2>문의 접수</h2><p class="muted">찾는 교재가 없으면 등록 요청을 선택하고 교재명, 출판사, 연도, ISBN(알고 있는 경우)을 입력해 주세요.</p>
+        <form id="ticketForm">
+          <label for="category">문의 유형</label><select id="category" required><option value="catalog">교재 등록 요청</option><option value="trade">호가·거래 문의</option><option value="inspection">검수·등급 문의</option><option value="shipping">배송·반송 문의</option><option value="account">회원·계정 문의</option><option value="other">기타</option></select>
+          <label for="subject">제목</label><input id="subject" required minlength="2" maxlength="100" placeholder="요청할 교재명 또는 문의 제목">
+          <label for="body">내용</label><textarea id="body" required minlength="5" maxlength="1500" rows="7" placeholder="문의 내용을 구체적으로 적어 주세요."></textarea>
+          <p class="muted small">본인과 지정 운영자만 조회할 수 있습니다. 비밀번호, 계좌·카드번호, 주소, 전화번호 등의 개인정보를 입력하지 마세요. 하루 최대 5건을 접수할 수 있습니다.</p>
+          <button class="primary" type="submit" id="send">문의 접수하기</button><p id="submitMsg" role="status"></p>
+        </form>
+      </section>
+      <section class="panel queue" aria-labelledby="queueTitle"><div class="queue-head"><h2 id="queueTitle">내 문의 내역</h2><span id="summary" class="count"></span></div>
+        <div class="filters"><label>상태<select id="filterStatus"><option value="">전체</option><option value="pending">답변 대기</option><option value="answered">답변 완료</option></select></label><label>유형<select id="filterCategory"><option value="">전체</option><option value="catalog">교재 등록 요청</option><option value="trade">호가·거래 문의</option><option value="inspection">검수·등급 문의</option><option value="shipping">배송·반송 문의</option><option value="account">회원·계정 문의</option><option value="other">기타</option></select></label></div>
+        <p id="listMsg" class="muted" role="status"></p><div id="rows"></div><div class="pages"><button class="outline" id="prev" disabled>이전</button><span id="page">1 페이지</span><button class="outline" id="next" disabled>다음</button></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="wrap">QP-BOOKS · 가장 빠른 수험서 거래소</footer>
+</body></html>

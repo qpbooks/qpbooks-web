@@ -84,6 +84,7 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   <button class="nav-btn" data-view="audit"><span class="nav-icon" aria-hidden="true">＝</span>결제·정산 대사</button>
   <button class="nav-btn" data-view="books"><span class="nav-icon" aria-hidden="true">▤</span>교재 관리</button>
   <button class="nav-btn" data-view="fees"><span class="nav-icon" aria-hidden="true">₩</span>수수료 설정</button>
+  <a id="supportAdminLink" class="nav-btn" href="/support.html?mode=operator" style="display:block;text-decoration:none"><span class="nav-icon" aria-hidden="true">✉</span>문의 · 교재 요청 관리</a>
   <p class="side-note">테스트 운영 단계<br>실결제 · 실제 발송 미연동</p>
  </aside>
  <main class="content">
@@ -285,7 +286,7 @@ function showGate(title,text,retry=false){
  $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();clearExceptionGate();window.qpAudit?.clear();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
 }
 async function openApp(){
- authorized=true;$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
+ authorized=true;$('supportAdminLink').href='/support.html?mode=operator'+(demo?'&preview=1':'');$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
  await switchView(activeView)
 }
 async function checkAuth(){
