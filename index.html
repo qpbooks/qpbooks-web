@@ -425,6 +425,14 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
  .bottom-nav{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 }
 @media(max-width:360px){.bottom-nav button{font-size:10px;letter-spacing:-.04em}.market-filters select{flex-basis:110px}.market-page .page-title{font-size:24px}.modal-box .detail-title{overflow-wrap:anywhere}}
+
+.catalog-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:22px 0;flex-wrap:wrap}
+.catalog-pagination[hidden]{display:none!important}
+.catalog-pagination button{border:1px solid #d9dfe1;background:#fff;color:#202721;min-width:40px;min-height:40px;padding:8px 12px;border-radius:4px;font-weight:650;font-size:13px}
+.catalog-pagination button[aria-current="page"]{border-color:#00a94b;background:#eaf8ef;color:#087733}
+.catalog-pagination button:disabled{opacity:.4;cursor:not-allowed}.catalog-pagination button:focus-visible{outline:2px solid #008d41;outline-offset:2px}
+.catalog-range{font-size:12px;font-weight:500;color:#606b64;margin-left:8px;white-space:nowrap}
+@media(max-width:720px){.catalog-pagination{gap:6px;margin:18px 0}.catalog-pagination button{min-width:36px;padding:7px 10px}}
 </style>
 <link rel="stylesheet" href="/trade-policy.css">
 <link rel="stylesheet" href="/trade-notifications.css">
@@ -492,10 +500,11 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
   <div class="market-layout">
     <div class="market-catalog">
       <div class="market-tabs" id="marketTabs" aria-label="과목 및 시험 분류"></div>
-      <form class="market-search" role="search" onsubmit="event.preventDefault();handleSearch(document.getElementById('exploreSearch').value)"><input id="exploreSearch" type="search" placeholder="교재명, 학원·강사명 검색" aria-label="거래소 내 교재 검색" oninput="handleSearch(this.value)"><button type="submit">검색</button></form>
+      <form class="market-search" role="search" onsubmit="event.preventDefault();handleSearch(document.getElementById('exploreSearch').value)"><input id="exploreSearch" type="search" placeholder="교재명, 학원·강사명 검색" aria-label="거래소 내 교재 검색" oninput="if(!event.isComposing)handleSearch(this.value)" oncompositionend="handleSearch(this.value)"><button type="submit">검색</button></form>
       <div id="filters" class="market-filters" aria-label="교재 필터"></div>
-      <div class="results-head"><span>전체 상품 <b id="exploreCount" aria-live="polite">0</b>권</span><button onclick="resetFilters()">필터 초기화</button></div>
+      <div class="results-head"><span>전체 상품 <b id="exploreCount" aria-live="polite">0</b>권<span id="catalogRange" class="catalog-range"></span></span><button onclick="resetFilters()">필터 초기화</button></div>
       <div class="book-grid" id="exploreGrid" aria-live="polite"></div>
+      <nav class="catalog-pagination" id="catalogPagination" aria-label="교재 목록 페이지" hidden></nav>
     </div>
     <aside id="marketDetail" class="market-detail" aria-label="상품 상세 및 호가 정보"><h2>상품 상세</h2><p class="detail-empty">교재를 선택하면 상태 등급과 호가 정보를 확인할 수 있습니다.</p></aside>
   </div>
@@ -693,8 +702,56 @@ function matchesSubcategory(book,selected){
 
 function filterSelect(label,values,current,onChange,allLabel=label){
   const wrap=el('label');const select=el('select',current==='전체'?'':'active');select.setAttribute('aria-label',label);
-  for(const val of uniq(['전체',...values])){const opt=el('option','',val==='전체'?allLabel:val);opt.value=val;select.append(opt)}
+  for(const val of ['전체',...uniq(values).filter(v=>v!=='전체').sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}))]){const opt=el('option','',val==='전체'?allLabel:val);opt.value=val;select.append(opt)}
   select.value=current;select.onchange=()=>{onChange(select.value);renderExplore();const next=[...$('filters').querySelectorAll('select')].find(n=>n.getAttribute('aria-label')===label);next?.focus()};wrap.append(select);return wrap;
+}
+// Catalog pagination keeps the rendered grid bounded as the catalog grows.
+const CATALOG_PAGE_SIZE=24;
+let catalogPage=1,catalogResult=[],catalogFilterKey=null;
+const catalogHaystacks=new WeakMap();
+function catalogKey(value){return String(value??'').normalize('NFKC').toLowerCase().replace(/[\s·･・()\-_/.:]/g,'')}
+function catalogHaystack(book){
+ let fields=catalogHaystacks.get(book);
+ if(!fields){fields=[book.title,book.category,book.subCategory,book.academy,book.instructor,book.typeTag,book.yearTag,...book.aliases].map(catalogKey).filter(Boolean);catalogHaystacks.set(book,fields)}
+ return fields;
+}
+function catalogSearchTerms(query){
+ const parts=String(query??'').normalize('NFKC').trim().split(/\s+/).map(catalogKey).filter(Boolean);
+ // Hyphenated ISBNs are matched using their digits regardless of display format.
+ if(!parts.length)return [];
+ return parts.map(term=>{
+  const rule=ALIAS_RULES.find(r=>r.keywords.some(k=>catalogKey(k)===term));
+  const level=term.match(/([12])급$/)?.[0];
+  return {term,alias:rule?catalogKey(rule.target):null,level:rule&&term.startsWith('컴활')?level:null}
+ });
+}
+function catalogMatches(book,terms){
+ const fields=catalogHaystack(book);
+ return terms.every(({term,alias,level})=>fields.some(f=>f.includes(term))|| (alias&&fields.some(f=>f.includes(alias))&&(!level||fields.some(f=>f.includes(level)))));
+}
+function catalogPageInfo(count,page){
+ const pages=Math.max(1,Math.ceil(count/CATALOG_PAGE_SIZE)),current=Math.max(1,Math.min(page,pages)),start=(current-1)*CATALOG_PAGE_SIZE;
+ return {pages,current,start,end:Math.min(count,start+CATALOG_PAGE_SIZE)};
+}
+function catalogPageButtons(current,pages){
+ const first=Math.max(1,Math.min(current-2,pages-4)),last=Math.min(pages,first+4);
+ return Array.from({length:last-first+1},(_,i)=>first+i);
+}
+function renderCatalogPage(){
+ const info=catalogPageInfo(catalogResult.length,catalogPage);catalogPage=info.current;
+ const items=catalogResult.slice(info.start,info.end),nav=$('catalogPagination');nav.replaceChildren();
+ $('catalogRange').textContent=loadState==='ready'&&catalogResult.length?info.start+1+'–'+info.end+'권 표시':'';
+ renderList($('exploreGrid'),items);
+ if(loadState==='ready'&&!items.length){const link=el('a','secondary','찾는 교재 등록 요청');link.href='/support.html?category=catalog'+(preview?'&preview=1':'');link.style.cssText='display:inline-block;text-decoration:none;margin-top:10px';$('exploreGrid').append(link)}
+ nav.hidden=loadState!=='ready'||info.pages<=1;
+ if(!nav.hidden){
+  function button(label,target,disabled=false,current=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',typeof label==='number'?label+' 페이지':String(label));if(current)b.setAttribute('aria-current','page');b.onclick=()=>{catalogPage=target;currentBookId=null;currentGrade='S';renderCatalogPage();$('marketTitle').scrollIntoView({block:'start'});const active=nav.querySelector('[aria-current="page"]');active?.focus({preventScroll:true})};return b}
+  nav.append(button('이전',info.current-1,info.current===1));
+  for(const n of catalogPageButtons(info.current,info.pages))nav.append(button(n,n,false,n===info.current));
+  nav.append(button('다음',info.current+1,info.current===info.pages));
+ }
+ if(!items.some(b=>b.id===currentBookId)){currentBookId=items[0]?.id||null;currentGrade='S'}
+ renderMarketDetail();
 }
 function renderExplore(){
   const market=MARKET_INFO[selectedCategory],scope=books.filter(b=>selectedCategory==='전체'||b.category===selectedCategory);
@@ -706,13 +763,11 @@ function renderExplore(){
   const f=$('filters');
   f.replaceChildren(filterSelect('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterSelect('출판사·학원',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterSelect('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v),filterSelect('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v));
   const sort=el('select');sort.setAttribute('aria-label','정렬');for(const [value,label] of [['title','교재명순'],['title-desc','교재명 역순']]){const option=el('option','',label);option.value=value;sort.append(option)}sort.value=currentSort;sort.onchange=()=>{currentSort=sort.value;renderExplore();$('filters').querySelector('[aria-label="정렬"]')?.focus()};f.append(sort);
-  const q=searchQuery.toLowerCase(),alias=ALIAS_RULES.find(r=>r.keywords.some(k=>k.toLowerCase()===q)),target=alias?.target.toLowerCase(),match=(a,v)=>a==='전체'||a===v;
-  const result=scope.filter(b=>matchesSubcategory(b,selectedSubCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&(!q||[b.title,b.category,b.subCategory,b.academy,b.instructor,b.typeTag,...b.aliases].some(v=>v.toLowerCase().includes(q)||(target&&v.toLowerCase().includes(target))))).sort((a,b)=>currentSort==='title-desc'?b.title.localeCompare(a.title,'ko'):a.title.localeCompare(b.title,'ko'));
-  $('exploreCount').textContent=result.length;renderList($('exploreGrid'),result);
-  if(loadState==='ready'&&!result.length){const link=el('a','secondary','찾는 교재 등록 요청');link.href='/support.html?category=catalog'+(preview?'&preview=1':'');link.style.cssText='display:inline-block;text-decoration:none;margin-top:10px';$('exploreGrid').append(link)}
-
-  if(!result.some(b=>b.id===currentBookId)){currentBookId=result[0]?.id||null;currentGrade='S'}
-  renderMarketDetail();
+  const terms=catalogSearchTerms(searchQuery),match=(a,v)=>a==='전체'||a===v;
+  const key=JSON.stringify([selectedCategory,selectedSubCategory,selectedYear,selectedType,selectedAcademy,selectedInstructor,currentSort,searchQuery]);
+  if(key!==catalogFilterKey){catalogFilterKey=key;catalogPage=1}
+  catalogResult=scope.filter(b=>matchesSubcategory(b,selectedSubCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&catalogMatches(b,terms)).sort((a,b)=>{const n=a.title.localeCompare(b.title,'ko')||a.id.localeCompare(b.id);return currentSort==='title-desc'?-n:n});
+  $('exploreCount').textContent=catalogResult.length;renderCatalogPage();
 }
 const desktopDetail=()=>window.matchMedia('(min-width:721px)').matches&&currentView==='explore';
 function openOrderbook(id){currentBookId=String(id);currentGrade='S';renderMarketDetail();if(desktopDetail()){return}renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}

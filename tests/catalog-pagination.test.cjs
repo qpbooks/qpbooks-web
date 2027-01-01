@@ -1,0 +1,17 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),ctx={};
+const aliases=src.slice(src.indexOf('const ALIAS_RULES ='),src.indexOf('/* Legacy prototype')).trim();
+const funcs=src.slice(src.indexOf('const CATALOG_PAGE_SIZE='),src.indexOf('function renderCatalogPage()'));
+vm.runInNewContext(aliases+'\n'+funcs+'\nthis.api={catalogSearchTerms,catalogMatches,catalogPageInfo,catalogPageButtons}',ctx);
+const q=ctx.api,book={title:'2027 시나공 정보처리기사 필기',category:'자격증',subCategory:'정보처리기사',academy:'길벗',instructor:'편집부',typeTag:'기출',yearTag:'2027 대비',aliases:['ISBN 9781234567890']};
+for(const term of ['2027 정처기 필기','길벗 2027 정보처리기사','978-1234567890','정 보 처 리 기 사',''])assert(q.catalogMatches(book,q.catalogSearchTerms(term)),term);
+assert(!q.catalogMatches(book,q.catalogSearchTerms('2028 정처기')));
+const comp={...book,title:'컴퓨터활용능력 2급',subCategory:'컴퓨터활용능력',aliases:[]};
+assert(q.catalogMatches(comp,q.catalogSearchTerms('컴활2급')));assert(!q.catalogMatches(comp,q.catalogSearchTerms('컴활1급')));
+assert.equal(q.catalogPageInfo(640,1).end,24);
+assert.equal(q.catalogPageInfo(640,27).start,624);
+assert.equal(q.catalogPageInfo(640,27).end,640);
+assert.equal(q.catalogPageInfo(10,27).current,1);assert.equal(q.catalogPageInfo(0,3).end,0);
+assert.deepEqual([...q.catalogPageButtons(27,27)],[23,24,25,26,27]);
+assert.deepEqual([...q.catalogPageButtons(1,2)],[1,2]);
+console.log('PASS: bounded pages, empty and last page, term normalization, multi-field search, aliases, ISBN and exact level');
