@@ -66,6 +66,10 @@ begin
   if d->>'payment_status' is distinct from 'awaiting_payment' or (d->>'buyer_total')::bigint is distinct from expected_buyer or d ? 'seller_total' then raise exception 'buyer fee snapshot incorrect %',d;end if;
   if has_column_privilege('authenticated','public.trades','seller_id','select') or has_column_privilege('authenticated','public.trades','buyer_id','select') then raise exception 'counterparty id exposed by table grant';end if;
   begin perform public.qp_operator_trade_finance(tid);raise exception 'buyer admin access allowed';exception when insufficient_privilege then null;end;
+  begin perform public.qp_operator_trade_queue(null,null,tag,0);raise exception 'buyer finance queue access allowed';exception when insufficient_privilege then null;end;
+  perform set_config('request.jwt.claim.sub',o::text,true);
+  d:=public.qp_operator_trade_queue('pending_photo','awaiting_payment',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from tid::text or d->'rows'->0 ? 'buyer_id' or d->'rows'->0 ? 'seller_id' then raise exception 'unpaid queue/private projection failed %',d;end if;
   perform set_config('request.jwt.claim.sub',s::text,true);
   begin perform public.qp_seller_begin_trade_photos(tid,0);raise exception 'unpaid photo accepted';exception when invalid_parameter_value then null;end;
   begin perform public.qp_act_trade_finance(tid,0,0,'pay',null);raise exception 'seller pay accepted';exception when insufficient_privilege then null;end;
@@ -138,6 +142,8 @@ begin
   perform public.qp_operator_transition(tid,9,'ship',null,null);
   begin perform public.qp_act_trade_finance(tid,3,10,'record_settlement',null);raise exception 'settlement before delivery allowed';exception when invalid_parameter_value then null;end;
   perform public.qp_operator_transition(tid,10,'complete_delivery',null,null);
+  d:=public.qp_operator_trade_queue('delivered','settlement_due',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from tid::text then raise exception 'settlement queue failed %',d;end if;
   d:=public.qp_act_trade_finance(tid,3,11,'record_settlement',null);
   if d->>'settlement_status' is distinct from 'recorded' or (d->>'settled_amount')::bigint is distinct from expected_seller then raise exception 'settlement incorrect %',d;end if;
   begin perform public.qp_act_trade_finance(tid,4,11,'record_settlement',null);raise exception 'duplicate settlement allowed';exception when invalid_parameter_value then null;end;
@@ -154,6 +160,8 @@ begin
   perform public.qp_act_trade_finance(refund_tid,0,0,'pay',null);
   perform public.qp_act_trade_finance(refund_tid,1,0,'request_refund','TEST: 전액 환불');
   perform set_config('request.jwt.claim.sub',o::text,true);
+  d:=public.qp_operator_trade_queue(null,'refund_requested',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from refund_tid::text then raise exception 'refund review queue failed %',d;end if;
   d:=public.qp_act_trade_finance(refund_tid,2,0,'approve_refund','TEST: 승인');
   if d->>'payment_status' is distinct from 'refunded' or (d->>'refund_amount')::bigint is distinct from 19000+p.buyer_lt_30000+p.buyer_shipping_fee then raise exception 'full refund incorrect %',d;end if;
   begin perform public.qp_operator_transition(refund_tid,0,'hold',null,'TEST');raise exception 'refunded workflow continued';exception when invalid_parameter_value then null;end;
@@ -163,6 +171,21 @@ begin
   d:=public.qp_act_trade_finance(cancel_tid,0,0,'cancel_unpaid',null);
   if d->>'payment_status' is distinct from 'cancelled' then raise exception 'unpaid cancellation failed';end if;
   begin perform public.qp_act_trade_finance(cancel_tid,1,0,'pay',null);raise exception 'cancelled trade paid';exception when invalid_parameter_value then null;end;
+  perform set_config('request.jwt.claim.sub',o::text,true);
+  d:=public.qp_operator_trade_queue(null,null,tag,0);
+  if d->>'total' is distinct from '3' or jsonb_array_length(d->'rows')<>3 then raise exception 'general queue count failed %',d;end if;
+  d:=public.qp_operator_trade_queue(null,'refunded',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from refund_tid::text then raise exception 'refunded queue failed';end if;
+  d:=public.qp_operator_trade_queue(null,'cancelled',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from cancel_tid::text then raise exception 'cancelled queue failed';end if;
+  d:=public.qp_operator_trade_queue(null,'settled',tag,0);
+  if d->>'total' is distinct from '1' or d->'rows'->0->>'id' is distinct from tid::text then raise exception 'settled queue failed';end if;
+  d:=public.qp_operator_trade_queue(null,'settlement_due',tag,0);if d->>'total' is distinct from '0' then raise exception 'recorded settlement still eligible';end if;
+  d:=public.qp_operator_trade_queue('delivered','refund_requested',tag,0);if d->>'total' is distinct from '0' then raise exception 'combined queue filter failed';end if;
+  d:=public.qp_operator_trade_queue(null,null,tag,1);if d->>'total' is distinct from '3' or jsonb_array_length(d->'rows')<>0 then raise exception 'pagination failed';end if;
+  begin perform public.qp_operator_trade_queue(null,'invalid',tag,0);raise exception 'invalid filter accepted';exception when invalid_parameter_value then null;end;
+  if has_function_privilege('anon','public.qp_operator_trade_queue(text,text,text,integer)','execute') then raise exception 'anon execute granted';end if;
+  perform set_config('request.jwt.claim.sub',b::text,true);
   -- Hidden product must not admit NEW orders. Existing request retry stays idempotent.
   begin perform public.qp_place_preview_order(hidden,'S','buy',10000,hidden_req);raise exception 'HIDDEN PRODUCT ORDER ACCEPTED';exception when invalid_parameter_value then null;end;
   execute 'reset role';
@@ -181,5 +204,5 @@ begin
  -- Other concurrent users could change global counts; assert only fixture identities in live DB.
  raise notice 'Initial: %, final: %',initial_counts,final_counts;
 end $$;
-select 'PASS: 3 matched trades (delivered+settled, refunded, unpaid cancelled); price/grade/idempotency, anonymity, photo metadata/RLS & revision, inspection hold/resume, shipping gates, refund hold, rollback; hidden book gate' result,
+select 'PASS: 3 matched trades (delivered+settled, refunded, unpaid cancelled); price/grade/idempotency, anonymity, photo metadata/RLS & revision, inspection hold/resume, shipping gates, refund hold, rollback; hidden book gate; operator financial queue and pagination' result,
  (select count(*) from public.books) books,(select count(*) from public.orders) orders,(select count(*) from public.trades) trades,(select count(*) from qp_private.trade_finance) finance_rows,(select count(*) from storage.objects where bucket_id='qp-trade-photos') photo_objects;

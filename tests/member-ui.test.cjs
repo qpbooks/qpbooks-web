@@ -51,3 +51,10 @@ for(const [book,selected,expected] of subjects){
  assert.equal(run('matchesSubcategory(testBook,testSubject)'),expected,book.title+' / '+selected);
 }
 console.log('PASS: 11 legacy/canonical exam-subcategory filter cases');
+const photoStatuses=[['not_submitted','판매자 사진 제출 대기'],['draft','사진 준비 중'],['submitted','사진 제출 완료 · QP 확인 중'],['changes_requested','사진 보완 요청'],['approved','사진 확인 완료']];
+for(const [state,label] of photoStatuses){
+ ctx.photoState=state;
+ assert.equal(run('memberTradeStatus({...fixture,payment_status:"paid",photo_status:photoState})'),label);
+}
+assert.equal(run('memberTradeStatus({...fixture,payment_status:"refund_requested",photo_status:"submitted"})'),'환불 요청 · 거래 중지');
+console.log('PASS: member status reflects actual photo review and payment priority');

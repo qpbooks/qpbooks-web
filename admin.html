@@ -46,6 +46,9 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
 
 .admin-fin-body{display:grid;gap:10px;margin:10px 0}.admin-fin-status{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f1f7f3;border:1px solid #d7e3db;padding:10px 12px;color:#245d3b;font-size:13px;font-weight:650}.admin-fin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.admin-fin-group{border:1px solid #e0e5e1;padding:12px;background:white;border-radius:3px;min-width:0}.admin-fin-group h4{font-size:14px;font-weight:700;margin:0 0 8px}.admin-fin-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;gap:7px;border-bottom:1px solid #edf0ee;padding:7px 0;font-size:12px;line-height:1.5}.admin-fin-line span{color:#65706b}.admin-fin-line strong{font-weight:650;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.admin-fin-line.total{border-top:1px solid #dbe4de;border-bottom:0;padding-top:10px}.admin-fin-line.total strong{color:#007b32;font-size:15px}.admin-fin-form{border:1px solid #dfe4e0;padding:12px;display:grid;gap:10px}.admin-fin-form textarea{min-height:75px;font-size:16px}.admin-fin-form button{min-height:40px}.admin-fin-event{border-top:1px solid #edf0ee;padding:8px 0;display:flex;flex-wrap:wrap;gap:7px 12px;justify-content:space-between;font-size:12px;line-height:1.5}.admin-fin-event p{flex-basis:100%;margin:0;overflow-wrap:anywhere}.finance-list-status{font-size:11px;color:#326247;margin:5px 0 0;line-height:1.4}.finance-list-status.blocked{color:#925820}@media(max-width:600px){.admin-fin-grid{grid-template-columns:1fr}.admin-fin-status{align-items:flex-start;flex-direction:column;gap:4px}}
 
+
+.finance-queue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}.finance-queue button{min-width:0;background:white;border:1px solid #d7ded9;border-radius:4px;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:#17231c;font-size:13px;cursor:pointer}.finance-queue button strong{font-size:20px;font-weight:800;color:#167642;font-variant-numeric:tabular-nums}.finance-queue button[aria-pressed="true"]{background:#ecf8f0;border-color:#158243;box-shadow:inset 0 0 0 1px #158243}.finance-queue button:focus-visible{outline:2px solid #158243;outline-offset:2px}.filterbar{flex-wrap:wrap}.filterbar .field{min-width:145px}.filterbar .field.grow{min-width:200px}
+@media(max-width:720px){.finance-queue{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.finance-queue button{padding:12px 10px}.filterbar .field,.filterbar .field.grow{min-width:0}}
 </style>
 </head>
 <body>
@@ -70,9 +73,9 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   <div id="liveBanner" class="notice" hidden><b>테스트 운영</b> · 실제 결제·정산·택배 발송은 실행하지 않습니다. 사진은 비공개로 제출·검토하며 배송 상태는 테스트용 수동 기록입니다.</div>
   <section id="view-trades">
    <div class="page-head"><div><h1>거래 및 검수 관리</h1><p>체결된 교재의 입고, 검수, 출고 진행 상황을 관리합니다.</p></div><button class="outline" id="refreshTrades">새로고침</button></div>
-   <div class="stats" id="stats" aria-label="거래 상태별 집계"></div>
+   <div class="stats" id="stats" aria-label="결제 완료 거래의 진행 상태별 집계"></div><div class="finance-queue" id="financeQueue" aria-label="결제·환불·정산 처리 목록"></div>
    <section class="panel"><h2>거래 목록</h2>
-    <form class="filterbar" id="filterForm"><label class="field"><span>거래 상태</span><select id="statusFilter"><option value="">전체 상태</option></select></label><label class="field grow"><span>교재명 또는 거래번호</span><input id="search" maxlength="120" placeholder="교재명, 거래번호 검색"></label><button class="primary" type="submit">검색</button><button class="outline" type="button" id="resetSearch">초기화</button></form>
+    <form class="filterbar" id="filterForm"><label class="field"><span>거래 진행 상태</span><select id="statusFilter"><option value="">전체 진행 상태</option></select></label><label class="field"><span>결제·정산 상태</span><select id="financeFilter"><option value="">전체 결제·정산 상태</option><option value="awaiting_payment">결제 대기</option><option value="paid">결제 완료</option><option value="refund_requested">환불 검토 대기</option><option value="refunded">환불 완료</option><option value="cancelled">미결제 취소</option><option value="settlement_due">수동 정산 대기</option><option value="settled">수동 정산 완료</option></select></label><label class="field grow"><span>교재명 또는 거래번호</span><input id="search" maxlength="120" placeholder="교재명, 거래번호 검색"></label><button class="primary" type="submit">검색</button><button class="outline" type="button" id="resetSearch">초기화</button></form>
     <div class="table-meta"><span id="totalText">조회 중</span><span>최신 체결순 · 25건씩</span></div>
     <p id="listError" class="error" role="alert" hidden></p>
     <div class="table-scroll"><table class="trade-table" aria-label="테스트 거래 목록"><thead><tr><th>교재 / 거래번호</th><th>체결가</th><th>검수 수수료</th><th>상태</th><th>체결 일시</th><th>관리</th></tr></thead><tbody id="tradeRows"></tbody></table></div>
@@ -184,11 +187,23 @@ function checkedFees(beta,shipping,buyer,seller){
  return {beta,shipping,buyer,seller}
 }
 async function rpc(name,args={}){if(!sb||!authorized)throw Error('운영자 권한이 필요합니다.');const {data,error}=await sb.rpc(name,args);if(error){if(error.code==='42501')showGate('운영자 권한이 필요합니다','지정된 운영자 계정만 접근할 수 있습니다. 권한을 확인해 주세요.',true);throw error}return data}
-async function apiList(status,search,page){
- if(!demo)return rpc('qp_operator_list_trades',{p_status:status||null,p_search:search,p_page:page});
- const counts={};for(const row of demoData)counts[row.inspection_status]=(counts[row.inspection_status]||0)+1;
- const needle=search.toLowerCase(),rows=demoData.filter(r=>(!status||status===r.inspection_status)&&(!needle||(r.title+' '+r.id).toLowerCase().includes(needle)));
- return copy({counts,total:rows.length,rows:rows.slice(page*25,page*25+25),page})
+function financeQueueMatches(row,filter){
+ if(!filter)return true;
+ return filter==='settlement_due'?row.settlement_status==='eligible':filter==='settled'?row.settlement_status==='recorded':row.payment_status===filter;
+}
+async function apiList(status,finance,search,page){
+ if(!demo)return rpc('qp_operator_trade_queue',{p_status:status||null,p_finance:finance||null,p_search:search,p_page:page});
+ const counts={},active_counts={},finance_counts={total:demoData.length};
+ const data=demoData.map(r=>{const f=demoAdminFin(r);return {...r,payment_status:f.payment_status,settlement_status:f.settlement_status}});
+ for(const row of data){
+  counts[row.inspection_status]=(counts[row.inspection_status]||0)+1;
+  if(row.payment_status==='paid')active_counts[row.inspection_status]=(active_counts[row.inspection_status]||0)+1;
+  finance_counts[row.payment_status]=(finance_counts[row.payment_status]||0)+1;
+  if(row.settlement_status==='eligible')finance_counts.settlement_due=(finance_counts.settlement_due||0)+1;
+  if(row.settlement_status==='recorded')finance_counts.settled=(finance_counts.settled||0)+1;
+ }
+ const needle=search.toLowerCase(),rows=data.filter(r=>(!status||status===r.inspection_status)&&financeQueueMatches(r,finance)&&(!needle||(r.title+' '+r.id).toLowerCase().includes(needle))).sort((x,y)=>y.created_at.localeCompare(x.created_at)||y.id.localeCompare(x.id));
+ return copy({counts,active_counts,finance_counts,total:rows.length,rows:rows.slice(page*25,page*25+25),page})
 }
 async function apiLog(id){return demo?copy((demoLogs.get(id)||[]).slice().reverse()):rpc('qp_operator_trade_log',{p_trade_id:id})}
 async function apiTransition(row,action,grade,memo){
@@ -230,14 +245,19 @@ async function switchView(view){
  for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')}
  if(view==='trades')await loadTrades();else if(view==='books')await loadCatalog();else await loadFees()
 }
-function renderStats(c){
+function renderStats(c,total){
  const n=s=>Number(c[s]||0);
- const data=[['전체 거래',Object.values(c).reduce((a,b)=>a+Number(b),0),''],['사진·입고 대기',n('pending_photo')+n('awaiting_intake'),''],['입고·검수 중',n('received')+n('inspecting'),''],['출고·배송 중',n('inspection_passed')+n('shipped'),'green'],['보류',n('on_hold'),'amber'],['배송 완료',n('delivered'),'green']];
+ const data=[['전체 체결',Number.isFinite(total)?total:Object.values(c).reduce((a,b)=>a+Number(b),0),''],['사진·입고 대기',n('pending_photo')+n('awaiting_intake'),''],['입고·검수 중',n('received')+n('inspecting'),''],['출고·배송 중',n('inspection_passed')+n('shipped'),'green'],['보류',n('on_hold'),'amber'],['배송 완료',n('delivered'),'green']];
  $('stats').replaceChildren(...data.map(([label,v,cls])=>{const e=el('div','stat');e.append(el('span','',label),el('strong',cls,v.toLocaleString('ko-KR')));return e}))
 }
 function tableMessage(text){const tr=el('tr'),td=el('td','empty',text);td.colSpan=6;tr.append(td);$('tradeRows').replaceChildren(tr)}
+function renderFinanceQueue(counts){
+ const defs=[['awaiting_payment','결제 대기'],['refund_requested','환불 검토'],['settlement_due','수동 정산 대기'],['settled','정산 완료']];
+ const items=defs.map(([key,label])=>{const b=el('button'),n=Number(counts[key]||0);b.type='button';b.setAttribute('aria-pressed',String($('financeFilter').value===key));b.append(el('span','',label),el('strong','',n.toLocaleString('ko-KR')));b.onclick=()=>{const same=$('financeFilter').value===key;$('financeFilter').value=same?'':key;$('statusFilter').value='';$('search').value='';activePage=0;loadTrades()};return b});
+ $('financeQueue').replaceChildren(...items);
+}
 function renderTrades(result){
- renderStats(result.counts||{});lastTotal=Number(result.total)||0;currentRows=result.rows||[];
+ renderStats(result.active_counts||result.counts||{},Number(result.finance_counts?.total));renderFinanceQueue(result.finance_counts||{});lastTotal=Number(result.total)||0;currentRows=result.rows||[];
  $('totalText').textContent=lastTotal.toLocaleString('ko-KR')+'건';
  const pages=Math.max(1,Math.ceil(lastTotal/25));$('pageText').textContent=(activePage+1)+' / '+pages;$('prevPage').disabled=activePage<=0;$('nextPage').disabled=activePage+1>=pages;
  $('tradeRows').replaceChildren();
@@ -245,14 +265,14 @@ function renderTrades(result){
  for(const row of currentRows){
   const tr=el('tr'),book=el('td'),title=el('div','book-title',row.title||'등록 교재');
   book.append(title,el('div','minor',row.grade+'등급 · '+row.id));const fee=row.fee_policy_revision==null?null:row.buyer_inspection_fee+row.seller_inspection_fee;
-  const st=el('td');st.append(badge(row.inspection_status));const f=demo?demoAdminFin(row):row;st.append(el('p','finance-list-status'+(['refund_requested','refunded','cancelled'].includes(f.payment_status)?' blocked':''),(adminFinanceLabels[f.payment_status]||'결제 확인 필요')+(f.settlement_status==='eligible'||f.settlement_status==='recorded'?' · '+adminSettlementLabels[f.settlement_status]:'')));if(row.inspection_status==='pending_photo')st.append(el('p','photo-review-status'+(row.photo_status==='submitted'?' photo-review-submitted':''),photoStateLabels[row.photo_status]||'사진 제출 대기'));
+  const st=el('td');st.append(badge(row.inspection_status));const f=demo?demoAdminFin(row):row;st.append(el('p','finance-list-status'+(['refund_requested','refunded','cancelled'].includes(f.payment_status)?' blocked':''),(adminFinanceLabels[f.payment_status]||'결제 확인 필요')+(f.settlement_status==='eligible'||f.settlement_status==='recorded'?' · '+adminSettlementLabels[f.settlement_status]:'')));if(f.payment_status==='paid'&&row.inspection_status==='pending_photo')st.append(el('p','photo-review-status'+(row.photo_status==='submitted'?' photo-review-submitted':''),photoStateLabels[row.photo_status]||'사진 제출 대기'));
   const action=el('td'),button=el('button','outline','관리');button.type='button';button.onclick=()=>openTrade(row);action.append(button);
   tr.append(book,el('td','nowrap',money(row.price)),el('td','nowrap',money(fee)),st,el('td','nowrap',date(row.created_at)),action);$('tradeRows').append(tr)
  }
 }
 async function loadTrades(){
  if(!authorized)return;const seq=++listSeq;$('listError').hidden=true;$('refreshTrades').disabled=true;$('prevPage').disabled=$('nextPage').disabled=true;tableMessage('거래를 불러오는 중입니다.');$('totalText').textContent='조회 중';
- try{const result=await apiList($('statusFilter').value,$('search').value.trim(),activePage);if(seq!==listSeq||!authorized)return;if(!Array.isArray(result?.rows))throw Error('Invalid list');renderTrades(result)}
+ try{const result=await apiList($('statusFilter').value,$('financeFilter').value,$('search').value.trim(),activePage);if(seq!==listSeq||!authorized)return;if(!Array.isArray(result?.rows))throw Error('Invalid list');renderTrades(result)}
  catch(e){if(seq!==listSeq||!authorized)return;tableMessage('거래를 불러오지 못했습니다.');$('listError').textContent=msg(e);$('listError').hidden=false}
  finally{if(seq===listSeq)$('refreshTrades').disabled=false}
 }
@@ -520,7 +540,7 @@ $('bookDialog').addEventListener('close',()=>{++bookSession;bookDraft=null;bookC
 
 for(const [value,label] of Object.entries(labels)){const o=el('option','',label);o.value=value;$('statusFilter').append(o)}
 for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction&&!bookBusy&&!bookFileBusy)switchView(b.dataset.view)};
-$('filterForm').onsubmit=e=>{e.preventDefault();activePage=0;loadTrades()};$('statusFilter').onchange=()=>{activePage=0;loadTrades()};$('resetSearch').onclick=()=>{$('statusFilter').value='';$('search').value='';activePage=0;loadTrades()};$('refreshTrades').onclick=()=>loadTrades();$('prevPage').onclick=()=>{if(activePage>0){activePage--;loadTrades()}};$('nextPage').onclick=()=>{if((activePage+1)*25<lastTotal){activePage++;loadTrades()}};
+$('filterForm').onsubmit=e=>{e.preventDefault();activePage=0;loadTrades()};$('statusFilter').onchange=$('financeFilter').onchange=()=>{activePage=0;loadTrades()};$('resetSearch').onclick=()=>{$('statusFilter').value='';$('financeFilter').value='';$('search').value='';activePage=0;loadTrades()};$('refreshTrades').onclick=()=>loadTrades();$('prevPage').onclick=()=>{if(activePage>0){activePage--;loadTrades()}};$('nextPage').onclick=()=>{if((activePage+1)*25<lastTotal){activePage++;loadTrades()}};
 $('refreshFees').onclick=()=>{if(!busyFee)loadFees()};$('betaMode').onchange=syncEffective;$('closeDialog').onclick=()=>{if(!busyAction)$('tradeDialog').close()};$('tradeDialog').addEventListener('cancel',e=>{if(busyAction)e.preventDefault()});$('tradeDialog').addEventListener('close',()=>{++detailSeq;currentTrade=null;releaseTradePhotoUrls();$('tradeDetail').replaceChildren()});
 $('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee||bookBusy||bookFileBusy)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
 async function init(){
