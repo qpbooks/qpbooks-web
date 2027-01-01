@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { snapshotQuote, inspectSandboxReceipt } from '../payment-preparation/preflight.mjs';
+const trade={id:'fixture-trade',preview_match:true,price:25000,buyer_inspection_fee:2000,buyer_shipping_fee:3500,seller_inspection_fee:0,fee_policy_revision:1,fee_beta_mode:true};
+for(const provider of ['toss','portone']){
+ const q=snapshotQuote(trade,{mode:'sandbox',provider,merchant:'merchant-sandbox',orderId:'QP-fixture-001'});
+ assert.equal(q.amount,30500);assert.equal(q.sellerAmount,25000);
+ const r={mode:'sandbox',provider,merchant:q.merchant,orderId:q.orderId,currency:'KRW',amount:q.amount,status:'paid',paymentId:'payment-fixture',refundedAmount:0};
+ const waiting={mode:'sandbox',tradeId:q.tradeId,state:'awaiting_payment',paymentId:null,settled:false,beforeOutbound:true,refundAuthorized:false};
+ const paid={...waiting,state:'paid',paymentId:r.paymentId};
+ const inspect=(receipt=r,current=waiting)=>inspectSandboxReceipt(q,receipt,current);
+ assert.equal(inspect().decision,'candidate_pay');
+ for(const bad of [{amount:q.amount+1},{currency:'USD'},{orderId:'other'},{merchant:'other'},{provider:'unknown'},{status:'pending'},{mode:'live'},{paymentId:''},{refundedAmount:1}])assert.equal(inspect({...r,...bad}).decision,'review',JSON.stringify(bad));
+ assert.equal(inspect(r,{...waiting,tradeId:'other'}).decision,'review');
+ assert.equal(inspect(r,paid).decision,'no_change');
+ assert.equal(inspect({...r,paymentId:'other'},paid).decision,'review');
+ assert.equal(inspect(r,{...waiting,state:'cancelled'}).decision,'review');
+ assert.equal(inspect(r,{...paid,state:'refunded'}).decision,'review');
+ const refund={...r,status:'refunded',refundedAmount:q.amount};
+ assert.equal(inspect(refund,paid).decision,'review');
+ assert.equal(inspect(refund,{...paid,refundAuthorized:true}).decision,'candidate_refund');
+ assert.equal(inspect(refund,{...paid,refundAuthorized:true,settled:true}).decision,'review');
+ assert.equal(inspect(refund,{...paid,refundAuthorized:true,beforeOutbound:false}).decision,'review');
+ assert.equal(inspect({...refund,refundedAmount:1},{...paid,refundAuthorized:true}).decision,'review');
+ assert.equal(inspect(refund,{...paid,state:'refunded'}).decision,'no_change');
+ assert.equal(inspect(refund,waiting).decision,'review');
+ assert.throws(()=>snapshotQuote(trade,{mode:'live',provider,merchant:'x',orderId:'x'}));
+}
+assert.throws(()=>snapshotQuote({...trade,seller_inspection_fee:1},{mode:'sandbox',provider:'toss',merchant:'m',orderId:'o'}));
+assert.throws(()=>snapshotQuote({...trade,preview_match:false},{mode:'sandbox',provider:'toss',merchant:'m',orderId:'o'}));
+console.log('PASS: sandbox provider-neutral quote, amount/currency/merchant, identifiers, live-mode denial, replay/out-of-order, approved full refund and settlement guards');

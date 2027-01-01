@@ -64,6 +64,8 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
 </style>
 <link rel="stylesheet" href="/trade-policy.css">
 <link rel="stylesheet" href="/preview-exceptions.css">
+<link rel="stylesheet" href="/finance-audit.css">
+<script src="/finance-audit.js"></script>
 </head>
 <body>
 <header class="top">
@@ -79,6 +81,7 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   <h2>관리 메뉴</h2>
   <button class="nav-btn active" data-view="trades"><span class="nav-icon" aria-hidden="true">≡</span>거래 및 검수 관리</button>
   <button class="nav-btn" data-view="exceptions"><span class="nav-icon" aria-hidden="true">!</span>예외 처리 관리</button>
+  <button class="nav-btn" data-view="audit"><span class="nav-icon" aria-hidden="true">＝</span>결제·정산 대사</button>
   <button class="nav-btn" data-view="books"><span class="nav-icon" aria-hidden="true">▤</span>교재 관리</button>
   <button class="nav-btn" data-view="fees"><span class="nav-icon" aria-hidden="true">₩</span>수수료 설정</button>
   <p class="side-note">테스트 운영 단계<br>실결제 · 실제 발송 미연동</p>
@@ -115,6 +118,21 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   <form class="filterbar" id="holidayForm"><label class="field"><span>제외 날짜</span><input id="holidayDay" type="date" required min="2020-01-01" max="2100-12-31"></label><label class="field"><span>공휴일 명칭</span><input id="holidayName" maxlength="80" placeholder="예: 공식 달력 확인 후 등록" required></label><button id="holidaySave" class="primary" type="submit">제외일 등록</button></form>
   <p class="muted" id="holidayMessage" role="status"></p><div id="holidayRows"></div>
  </details>
+</section>
+
+<section id="view-audit" hidden>
+ <div class="page-head"><div><h1>결제·정산 대사</h1><p>체결 금액과 테스트 결제·환불·정산 기록의 차이를 확인합니다.</p></div><button class="outline" id="auditRefresh" type="button">새로고침</button></div>
+ <div class="audit-mode"><strong>테스트 기록 전용</strong><span>실제 결제사 거래내역·은행 잔액과 대조하는 화면은 아닙니다. 송금 및 자동 정산 기능은 없습니다.</span></div>
+ <div id="auditStatus" class="audit-status" role="status">조회 중…</div>
+ <div id="auditContent" hidden>
+  <div class="audit-grid" id="auditMoney" aria-label="테스트 기록 금액"></div>
+  <div class="audit-counters" id="auditCounts" aria-label="테스트 거래 현황"></div>
+  <section class="panel audit-panel"><div class="audit-panel-head"><div><h2>기록 불일치</h2><p class="muted" id="auditCount"></p></div><span class="audit-label" id="auditResult"></span></div>
+   <div id="auditRows" class="audit-rows"></div>
+   <div class="pager" id="auditPager"><button class="outline" id="auditPrev" type="button" disabled>이전</button><span id="auditPage">1 / 1</span><button class="outline" id="auditNext" type="button" disabled>다음</button></div>
+  </section>
+  <details class="panel audit-help"><summary>대사 기준 및 금액의 의미</summary><ul><li>구매자 결제 예정액 = 체결가 + 구매자 검수비 + 구매자 배송비</li><li>판매자 정산 예정액 = 체결가 − 판매자 검수비 (판매자의 입고 배송비 제외)</li><li>결제·환불·정산 기록 금액은 등록된 이벤트 합계이며 실제 수입·지출이 아닙니다.</li><li>정산 가능액은 배송 완료 및 미정산 상태인 불일치 없는 거래의 예정액입니다. QP 수익이나 실제 은행 잔액은 계산하지 않습니다.</li><li>불일치가 있으면 관리자 거래 내역과 원본 기록을 검토해야 합니다. 이 화면에서는 기록을 수정하지 않습니다.</li></ul></details>
+ </div>
 </section>
 
   <section id="view-books" hidden>
@@ -199,7 +217,7 @@ const feeTiers=[['lt_10000','1만원 미만'],['lt_30000','1만~3만원 미만']
 const money=v=>Number.isSafeInteger(v)?v.toLocaleString('ko-KR')+'원':'—';
 const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
 const badge=status=>el('span','status '+status,labels[status]||'상태 확인 필요');
-let sb=null,authorized=false,activeView=['trades','exceptions','books','fees'].includes(new URLSearchParams(location.search).get('view'))?new URLSearchParams(location.search).get('view'):'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
+let sb=null,authorized=false,activeView=['trades','exceptions','audit','books','fees'].includes(new URLSearchParams(location.search).get('view'))?new URLSearchParams(location.search).get('view'):'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
 const samplePolicy={id:1,revision:1,beta_mode:true,buyer_shipping_fee:3500,buyer_lt_10000:1000,buyer_lt_30000:2000,buyer_lt_50000:3000,buyer_gte_50000:4000,seller_lt_10000:1000,seller_lt_30000:2000,seller_lt_50000:3000,seller_gte_50000:4000};
 let demoPolicy={...samplePolicy};
 const sampleBooks=['2027 수능 수학 실전 N제 (예시)','2026 정보처리기사 필기 (예시)','2027 9급 행정법 (예시)','2027 국어 실전 모의고사 (예시)','2027 수학 기출 문제집 (예시)','2027 공무원 영어 교재 (예시)'];
@@ -264,7 +282,7 @@ async function apiSaveFees(revision,values){
 function msg(error){if(error?.code==='40001')return '다른 곳에서 정보가 변경되었습니다. 다시 조회한 뒤 시도해 주세요.';if(error?.code==='42501')return '운영자 권한을 확인해 주세요.';if(error?.code==='22023')return /photos must be submitted|Required photos are missing/i.test(error?.message||'')?'필수 사진 제출 및 조회 상태를 확인해 주세요.':'입력값 또는 처리 순서를 확인해 주세요.';return demo&&error?.message?error.message:'요청을 처리하지 못했습니다. 저장 여부를 새로고침으로 확인해 주세요.'}
 function showGate(title,text,retry=false){
  authorized=false;activeUser=null;++listSeq;++detailSeq;++feeSeq;$('app').hidden=true;$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=text;$('retryGate').hidden=!retry;
- $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();clearExceptionGate();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
+ $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();clearExceptionGate();window.qpAudit?.clear();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
 }
 async function openApp(){
  authorized=true;$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
@@ -283,9 +301,9 @@ async function checkAuth(){
  }catch(e){if(seq===authSeq)showGate('관리자 연결 실패','잠시 후 다시 확인해 주세요.',true)}
 }
 async function switchView(view){
- if(!authorized)return;activeView=view;for(const name of ['trades','exceptions','books','fees'])$('view-'+name).hidden=name!==view;
+ if(!authorized)return;activeView=view;for(const name of ['trades','exceptions','audit','books','fees'])$('view-'+name).hidden=name!==view;
  for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')}
- if(view==='trades')await loadTrades();else if(view==='exceptions'){await activateExceptionView();if($('exceptionCalendar').open)await loadHolidays()}else if(view==='books')await loadCatalog();else await loadFees()
+ if(view==='trades')await loadTrades();else if(view==='exceptions'){await activateExceptionView();if($('exceptionCalendar').open)await loadHolidays()}else if(view==='audit')window.qpAudit?.open();else if(view==='books')await loadCatalog();else await loadFees()
 }
 function renderStats(c,total){
  const n=s=>Number(c[s]||0);
@@ -992,6 +1010,10 @@ function bindExceptionControls(){
 }
 
 bindExceptionControls();
+if(window.QPFinanceAudit)window.qpAudit=window.QPFinanceAudit.init({demo,authorized:()=>authorized,rpc,openTrade:async id=>{
+ if(!authorized||demo)return;await switchView('trades');if(!authorized||activeView!=='trades')return;
+ $('statusFilter').value='';$('financeFilter').value='';$('search').value=id;activePage=0;await loadTrades();
+}});
 init();
 </script>
 </body>
