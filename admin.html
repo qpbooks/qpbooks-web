@@ -63,6 +63,7 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
 }
 </style>
 <link rel="stylesheet" href="/trade-policy.css">
+<link rel="stylesheet" href="/preview-exceptions.css">
 </head>
 <body>
 <header class="top">
@@ -77,6 +78,7 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
  <aside class="side">
   <h2>관리 메뉴</h2>
   <button class="nav-btn active" data-view="trades"><span class="nav-icon" aria-hidden="true">≡</span>거래 및 검수 관리</button>
+  <button class="nav-btn" data-view="exceptions"><span class="nav-icon" aria-hidden="true">!</span>예외 처리 관리</button>
   <button class="nav-btn" data-view="books"><span class="nav-icon" aria-hidden="true">▤</span>교재 관리</button>
   <button class="nav-btn" data-view="fees"><span class="nav-icon" aria-hidden="true">₩</span>수수료 설정</button>
   <p class="side-note">테스트 운영 단계<br>실결제 · 실제 발송 미연동</p>
@@ -96,6 +98,24 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
     <div class="pager"><button class="outline" id="prevPage" disabled>이전</button><span id="pageText">1 / 1</span><button class="outline" id="nextPage" disabled>다음</button></div>
    </section>
   </section>
+
+<section id="view-exceptions" hidden>
+ <div class="page-head"><div><h1>예외 처리 관리</h1><p>판매자 발송 지연과 검수 불합격·반송을 한 곳에서 확인합니다.</p></div><button id="refreshExceptions" class="outline" type="button">새로고침</button></div>
+ <div class="exception-intro"><div><b>테스트 전용</b> · 48시간 계산 및 운영자 판단을 기록합니다. 실제 배송, 회원 판매 제한, 송금 또는 외부 알림은 실행하지 않습니다.</div></div>
+ <div class="exception-metrics" id="exceptionMetrics" aria-label="예외 처리 현황"></div>
+ <section class="panel exception-section"><h2>처리 대기 및 기록</h2>
+  <form id="exceptionFilterForm" class="filterbar"><label class="field exception-filter"><span>처리 유형</span><select id="exceptionFilter"><option value="all">전체</option><option value="dispatch">발송 검토</option><option value="due">지연 확인 필요</option><option value="inspection">실물 검수 중</option><option value="return">반송 대기·진행</option><option value="warning">테스트 경고 기록</option><option value="done">확인·처리 완료</option></select></label><label class="field grow"><span>교재명 또는 거래번호</span><input id="exceptionSearch" maxlength="120" placeholder="교재명, 거래번호 검색"></label><button class="primary" type="submit">검색</button><button class="outline" type="button" id="exceptionReset">초기화</button></form>
+  <div class="table-meta"><span id="exceptionTotal">조회 중</span><span>지연 검토·반송 우선 · 25건씩</span></div>
+  <p id="exceptionListError" class="error" role="alert" hidden></p><div class="exception-rows" id="exceptionRows" aria-live="polite"></div>
+  <div class="pager"><button id="exceptionPrev" class="outline" type="button" disabled>이전</button><span id="exceptionPage">1 / 1</span><button id="exceptionNext" class="outline" type="button" disabled>다음</button></div>
+ </section>
+ <details class="panel exception-calendar" id="exceptionCalendar"><summary>공휴일 제외 달력 관리</summary>
+  <p>한국시간 기준 토·일요일은 자동 제외됩니다. 2027년 공휴일은 <a href="https://astro.kasi.re.kr/kor/life/post/calendarData?year=2027" target="_blank" rel="noopener noreferrer">공식 월력요항</a> 기준으로 등록되어 있습니다. 향후 임시공휴일 및 다음 해 공휴일은 운영자가 확인해 추가해야 하므로, 누락된 휴일이나 QP 귀책 지연 여부를 확인하고 경고를 기록하세요. 이미 기록된 경고는 달력 변경으로 자동 철회되지 않습니다.</p>
+  <div class="exception-calendar-year"><label class="field"><span>조회 연도</span><input id="holidayYear" type="number" min="2020" max="2100" inputmode="numeric"></label><button id="holidayRefresh" type="button" class="outline">조회</button></div>
+  <form class="filterbar" id="holidayForm"><label class="field"><span>제외 날짜</span><input id="holidayDay" type="date" required min="2020-01-01" max="2100-12-31"></label><label class="field"><span>공휴일 명칭</span><input id="holidayName" maxlength="80" placeholder="예: 공식 달력 확인 후 등록" required></label><button id="holidaySave" class="primary" type="submit">제외일 등록</button></form>
+  <p class="muted" id="holidayMessage" role="status"></p><div id="holidayRows"></div>
+ </details>
+</section>
 
   <section id="view-books" hidden>
    <div class="page-head"><div><h1>교재 관리</h1><p>홈페이지의 교재 정보, 표지와 노출 상태를 관리합니다.</p></div><div class="catalog-actions"><button class="outline" id="refreshBooks" type="button">새로고침</button><button class="outline" id="bulkOpen" type="button">교재 일괄 등록</button><button class="primary" id="newBook" type="button">+ 교재 등록</button></div></div>
@@ -122,6 +142,8 @@ body{letter-spacing:-.018em}.brand{font-weight:800;letter-spacing:-.035em}
   </section>
  </main>
 </div>
+<dialog id="exceptionDialog" aria-labelledby="exceptionTitle"><div class="dialog-head"><div><h2 id="exceptionTitle">거래 예외 처리</h2><p class="minor" id="exceptionId"></p></div><button class="outline" id="exceptionClose" type="button">닫기</button></div><div class="dialog-body" id="exceptionDetail"></div></dialog>
+
 <dialog id="tradeDialog" aria-labelledby="detailTitle"><div class="dialog-head"><div><h2 id="detailTitle">거래 상세</h2><p class="minor" id="detailId"></p></div><button class="outline" id="closeDialog" type="button">닫기</button></div><div id="tradeDetail" class="dialog-body"></div></dialog>
 
 <dialog id="bookDialog" aria-labelledby="bookDialogTitle">
@@ -177,7 +199,7 @@ const feeTiers=[['lt_10000','1만원 미만'],['lt_30000','1만~3만원 미만']
 const money=v=>Number.isSafeInteger(v)?v.toLocaleString('ko-KR')+'원':'—';
 const date=v=>{if(!v)return '—';const d=new Date(v);return Number.isNaN(+d)?'—':d.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})};
 const badge=status=>el('span','status '+status,labels[status]||'상태 확인 필요');
-let sb=null,authorized=false,activeView=new URLSearchParams(location.search).get('view')==='books'?'books':'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
+let sb=null,authorized=false,activeView=['trades','exceptions','books','fees'].includes(new URLSearchParams(location.search).get('view'))?new URLSearchParams(location.search).get('view'):'trades',listSeq=0,detailSeq=0,feeSeq=0,activeUser=null,activePage=0,lastTotal=0,currentRows=[],currentTrade=null,busyAction=false,busyFee=false,currentPolicy=null,authSeq=0;
 const samplePolicy={id:1,revision:1,beta_mode:true,buyer_shipping_fee:3500,buyer_lt_10000:1000,buyer_lt_30000:2000,buyer_lt_50000:3000,buyer_gte_50000:4000,seller_lt_10000:1000,seller_lt_30000:2000,seller_lt_50000:3000,seller_gte_50000:4000};
 let demoPolicy={...samplePolicy};
 const sampleBooks=['2027 수능 수학 실전 N제 (예시)','2026 정보처리기사 필기 (예시)','2027 9급 행정법 (예시)','2027 국어 실전 모의고사 (예시)','2027 수학 기출 문제집 (예시)','2027 공무원 영어 교재 (예시)'];
@@ -242,7 +264,7 @@ async function apiSaveFees(revision,values){
 function msg(error){if(error?.code==='40001')return '다른 곳에서 정보가 변경되었습니다. 다시 조회한 뒤 시도해 주세요.';if(error?.code==='42501')return '운영자 권한을 확인해 주세요.';if(error?.code==='22023')return /photos must be submitted|Required photos are missing/i.test(error?.message||'')?'필수 사진 제출 및 조회 상태를 확인해 주세요.':'입력값 또는 처리 순서를 확인해 주세요.';return demo&&error?.message?error.message:'요청을 처리하지 못했습니다. 저장 여부를 새로고침으로 확인해 주세요.'}
 function showGate(title,text,retry=false){
  authorized=false;activeUser=null;++listSeq;++detailSeq;++feeSeq;$('app').hidden=true;$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=text;$('retryGate').hidden=!retry;
- $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
+ $('tradeRows').replaceChildren();$('stats').replaceChildren();$('feeRows').replaceChildren();currentRows=[];currentPolicy=null;currentTrade=null;if($('tradeDialog').open)$('tradeDialog').close();releaseTradePhotoUrls();$('tradeDetail').replaceChildren();clearCatalogGate();clearExceptionGate();$('logoutBtn').hidden=!sb;resetBulk();if($('bulkDialog').open)$('bulkDialog').close()
 }
 async function openApp(){
  authorized=true;$('gate').hidden=true;$('app').hidden=false;$('demoBanner').hidden=!demo;$('liveBanner').hidden=demo;$('logoutBtn').hidden=demo;
@@ -261,9 +283,9 @@ async function checkAuth(){
  }catch(e){if(seq===authSeq)showGate('관리자 연결 실패','잠시 후 다시 확인해 주세요.',true)}
 }
 async function switchView(view){
- if(!authorized)return;activeView=view;for(const name of ['trades','books','fees'])$('view-'+name).hidden=name!==view;
+ if(!authorized)return;activeView=view;for(const name of ['trades','exceptions','books','fees'])$('view-'+name).hidden=name!==view;
  for(const b of document.querySelectorAll('[data-view]')){b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false')}
- if(view==='trades')await loadTrades();else if(view==='books')await loadCatalog();else await loadFees()
+ if(view==='trades')await loadTrades();else if(view==='exceptions'){await activateExceptionView();if($('exceptionCalendar').open)await loadHolidays()}else if(view==='books')await loadCatalog();else await loadFees()
 }
 function renderStats(c,total){
  const n=s=>Number(c[s]||0);
@@ -352,7 +374,7 @@ async function openTrade(row){
  const root=$('tradeDetail');root.replaceChildren();const h=el('div');h.append(el('h3','',row.title),el('p','minor','요청 등급 '+row.grade+' · '+date(row.created_at)));root.append(h,badge(row.inspection_status));
  const g=el('div','summary-grid');g.append(summary('교재 체결가',money(row.price)),summary('검수 등급',row.observed_grade?row.observed_grade+'등급':'미확정'),summary('구매자 검수비',money(row.buyer_inspection_fee)),summary('판매자 검수비',money(row.seller_inspection_fee)),summary('구매자 배송비',money(row.buyer_shipping_fee)),summary('최근 상태 변경',date(row.workflow_updated_at)));root.append(g);
  if(row.fee_policy_revision!=null){const totals=el('p','muted','구매자 결제 예정액 '+money(row.price+row.buyer_inspection_fee+row.buyer_shipping_fee)+' · 판매자 정산 예정액 '+money(row.price-row.seller_inspection_fee)+' (입고 배송비 제외)');totals.style.marginTop='10px';root.append(totals)}
- root.append(flowFor(row));if(row.inspection_status==='on_hold')root.append(el('div','notice demo','보류 중입니다. 사유를 확인하기 전 출고 및 상태 진행을 할 수 없습니다.'));
+ root.append(flowFor(row));const exceptionButton=el('button','outline','검수 불합격 · 발송 지연 · 반송 관리');exceptionButton.type='button';exceptionButton.style.marginTop='10px';exceptionButton.onclick=async()=>{if(busyAction||!authorized)return;$('tradeDialog').close();await switchView('exceptions');if(!demo&&authorized&&activeView==='exceptions')await openException(row.id)};root.append(exceptionButton);if(row.inspection_status==='on_hold')root.append(el('div','notice demo','보류 중입니다. 지연 경고 또는 검수 불합격 기록이 있으면 예외 처리 관리에서 먼저 해결해야 합니다.'));
  let photoReady=false,photoStale=false,photoPaint=()=>{},shipInfo=null,shipBusy=false,finInfo=null,finBusy=false;const finPanel=showAdminFinance(root,row,seq,(data,busy)=>{finInfo=data;finBusy=busy;photoPaint()});const photoPanel=showTradePhotoPanel(root,row,seq,(ready,stale)=>{photoReady=ready;photoStale=stale;photoPaint()});const shipPanel=showAdminShipping(root,row,seq,(data,busy)=>{shipInfo=data;shipBusy=busy;photoPaint()});
  const available=actionsFor(row);
  if(available.length){
@@ -559,10 +581,10 @@ $('bookDialog').addEventListener('cancel',e=>{if(bookBusy||bookFileBusy)e.preven
 $('bookDialog').addEventListener('close',()=>{++bookSession;bookDraft=null;bookCoverBlob=null;bookCoverPath=null;releaseBookPreview();bookBusy=false;bookFileBusy=false;setBookFormBusy(false)});
 
 for(const [value,label] of Object.entries(labels)){const o=el('option','',label);o.value=value;$('statusFilter').append(o)}
-for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction&&!bookBusy&&!bookFileBusy)switchView(b.dataset.view)};
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{if(!busyFee&&!busyAction&&!bookBusy&&!bookFileBusy&&!exceptionBusy&&!holidayBusy)switchView(b.dataset.view)};
 $('filterForm').onsubmit=e=>{e.preventDefault();activePage=0;loadTrades()};$('statusFilter').onchange=$('financeFilter').onchange=()=>{activePage=0;loadTrades()};$('resetSearch').onclick=()=>{$('statusFilter').value='';$('financeFilter').value='';$('search').value='';activePage=0;loadTrades()};$('refreshTrades').onclick=()=>loadTrades();$('prevPage').onclick=()=>{if(activePage>0){activePage--;loadTrades()}};$('nextPage').onclick=()=>{if((activePage+1)*25<lastTotal){activePage++;loadTrades()}};
 $('refreshFees').onclick=()=>{if(!busyFee)loadFees()};$('betaMode').onchange=syncEffective;$('closeDialog').onclick=()=>{if(!busyAction)$('tradeDialog').close()};$('tradeDialog').addEventListener('cancel',e=>{if(busyAction)e.preventDefault()});$('tradeDialog').addEventListener('close',()=>{++detailSeq;currentTrade=null;releaseTradePhotoUrls();$('tradeDetail').replaceChildren()});
-$('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee||bookBusy||bookFileBusy)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
+$('retryGate').onclick=()=>sb?checkAuth():init();$('logoutBtn').onclick=async()=>{if(!sb||busyAction||busyFee||bookBusy||bookFileBusy||exceptionBusy||holidayBusy)return;$('logoutBtn').disabled=true;try{const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;showGate('로그아웃되었습니다','홈페이지에서 운영자 계정으로 로그인하면 다시 이용할 수 있습니다.',true)}catch(e){showGate('로그아웃 확인 필요','홈페이지에서 로그인 상태를 확인해 주세요.',true)}finally{$('logoutBtn').disabled=false}};
 async function init(){
  if(demo){await openApp();return}
  try{if(!window.supabase)await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';script.onload=resolve;script.onerror=reject;document.head.append(script)});
@@ -776,6 +798,200 @@ async function showAdminFinance(root,row,seq,onState){const section=el('section'
  const hist=adminFinGroup(body,'금액 처리 기록');if(!d.events.length)hist.append(el('p','muted','기록된 금액 처리 이력이 없습니다.'));else for(const e of d.events){const r=el('div','admin-fin-event');r.append(el('strong','',(adminFinEventLabels[e.action]||'테스트 처리')+' · '+money(e.amount)),el('span','muted',date(e.created_at)));if(e.note)r.append(el('p','',e.note));hist.append(r)}}
  try{const d=await getAdminFinance(row);if(!active())return;if(!validAdminFin(d,row))throw Error('Finance response mismatch');current=d;message('테스트 기록 · 실제 결제·환불·송금 없음');paint();onState(current,false)}catch(e){if(active()){message('결제 정보를 확인하지 못했습니다. 닫고 목록을 새로고침해 주세요.',true);onState(null,false)}}}
 
+/* Preview trade exceptions: no payments, actual parcels, notifications or account bans. */
+const exceptionDispatchLabels={unpaid:'결제 대기',payment_paused:'환불·결제 중지',counting:'발송 기한 진행',tracking_only:'접수 확인 필요',photo_wait:'QP 사진 확인 대기',due_review:'기한 초과 검토',late_acceptance:'지연 접수 확인',tracking_changed:'송장 변경 · 재확인 필요',accepted:'정시 접수 확인',intake_or_later:'QP 입고 이후',hold:'보류 · 사유 확인',warning:'테스트 경고 기록',exempt:'지연 면제'};
+const exceptionInspectionLabels={none:'검수 예외 없음',return_pending:'검수 불합격 · 반송 대기',return_sent:'테스트 반송 진행',return_complete:'반송 처리 완료',withdrawn:'불합격 철회'};
+const exceptionReasonLabels={non_genuine:'비정품·복제본 의심',grade_mismatch:'체결 등급 불일치',missing:'페이지·필수 구성품 누락',damage:'심한 침수·오염·훼손',other:'기타 검수 불가 사유'};
+const exceptionActionLabels={confirm_dispatch:'택배 접수 확인 기록',correct_dispatch:'접수 확인 정정',exempt_dispatch:'발송 지연 면제',reopen_dispatch:'면제 정정 · 다시 검토',record_warning:'발송 지연 확정 · 테스트 경고',reverse_warning:'테스트 경고 철회',reject_inspection:'검수 불합격 · 반송 대기',withdraw_rejection:'검수 불합격 철회',test_refund:'거래 취소 · 테스트 전액 환불',record_return:'가상 반송 송장 등록',complete_return:'가상 반송 배송 완료'};
+const exceptionRecommendation={none:'해당 없음',warning:'1회 · 거래 취소 및 경고',restrict_7_days:'2회 · 7일 판매 제한 예정',restrict_30_days:'3회 · 30일 판매 제한 예정',permanent_review:'상습 위반 · 영구 제한 검토'};
+const exceptionCarriers=['CJ대한통운','한진택배','롯데택배','우체국택배','로젠택배','CU편의점택배','GS편의점택배','기타'];
+let exceptionListSeq=0,exceptionDetailSeq=0,exceptionCurrent=null,exceptionPageIndex=0,exceptionTotalCount=0,exceptionBusy=false,holidayBusy=false,holidaySeq=0,holidayCurrentRows=[];
+const exceptionDemo=new Map(),holidayDemo=new Map();
+const publishedDemoHolidays=[["2027-01-01","신정"],["2027-02-06","설 연휴"],["2027-02-07","설날"],["2027-02-08","설 연휴"],["2027-02-09","설날 대체공휴일"],["2027-03-01","삼일절"],["2027-05-01","노동절"],["2027-05-03","노동절 대체공휴일"],["2027-05-05","어린이날"],["2027-05-13","부처님오신날"],["2027-06-06","현충일"],["2027-07-17","제헌절"],["2027-07-19","제헌절 대체공휴일"],["2027-08-15","광복절"],["2027-08-16","광복절 대체공휴일"],["2027-09-14","추석 연휴"],["2027-09-15","추석"],["2027-09-16","추석 연휴"],["2027-10-03","개천절"],["2027-10-04","개천절 대체공휴일"],["2027-10-09","한글날"],["2027-10-11","한글날 대체공휴일"],["2027-12-25","기독탄신일"],["2027-12-27","기독탄신일 대체공휴일"]];for(const [day,label] of publishedDemoHolidays)holidayDemo.set(day,{day,label,active:true,revision:0,published:true});
+function testExceptionRecommendation(n){return n===1?'warning':n===2?'restrict_7_days':n===3?'restrict_30_days':n>=4?'permanent_review':'none'}
+function exceptionDuration(value){const n=Math.max(0,Math.floor(Number(value)||0));return Math.floor(n/3600)+'시간 '+String(Math.floor(n%3600/60)).padStart(2,'0')+'분'}
+function exceptionChip(text,tone=''){return el('span','exception-chip '+tone,text)}
+function exceptionDispatchTone(status){return ['due_review','late_acceptance','tracking_changed','warning','hold'].includes(status)?'alert':['accepted','exempt'].includes(status)?'good':'dark'}
+function exceptionInspectionTone(status){return ['return_pending','return_sent'].includes(status)?'alert':['return_complete','withdrawn'].includes(status)?'good':'dark'}
+function exceptionError(error){if(error?.code==='40001')return '다른 곳에서 정보가 변경됐습니다. 닫고 다시 조회한 뒤 처리하세요.';if(error?.code==='42501')return '운영자 권한이 필요합니다.';return demo&&error?.message?error.message:error?.code==='22023'?'현재 처리 상태 또는 필수 확인 항목을 확인해 주세요. 새로고침으로 최신 상태를 확인하시기 바랍니다.':'요청 결과를 확인하지 못했습니다. 중복 처리하지 말고 먼저 새로고침해 주세요.'}
+function exceptionIsoKst(input){if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(input||''))return null;const dt=new Date(input+':00+09:00');return Number.isFinite(+dt)?dt.toISOString():null}
+function exceptionKstInput(d){if(!d)return '';const dt=new Date(d);return Number.isFinite(+dt)?new Date(+dt+9*3600000).toISOString().slice(0,16):''}
+function validateExceptionPayload(d,action,payload){
+ if(!d?.actions?.includes(action))throw Error('현재 처리할 수 없는 작업입니다.');
+ const note=String(payload.note||'').trim();if(!note||note.length>300||/[\u0000-\u001f\u007f]/.test(note)||payload.confirmed!==true)throw Error('300자 이내의 처리 사유와 테스트 확인이 필요합니다.');
+ const result={note,confirmed:true};
+ if(action==='confirm_dispatch'){
+  const dt=exceptionIsoKst(payload.accepted);if(!dt||!d.inbound?.tracking||Date.parse(dt)<Date.parse(d.paid_at)||Date.parse(dt)>Date.now())throw Error('확인된 가상 택배 접수 일시를 입력해 주세요. (결제 이후·현재 이전)');
+  Object.assign(result,{accepted_at:dt,carrier:d.inbound.carrier,tracking:d.inbound.tracking,shipping_revision:d.inbound.revision})
+ }
+ if(action==='record_warning'){if(payload.exceptions_checked!==true)throw Error('공휴일·QP 지연·실제 접수 여부를 검토해 주세요.');result.exceptions_checked=true}
+ if(action==='test_refund'){if(payload.refund_checked!==true)throw Error('가상 환불 대상 및 배송·회수 상태를 확인해 주세요.');result.refund_checked=true}
+ if(action==='reject_inspection'){
+  const {reason,payer,grade}=payload;if(!Object.hasOwn(exceptionReasonLabels,reason)||!['seller','qp'].includes(payer)||(grade&&!['S','A','B'].includes(grade))||(reason==='grade_mismatch'&&(!grade||grade===d.grade)))throw Error('검수 사유, 실제 등급(등급 불일치일 때 필수), 반송비 부담 주체를 확인해 주세요.');
+  Object.assign(result,{reason,payer,grade:grade||null})
+ }
+ if(action==='record_return'){const tracking=String(payload.tracking||'').trim();if(!exceptionCarriers.includes(payload.carrier)||!/^TEST-[A-Za-z0-9-]{3,35}$/.test(tracking))throw Error('택배사와 TEST-로 시작하는 가상 송장번호를 입력해 주세요.');Object.assign(result,{carrier:payload.carrier,tracking})}
+ return result;
+}
+// Example rows are in-memory scenarios only; never connected to the database.
+function initExceptionDemo(){
+ if(exceptionDemo.size)return;
+ const now=Date.now(),iso=n=>new Date(n).toISOString();
+ function seed(id,title,overrides={}){
+  const row={id,title,grade:'A',test_only:true,created_at:iso(now-120*3600000),paid_at:iso(now-96*3600000),as_of:iso(now),revision:0,workflow_revision:0,finance_revision:1,trade_status:'pending_photo',payment_status:'paid',hold_from_status:null,dispatch_status:'due_review',tracking_registered:false,inbound:{revision:0,carrier:null,tracking:null},clock:{elapsed_seconds:60*3600,remaining_seconds:0,review_excluded_seconds:0,photo_wait:false},projected_deadline:null,dispatch:{accepted_at:null,acceptance_tracking_matches:false,decision:'none',warning_ordinal:null,recommendation:'none',note:null},inspection_state:'none',inspection:{reason:null,grade:null,payer:null,note:null,return_carrier:null,return_tracking:null,return_sent_at:null,return_completed_at:null},events:[],sellerKey:id,...overrides};exceptionDemo.set(id,row);
+ }
+ seed('EX-DEMO-001','2027 수능 수학 N제 (발송 지연 예시)',{sellerKey:'demo-seller-a'});
+ seed('EX-DEMO-002','2027 국어 모의고사 (QP 사진 검토 예시)',{dispatch_status:'photo_wait',clock:{elapsed_seconds:12*3600,remaining_seconds:36*3600,review_excluded_seconds:24*3600,photo_wait:true}});
+ seed('EX-DEMO-003','2027 공무원 영어 교재 (송장 확인 예시)',{trade_status:'awaiting_intake',dispatch_status:'tracking_only',tracking_registered:true,inbound:{revision:1,carrier:'기타',tracking:'TEST-IN-0303'},clock:{elapsed_seconds:22*3600,remaining_seconds:26*3600,review_excluded_seconds:0,photo_wait:false},projected_deadline:iso(now+26*3600000),paid_at:iso(now-25*3600000)});
+ seed('EX-DEMO-004','2027 수능 국어 기출 (실물 검수 예시)',{trade_status:'inspecting',workflow_revision:4,dispatch_status:'intake_or_later',tracking_registered:true,inbound:{revision:1,carrier:'기타',tracking:'TEST-IN-0404'}});
+ seed('EX-DEMO-005','2026 정보처리기사 (반송 대기 예시)',{trade_status:'on_hold',hold_from_status:'inspecting',workflow_revision:5,finance_revision:2,revision:2,payment_status:'refunded',dispatch_status:'payment_paused',inspection_state:'return_pending',inspection:{reason:'damage',grade:'B',payer:'qp',note:'가상 훼손 및 서비스 귀책 반송비 부담 예시',return_carrier:null,return_tracking:null,return_sent_at:null,return_completed_at:null}});
+ seed('EX-DEMO-006','2027 행정법총론 (기존 테스트 경고 예시)',{trade_status:'on_hold',hold_from_status:'pending_photo',dispatch_status:'warning',revision:2,workflow_revision:1,finance_revision:2,payment_status:'refunded',sellerKey:'demo-seller-a',dispatch:{accepted_at:null,decision:'warning',warning_ordinal:1,recommendation:'warning',note:'가상 기존 발송 지연 기록',warning_at:iso(now-3600000)}});
+ seed('EX-DEMO-007','2027 변호사시험 사례집 (발송 기한 예시)',{dispatch_status:'counting',clock:{elapsed_seconds:5*3600,remaining_seconds:43*3600,review_excluded_seconds:0,photo_wait:false},projected_deadline:iso(now+43*3600000),paid_at:iso(now-5*3600000)});
+}
+function demoExceptionState(row){
+ const d=copy(row),activePre=['pending_photo','awaiting_intake'].includes(d.trade_status)||(d.trade_status==='on_hold'&&['pending_photo','awaiting_intake'].includes(d.hold_from_status)),reviewable=d.trade_status==='inspecting'||(d.trade_status==='on_hold'&&d.hold_from_status==='inspecting'),decision=d.dispatch.decision,ins=d.inspection_state,paid=d.payment_status==='paid';
+ const actions=[];
+ if(paid&&decision==='none'&&!d.dispatch.accepted_at&&d.tracking_registered&&(activePre||reviewable||d.trade_status==='received'))actions.push('confirm_dispatch');
+ if(paid&&decision!=='warning'&&d.dispatch.accepted_at)actions.push('correct_dispatch');
+ if(paid&&activePre&&decision==='none'&&!['return_pending','return_sent','return_complete'].includes(ins))actions.push('exempt_dispatch');
+ if(paid&&activePre&&decision==='exempt')actions.push('reopen_dispatch');
+ if(paid&&activePre&&decision==='none'&&d.trade_status!=='on_hold'&&['due_review','late_acceptance'].includes(d.dispatch_status))actions.push('record_warning');
+ if(decision==='warning')actions.push('reverse_warning');
+ if(paid&&reviewable&&['none','withdrawn'].includes(ins)&&decision!=='warning')actions.push('reject_inspection');
+ if(paid&&ins==='return_pending')actions.push('withdraw_rejection');
+ if(['paid','refund_requested'].includes(d.payment_status)&&d.trade_status==='on_hold'&&(decision==='warning'||ins==='return_pending'))actions.push('test_refund');
+ if(d.payment_status==='refunded'&&ins==='return_pending')actions.push('record_return');
+ if(d.payment_status==='refunded'&&ins==='return_sent')actions.push('complete_return');
+ const n=[...exceptionDemo.values()].filter(x=>x.sellerKey===row.sellerKey&&x.dispatch.decision==='warning').length;delete d.sellerKey;d.actions=actions;d.test_warning_count=n;d.current_recommendation=testExceptionRecommendation(n);return d;
+}
+function getDemoException(id){initExceptionDemo();const r=exceptionDemo.get(id);if(!r)throw Error('예시 거래 목록에서 거래를 선택해 주세요.');return demoExceptionState(r)}
+function demoExceptionMatches(d,filter){const dispatch=['counting','tracking_only','photo_wait','due_review','late_acceptance','tracking_changed','hold'].includes(d.dispatch_status);return filter==='all'||(filter==='dispatch'&&dispatch)||(filter==='due'&&['due_review','late_acceptance','tracking_changed'].includes(d.dispatch_status))||(filter==='inspection'&&d.actions.includes('reject_inspection'))||(filter==='return'&&['return_pending','return_sent'].includes(d.inspection_state))||(filter==='warning'&&d.dispatch_status==='warning')||(filter==='done'&&(['return_complete','withdrawn'].includes(d.inspection_state)||['accepted','exempt'].includes(d.dispatch_status)))}
+function demoExceptionQueue(filter,term,page){initExceptionDemo();const rows=[...exceptionDemo.values()].map(demoExceptionState).filter(x=>(x.title+' '+x.id).toLowerCase().includes(term.toLowerCase())),counts={};for(const f of ['all','dispatch','inspection','return','warning','done'])counts[f]=rows.filter(d=>demoExceptionMatches(d,f)).length;counts.review_due=rows.filter(d=>['due_review','late_acceptance','tracking_changed'].includes(d.dispatch_status)).length;const matches=rows.filter(d=>demoExceptionMatches(d,filter));return {counts,total:matches.length,rows:matches.slice(page*25,page*25+25)}}
+function demoExceptionAction(d,action,payload){
+ const row=exceptionDemo.get(d.id),current=demoExceptionState(row);if(d.revision!==current.revision||d.workflow_revision!==current.workflow_revision||d.finance_revision!==current.finance_revision||!current.actions.includes(action))throw Error('상태가 변경됐습니다. 다시 조회하세요.');
+ const now=new Date().toISOString(),hold=()=>{if(row.trade_status!=='on_hold'){row.hold_from_status=row.trade_status;row.trade_status='on_hold';row.workflow_revision++}};
+ if(action==='confirm_dispatch'){const elapsed=Math.max(0,Math.round((Date.parse(payload.accepted_at)-Date.parse(row.paid_at))/1000));row.dispatch.accepted_at=payload.accepted_at;row.dispatch.acceptance_tracking_matches=true;row.dispatch.note=payload.note;row.dispatch_status=elapsed>172800?'late_acceptance':'accepted';row.clock.elapsed_seconds=elapsed;row.clock.remaining_seconds=Math.max(0,172800-elapsed);row.projected_deadline=null}
+ if(action==='correct_dispatch'){row.dispatch.accepted_at=null;row.dispatch.acceptance_tracking_matches=false;row.dispatch.note=payload.note;row.dispatch_status=row.dispatch.decision==='exempt'?'exempt':row.clock.elapsed_seconds>172800?'due_review':'tracking_only'}
+ if(action==='exempt_dispatch'||action==='reverse_warning'){row.dispatch.decision='exempt';row.dispatch.warning_ordinal=null;row.dispatch.warning_at=null;row.dispatch.recommendation='none';row.dispatch.note=payload.note;row.dispatch_status='exempt'}
+ if(action==='reopen_dispatch'){row.dispatch.decision='none';row.dispatch.note=payload.note;row.dispatch_status=row.trade_status==='on_hold'?'hold':row.clock.elapsed_seconds>172800?'due_review':'counting'}
+ if(action==='record_warning'){hold();row.dispatch.decision='warning';row.dispatch.warning_ordinal=current.test_warning_count+1;row.dispatch.recommendation=testExceptionRecommendation(row.dispatch.warning_ordinal);row.dispatch.warning_at=now;row.dispatch.note=payload.note;row.dispatch_status='warning'}
+ if(action==='reject_inspection'){hold();row.inspection_state='return_pending';Object.assign(row.inspection,{reason:payload.reason,grade:payload.grade,payer:payload.payer,note:payload.note})}
+ if(action==='withdraw_rejection'){row.inspection_state='withdrawn';row.inspection.note=payload.note}
+ if(action==='test_refund'){row.payment_status='refunded';row.finance_revision++;if(row.dispatch.decision==='none')row.dispatch_status='payment_paused'}
+ if(action==='record_return'){row.inspection_state='return_sent';Object.assign(row.inspection,{return_carrier:payload.carrier,return_tracking:payload.tracking,return_sent_at:now})}
+ if(action==='complete_return'){row.inspection_state='return_complete';row.inspection.return_completed_at=now}
+ row.revision++;row.events.unshift({revision:row.revision,action,note:payload.note,created_at:now});return demoExceptionState(row);
+}
+async function apiExceptionQueue(filter,term,page){return demo?demoExceptionQueue(filter,term,page):rpc('qp_operator_preview_exception_queue',{p_filter:filter,p_search:term,p_page:page})}
+async function apiExceptionDetail(id){return demo?getDemoException(id):rpc('qp_operator_preview_exception_detail',{p_trade_id:id})}
+async function apiExceptionAction(d,action,payload){return demo?demoExceptionAction(d,action,payload):rpc('qp_operator_preview_exception_action',{p_trade_id:d.id,p_expected_revision:d.revision,p_expected_workflow:d.workflow_revision,p_expected_finance:d.finance_revision,p_action:action,p_payload:payload})}
+function validExceptionDetail(d,id){return !!d&&d.id===id&&d.test_only===true&&Number.isInteger(d.revision)&&Number.isInteger(d.workflow_revision)&&Number.isInteger(d.finance_revision)&&Object.hasOwn(exceptionDispatchLabels,d.dispatch_status)&&Object.hasOwn(exceptionInspectionLabels,d.inspection_state)&&d.clock&&d.dispatch&&d.inspection&&Array.isArray(d.actions)&&d.actions.every(a=>Object.hasOwn(exceptionActionLabels,a))&&Array.isArray(d.events)}
+function paintExceptionQueue(data){
+ const defs=[['dispatch','발송 검토','dispatch'],['review_due','지연 확인 필요','due'],['return','반송 대기·진행','return'],['warning','경고 기록','warning']];
+ $('exceptionMetrics').replaceChildren(...defs.map(([k,label,filter])=>{const b=el('button',k==='review_due'?'warn':'');b.type='button';b.setAttribute('aria-pressed',String($('exceptionFilter').value===filter));b.append(el('span','',label),el('strong','',String(Number(data.counts?.[k]||0))));b.onclick=()=>{$('exceptionFilter').value=$('exceptionFilter').value===filter?'all':filter;exceptionPageIndex=0;loadExceptions()};return b}));
+ exceptionTotalCount=Number(data.total)||0;const totalPages=Math.max(1,Math.ceil(exceptionTotalCount/25));$('exceptionTotal').textContent=exceptionTotalCount.toLocaleString('ko-KR')+'건';$('exceptionPage').textContent=(exceptionPageIndex+1)+' / '+totalPages;$('exceptionPrev').disabled=exceptionPageIndex===0;$('exceptionNext').disabled=exceptionPageIndex+1>=totalPages;
+ const root=$('exceptionRows');root.replaceChildren();
+ if(!data.rows.length){root.append(el('p','exception-empty','조건에 맞는 테스트 거래가 없습니다. 거래가 체결·결제되면 발송 검토 목록에 표시됩니다.'));return}
+ for(const d of data.rows){
+  const item=el('article','exception-row'),main=el('div','exception-main');main.append(el('div','exception-name',d.title||'등록 교재'),el('p','minor',d.grade+'등급 · '+d.id));
+  const dispatch=el('div','exception-col');dispatch.append(el('small','','발송 상태'),exceptionChip(exceptionDispatchLabels[d.dispatch_status]||'확인 필요',exceptionDispatchTone(d.dispatch_status)));if(['counting','tracking_only','photo_wait'].includes(d.dispatch_status))dispatch.append(el('p','','남은 '+exceptionDuration(d.clock?.remaining_seconds)));
+  const inspection=el('div','exception-col');inspection.append(el('small','','검수·반송'),exceptionChip(exceptionInspectionLabels[d.inspection_state]||'상태 확인',exceptionInspectionTone(d.inspection_state)));
+  const fin=el('div','exception-col');fin.append(el('small','','결제 상태'),el('p','',adminFinanceLabels[d.payment_status]||'확인 필요'));
+  const btn=el('button','outline','상세 처리');btn.type='button';btn.onclick=()=>openException(d.id);item.append(main,dispatch,inspection,fin,btn);root.append(item);
+ }
+}
+async function loadExceptions(){
+ if(!authorized||activeView!=='exceptions')return;const seq=++exceptionListSeq;$('exceptionListError').hidden=true;$('refreshExceptions').disabled=true;$('exceptionPrev').disabled=$('exceptionNext').disabled=true;$('exceptionRows').replaceChildren(el('p','exception-empty','처리 목록을 조회 중입니다.'));
+ try{const d=await apiExceptionQueue($('exceptionFilter').value,$('exceptionSearch').value.trim(),exceptionPageIndex);if(seq!==exceptionListSeq||!authorized||activeView!=='exceptions')return;if(!Array.isArray(d?.rows)||!d.rows.every(x=>x?.test_only===true))throw Error('목록 응답 확인이 필요합니다.');paintExceptionQueue(d)}
+ catch(e){if(seq===exceptionListSeq&&authorized){$('exceptionRows').replaceChildren(el('p','exception-empty','처리 목록 조회에 실패했습니다.'));$('exceptionListError').textContent=exceptionError(e);$('exceptionListError').hidden=false}}
+ finally{if(seq===exceptionListSeq)$('refreshExceptions').disabled=false}
+}
+function exceptionSummary(items){const grid=el('div','exception-dialog-summary');for(const [k,v] of items)grid.append(summary(k,v||'—'));return grid}
+function exInput(label,kind='text',wide=false){const w=el('label','field'+(wide?' wide':''),label),input=el('input');input.type=kind;w.append(input);return {w,input}}
+function exSelect(label,values,wide=false){const w=el('label','field'+(wide?' wide':''),label),input=el('select');for(const [value,text] of values){const o=el('option','',text);o.value=value;input.append(o)}w.append(input);return {w,input}}
+function exCheck(text){const label=el('label','exception-form-check'),input=el('input');input.type='checkbox';label.append(input,el('span','',text));return {label,input}}
+function renderExceptionDetail(d){
+ const root=$('exceptionDetail');root.replaceChildren();root.append(el('h3','',d.title||'등록 교재'),el('p','muted','체결 '+d.grade+'등급 · 모든 처리는 테스트 기록입니다.'));
+ root.append(exceptionSummary([['거래 상태',labels[d.trade_status]||d.trade_status],['결제 상태',adminFinanceLabels[d.payment_status]||d.payment_status]]));
+ const dispatch=el('section','exception-detail-card');dispatch.append(el('h3','','발송 기한 및 접수'),exceptionChip(exceptionDispatchLabels[d.dispatch_status],exceptionDispatchTone(d.dispatch_status)));
+ const clock=el('div','exception-clock'),clockTitle=d.dispatch_status==='photo_wait'?'QP 확인 대기 · 시계 정지':d.dispatch_status==='due_review'?'48시간 초과 · 관리자 확인 필요':d.dispatch_status==='late_acceptance'?'기한 이후 접수 · 관리자 확인 필요':d.dispatch_status==='tracking_changed'?'송장 변경 · 접수 재확인':d.dispatch_status==='accepted'?'기한 내 접수 확인':d.dispatch_status==='warning'?'테스트 경고 확정':d.dispatch_status==='exempt'?'지연 면제':d.dispatch_status==='hold'?'거래 보류 · 수동 확인':['unpaid','payment_paused','intake_or_later'].includes(d.dispatch_status)?'현재 발송 기한 판정 대상 아님':'남은 '+exceptionDuration(d.clock.remaining_seconds);
+ clock.append(el('strong','',clockTitle),el('p','','유효 경과 '+exceptionDuration(d.clock.elapsed_seconds)+' · QP 사진 검토 제외 '+exceptionDuration(d.clock.review_excluded_seconds)));dispatch.append(clock,exceptionSummary([['결제 확인',date(d.paid_at)],['추정 발송 기한',d.projected_deadline?date(d.projected_deadline):'—'],['입고 송장',d.inbound?.tracking?d.inbound.carrier+' · '+d.inbound.tracking:'미등록'],['실제 접수 확인 (가상)',date(d.dispatch.accepted_at)]]));
+ dispatch.append(el('p','','주말·공식 등록 공휴일·QP 사진 검토 시간을 제외합니다. 등록되지 않은 휴일, QP 보류 등 판매자 귀책이 아닌 지연은 확인 후 면제하세요. 송장 등록만으로는 접수가 인정되지 않습니다.'));
+ if(d.dispatch.note)dispatch.append(el('p','','최근 발송 처리 사유: '+d.dispatch.note));
+ dispatch.append(exceptionSummary([['판매자 테스트 경고 누적',String(d.test_warning_count||0)+'회'],['현재 기준 추천 조치',exceptionRecommendation[d.current_recommendation]||'해당 없음']]));
+ if(d.dispatch.warning_ordinal)dispatch.append(el('p','','기록 당시 '+d.dispatch.warning_ordinal+'회 · '+(exceptionRecommendation[d.dispatch.recommendation]||'확인 필요')+' (실제 제한 미적용)'));
+ root.append(dispatch);
+ const inspection=el('section','exception-detail-card');inspection.append(el('h3','','검수 불합격 및 반송'),exceptionChip(exceptionInspectionLabels[d.inspection_state],exceptionInspectionTone(d.inspection_state)));
+ if(d.inspection_state!=='none'){inspection.append(exceptionSummary([['검수 사유',exceptionReasonLabels[d.inspection.reason]||'미정'],['실제 등급',d.inspection.grade?d.inspection.grade+'등급':'판정 불가'],['반송비 부담',d.inspection.payer==='seller'?'판매자':d.inspection.payer==='qp'?'QP BOOKS':'미정'],['가상 반송 송장',d.inspection.return_tracking?d.inspection.return_carrier+' · '+d.inspection.return_tracking:'미등록']]));
+ if(d.inspection.note)inspection.append(el('p','','검수 기록: '+d.inspection.note));
+ if(d.inspection.return_sent_at)inspection.append(el('p','','반송 기록: '+date(d.inspection.return_sent_at)));if(d.inspection.return_completed_at)inspection.append(el('p','','반송 완료: '+date(d.inspection.return_completed_at)))}
+ else inspection.append(el('p','','실물 검수에서 불합격 사유를 기록하면 출고 진행을 보류합니다.'));
+ root.append(inspection);
+ if(d.actions.length){
+  const section=el('section','exception-detail-card');section.append(el('h3','','테스트 처리 기록'));const form=el('form','exception-action-form');
+  const action=exSelect('처리 작업',d.actions.map(v=>[v,exceptionActionLabels[v]]));form.append(action.w);const extra=el('div','exception-action-extra');form.append(extra);
+  const noteLabel=el('label','field','처리 사유 · 300자 이내 (개인정보 입력 금지)'),note=el('textarea');note.maxLength=300;note.required=true;note.placeholder='가상 확인 근거 및 처리 사유를 입력해 주세요.';noteLabel.append(note);form.append(noteLabel);
+  const confirmCheck=exCheck('테스트 기록임과 선택한 처리 내용을 확인했습니다. 실제 결제·발송·판매 제한은 발생하지 않습니다.');form.append(confirmCheck.label);const message=el('p','muted');message.setAttribute('role','status');const submit=el('button','primary','테스트 기록 저장');submit.type='submit';form.append(message,submit);
+  let fields={},extraCheck=null;
+  const paint=()=>{extra.replaceChildren();extraCheck=null;fields={};confirmCheck.input.checked=false;note.value='';message.textContent='';const a=action.input.value;
+    if(a==='confirm_dispatch'){const x=exInput('실제 택배 접수 시간 (한국시간 · 가상)','datetime-local',true);x.input.required=true;if(demo)x.input.value=exceptionKstInput(new Date(Date.parse(d.paid_at)+3600000));extra.append(x.w);fields.accepted=x.input;extra.append(el('p','exception-policy-note wide','등록된 가상 운송장과 접수 근거를 확인한 시간을 기록하세요. 송장 생성 시간으로 대체하지 마세요.'))}
+    if(a==='record_warning'){extraCheck=exCheck('송장만 등록된 것이 아닌 실제 접수 여부, 공휴일·QP 대기·면책 사유를 검토했습니다.');extra.append(extraCheck.label);extraCheck.label.classList.add('wide')}
+    if(a==='test_refund'){extraCheck=exCheck('가상 교재 발송·회수 상태와 전액 환불 대상을 확인했습니다. 실제 돈은 움직이지 않습니다.');extra.append(extraCheck.label);extraCheck.label.classList.add('wide')}
+    if(a==='reject_inspection'){const reason=exSelect('불합격 사유',[['','선택'],...Object.entries(exceptionReasonLabels)],true),grade=exSelect('실제 등급',[['','판정 불가 / 미정'],['S','S등급'],['A','A등급'],['B','B등급']]),payer=exSelect('반송비 부담',[['','선택'],['seller','판매자 귀책 · 판매자 부담'],['qp','QP 귀책 · QP 부담']]);reason.input.required=payer.input.required=true;extra.append(reason.w,grade.w,payer.w);fields={reason:reason.input,grade:grade.input,payer:payer.input}}
+    if(a==='record_return'){const carrier=exSelect('가상 택배사',[['','선택'],...exceptionCarriers.map(x=>[x,x])]),tracking=exInput('가상 송장번호 (TEST-로 시작)');carrier.input.required=tracking.input.required=true;tracking.input.maxLength=40;tracking.input.placeholder='TEST-RETURN-123';if(demo){carrier.input.value='기타';tracking.input.value='TEST-RETURN-123'}extra.append(carrier.w,tracking.w);fields={carrier:carrier.input,tracking:tracking.input}}
+    if(a==='withdraw_rejection'||a==='reverse_warning'||a==='reopen_dispatch')extra.append(el('p','exception-policy-note wide','정정 사유가 감사 기록에 남습니다. 보류 해제와 재진행은 거래·검수 관리에서 별도 확인합니다.'));
+    if(a==='complete_return')extra.append(el('p','exception-policy-note wide','가상 반송 배송 완료를 확인한 후 종료 처리하세요.'));
+    submit.textContent=exceptionActionLabels[a]+' 저장';
+  };
+  action.input.onchange=paint;paint();
+  form.onsubmit=async e=>{
+   e.preventDefault();if(exceptionBusy||!authorized||exceptionCurrent?.id!==d.id||exceptionCurrent.revision!==d.revision)return;
+   const a=action.input.value,raw={note:note.value,confirmed:confirmCheck.input.checked};for(const [k,v] of Object.entries(fields))raw[k]=v.value;if(a==='record_warning')raw.exceptions_checked=extraCheck?.input.checked;if(a==='test_refund')raw.refund_checked=extraCheck?.input.checked;
+   let payload;try{payload=validateExceptionPayload(d,a,raw)}catch(err){message.className='error';message.textContent=err.message;return}
+   if(!confirm(exceptionActionLabels[a]+'을 테스트 기록으로 저장할까요? 실제 돈, 택배, 회원 권한은 변경하지 않습니다.'))return;
+   exceptionBusy=true;const seq=exceptionDetailSeq;message.className='muted';message.textContent='저장 중…';submit.disabled=true;$('exceptionClose').disabled=true;for(const x of form.querySelectorAll('input,select,textarea'))x.disabled=true;
+   try{const result=await apiExceptionAction(d,a,payload);if(seq!==exceptionDetailSeq||!authorized)return;if(!validExceptionDetail(result,d.id))throw Error('저장 결과 확인 필요');exceptionCurrent=result;renderExceptionDetail(result);await loadExceptions()}
+   catch(err){if(seq===exceptionDetailSeq&&authorized){message.className='error';message.textContent=exceptionError(err);for(const x of form.querySelectorAll('input,select,textarea'))x.disabled=false;submit.disabled=false}}
+   finally{exceptionBusy=false;$('exceptionClose').disabled=false}
+  };section.append(form);root.append(section)
+ }else root.append(el('p','notice','현재 가능한 예외 처리 작업이 없습니다. 진행 상태와 기록을 확인해 주세요.'));
+ const audit=el('section','exception-detail-card');audit.append(el('h3','','처리 기록'));const hist=el('div','exception-events');if(!d.events.length)hist.append(el('p','muted','아직 처리 기록이 없습니다.'));else for(const e of d.events){const box=el('div','exception-event'),h=el('header');h.append(el('strong','',exceptionActionLabels[e.action]||'테스트 처리'),el('time','',date(e.created_at)));box.append(h,el('p','',e.note));hist.append(box)}audit.append(hist);root.append(audit);
+}
+async function openException(id){
+ if(!authorized||exceptionBusy)return;const seq=++exceptionDetailSeq;exceptionCurrent=null;$('exceptionId').textContent=id;$('exceptionDetail').replaceChildren(el('p','muted','예외 정보를 조회 중입니다.'));if(!$('exceptionDialog').open)$('exceptionDialog').showModal();
+ try{const d=await apiExceptionDetail(id);if(seq!==exceptionDetailSeq||!authorized)return;if(!validExceptionDetail(d,id))throw Error('응답 확인 실패');exceptionCurrent=d;renderExceptionDetail(d)}
+ catch(err){if(seq===exceptionDetailSeq&&authorized)$('exceptionDetail').replaceChildren(el('p','error',exceptionError(err)))}
+}
+function clearExceptionGate(){++exceptionListSeq;++exceptionDetailSeq;++holidaySeq;exceptionCurrent=null;$('exceptionRows').replaceChildren();$('exceptionMetrics').replaceChildren();$('exceptionDetail').replaceChildren();$('holidayRows').replaceChildren();holidayCurrentRows=[];if($('exceptionDialog').open)$('exceptionDialog').close()}
+async function apiHolidays(year){return demo?[...holidayDemo.values()].filter(x=>x.day.startsWith(String(year))).sort((a,b)=>a.day.localeCompare(b.day)):rpc('qp_operator_preview_holidays',{p_year:year})}
+async function apiHolidaySet(day,label,active,revision){
+ if(!demo)return rpc('qp_operator_preview_set_holiday',{p_day:day,p_label:label,p_active:active,p_expected_revision:revision});
+ const old=holidayDemo.get(day);if((old?.revision||0)!==revision)throw Error('달력이 변경되었습니다. 다시 조회하세요.');const r={day,label,active,revision:revision+1,published:!!old?.published};holidayDemo.set(day,r);return r;
+}
+async function saveHoliday(day,label,active,revision){
+ if(!authorized||holidayBusy)return;const seq=holidaySeq;if(!/^\d{4}-\d\d-\d\d$/.test(day)||!label||label.length>80||/[\u0000-\u001f\u007f]/.test(label)||!day.startsWith(String($('holidayYear').value))){$('holidayMessage').textContent='조회 연도와 날짜, 공휴일 명칭을 확인하세요.';return}
+ if(!confirm((active?'제외일 등록·수정':'제외일 해제')+' · '+day+' '+label+'\n테스트 발송 기한 계산에만 적용할까요?'))return;
+ holidayBusy=true;$('holidaySave').disabled=$('holidayRefresh').disabled=true;$('holidayMessage').textContent='저장 중…';
+ try{await apiHolidaySet(day,label,active,revision);if(seq!==holidaySeq||!authorized)return;await loadHolidays();await loadExceptions()}
+ catch(e){if(seq===holidaySeq&&authorized)$('holidayMessage').textContent=exceptionError(e)}
+ finally{holidayBusy=false;$('holidaySave').disabled=$('holidayRefresh').disabled=false}
+}
+async function loadHolidays(){
+ if(!authorized||activeView!=='exceptions')return;const year=Number($('holidayYear').value);if(!Number.isInteger(year)||year<2020||year>2100){$('holidayMessage').textContent='2020~2100년을 입력하세요.';return}
+ const seq=++holidaySeq;$('holidayMessage').textContent='달력 조회 중…';const root=$('holidayRows');root.replaceChildren();holidayCurrentRows=[];
+ try{const rows=await apiHolidays(year);if(seq!==holidaySeq||!authorized)return;if(!Array.isArray(rows))throw Error('달력 조회 실패');holidayCurrentRows=rows;$('holidayMessage').textContent=rows.length?('등록 '+rows.filter(r=>r.active).length+'일 · 비활성 '+rows.filter(r=>!r.active).length+'일'):'등록된 공휴일이 없습니다. 주말만 자동 제외됩니다.';
+ for(const r of rows){const item=el('div','holiday-item');item.append(el('strong','',r.day),el('p','',r.label+(r.published?' · 공식 달력':'')+(r.active?'':' (비활성)')));const b=el('button','outline',r.active?'제외 해제':'제외 재등록');b.type='button';b.onclick=()=>saveHoliday(r.day,r.label,!r.active,r.revision);item.append(b);root.append(item)}
+ }catch(e){if(seq===holidaySeq&&authorized)$('holidayMessage').textContent=exceptionError(e)}
+}
+function activateExceptionView(){exceptionPageIndex=0;return loadExceptions()}
+function bindExceptionControls(){
+ $('refreshExceptions').onclick=()=>loadExceptions();$('exceptionFilterForm').onsubmit=e=>{e.preventDefault();exceptionPageIndex=0;loadExceptions()};$('exceptionFilter').onchange=()=>{exceptionPageIndex=0;loadExceptions()};$('exceptionReset').onclick=()=>{$('exceptionFilter').value='all';$('exceptionSearch').value='';exceptionPageIndex=0;loadExceptions()};$('exceptionPrev').onclick=()=>{if(exceptionPageIndex>0){exceptionPageIndex--;loadExceptions()}};$('exceptionNext').onclick=()=>{if((exceptionPageIndex+1)*25<exceptionTotalCount){exceptionPageIndex++;loadExceptions()}};
+ $('exceptionClose').onclick=()=>{if(!exceptionBusy)$('exceptionDialog').close()};$('exceptionDialog').addEventListener('cancel',e=>{if(exceptionBusy)e.preventDefault()});$('exceptionDialog').addEventListener('close',()=>{++exceptionDetailSeq;exceptionCurrent=null;$('exceptionDetail').replaceChildren()});
+ const y=Number(new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',year:'numeric'}).format(new Date()));$('holidayYear').value=String(y);$('holidayRefresh').onclick=()=>loadHolidays();$('exceptionCalendar').addEventListener('toggle',()=>{if($('exceptionCalendar').open&&authorized)loadHolidays()});
+ $('holidayForm').onsubmit=e=>{e.preventDefault();const day=$('holidayDay').value,label=$('holidayName').value.trim(),old=holidayCurrentRows.find(x=>x.day===day);if(day&&label)saveHoliday(day,label,true,old?.revision||0)};
+}
+
+bindExceptionControls();
 init();
 </script>
 </body>

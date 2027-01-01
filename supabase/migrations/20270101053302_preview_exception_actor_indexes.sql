@@ -1,0 +1,3 @@
+create index preview_dispatch_holidays_actor_idx on qp_private.preview_dispatch_holidays(actor_id);
+create index preview_dispatch_holiday_events_actor_idx on qp_private.preview_dispatch_holiday_events(actor_id);
+create index preview_trade_exception_events_actor_idx on qp_private.preview_trade_exception_events(actor_id);
