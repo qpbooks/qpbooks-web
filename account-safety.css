@@ -1,0 +1,31 @@
+/* QP account security: white, restrained green, clear state labels. */
+#qpAuthModal .modal-box{max-height:calc(100dvh - 28px);overflow:auto}
+#qpAuthModal [hidden],.qp-account-status [hidden]{display:none!important}
+.qp-auth-switch{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #d6ddd8;gap:0;margin:2px 0}
+.qp-auth-switch button{padding:12px 8px;border-bottom:2px solid transparent;color:#526158;font-weight:650;font-size:14px;border-radius:0}
+.qp-auth-switch button[aria-pressed="true"]{border-color:#009f42;color:#007c32;font-weight:750}
+.qp-auth-field{display:grid;gap:5px;min-width:0}
+.qp-auth-field label{font-size:12px;font-weight:700;color:#34463a}
+.qp-auth-field input{min-width:0}
+.qp-password-row{display:flex;align-items:center;position:relative}
+.qp-password-row input{padding-right:70px}
+.qp-password-row button{position:absolute;right:7px;font-size:12px;font-weight:650;color:#486153;background:white;padding:8px}
+.qp-auth-hint,.qp-auth-beta{font-size:12px;line-height:1.55;color:#59675f;margin:0}
+.qp-auth-beta{padding:10px 11px;background:#f5f8f5;border-left:3px solid #009d41}
+#qpAuthSubmit{width:100%;border-radius:3px;margin:0}
+.qp-account-status{margin-top:16px}
+.qp-account-status h2{margin:0 0 8px}
+.qp-account-status>p{font-size:13px;color:#526158;line-height:1.65;margin:0 0 14px}
+.qp-account-rows{display:grid;border-top:1px solid #e0e6e1;margin:0}
+.qp-account-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #e0e6e1}
+.qp-account-row dt{font-weight:700;font-size:14px}
+.qp-account-row dd{font-size:12px;font-weight:650;margin:0;color:#69756d;text-align:right}
+.qp-account-row dd[data-ok="true"]{color:#008032}
+.qp-account-example{border:1px solid #d8e1da;background:#f8faf8;padding:14px;margin-top:14px}
+.qp-account-example h3{font-size:14px;margin:0 0 8px}
+.qp-account-example p{font-size:13px;color:#536158;line-height:1.6;margin:8px 0 0}
+.qp-age-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.qp-age-options button{border:1px solid #ccd8ce;background:white;font-size:12px;font-weight:650;min-height:42px;padding:8px 4px;border-radius:3px;color:#45564a}
+.qp-age-options button[aria-pressed="true"]{border-color:#008b37;background:#e9f6ed;color:#006f2b}
+.qp-account-plainlink{display:inline-block;margin-top:14px;color:#007f32;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.qp-account-row{gap:10px}.qp-age-options button{font-size:11px}}

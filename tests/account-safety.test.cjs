@@ -1,0 +1,34 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const code=fs.readFileSync(path.join(__dirname,'..','account-safety.js'),'utf8'),html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const win={};vm.runInNewContext(code,{window:win,TextEncoder});
+const Q=win.QPAccountSafety;
+assert.match(Q.signupError('123456','123456','test'),/12자/);
+assert.match(Q.signupError('가'.repeat(25),'가'.repeat(25),'test'),/72바이트/);
+assert.match(Q.signupError('long-password-01','long-password-02','test'),/일치/);
+assert.match(Q.signupError('long-password-01','long-password-01','x'),/닉네임/);
+assert.equal(Q.signupError('long-password-01','long-password-01','test'),'');
+assert.equal(Q.authError({code:'user_already_exists'},'signup'),Q.signupAccepted);
+assert.match(Q.authError({code:'invalid_credentials',message:'internal exception'},'login'),/이메일 또는 비밀번호/);
+assert.doesNotMatch(Q.authError({message:'internal exception response'},'login'),/internal/);
+assert.match(Q.authError({status:429},'signup'),/요청이 너무 많습니다/);
+assert.equal(Q.accountState({user:{email_confirmed_at:'date'},needsProfile:true}).emailOk,true);
+assert.equal(Q.accountState({user:{email_confirmed_at:null},needsProfile:false}).emailOk,false);
+assert.equal(Q.accountState(null).profileOk,false);
+assert.match(Q.ageExample('child').text,/법정대리인/);assert.equal(Q.ageExample('__proto__'),null);
+assert.match(html,/판매자 본인확인<\/dt><dd>인증사 미연동/);assert.match(html,/실제 판매<\/dt><dd>정식 출시 전 이용 불가/);
+assert.match(html,/qpAccountExamples.*hidden/);assert.match(html,/if\(!preview\)return;\s*const item=window.QPAccountSafety.ageExample/);
+class E{constructor(){this.value='';this.type='password';this.dataset={};this.attrs={};this.hidden=false;this.disabled=false;this.required=false;this.textContent='';this.classList={add(){},remove(){},contains(){return true}}}setAttribute(k,v){this.attrs[k]=v}removeAttribute(k){delete this.attrs[k]}querySelectorAll(){return []}reportValidity(){return true}}
+const ids={},get=id=>ids[id]??=new E();
+let signups=0,logins=0,resolve;
+const context=vm.createContext({window:{QPAccountSafety:Q,qpSupabase:{},qpSignUp:async()=>{signups++;await new Promise(r=>resolve=r)},qpSignIn:async()=>{logins++},qpSignOut:async()=>{}},$:get,preview:false,member:null,document:{body:{style:{}}},renderMypage:async()=>{},showToast(){},navigate(){},setTimeout(){}});
+const section=html.slice(html.indexOf('function paintAccountState(info)'),html.indexOf("document.addEventListener('keydown'",html.indexOf('function paintAccountState(info)')));
+vm.runInContext(section,context);
+(async()=>{
+ vm.runInContext("setAuthMode('signup')",context);assert.equal(get('qpConfirmField').hidden,false);assert.equal(get('qpPassword').attrs.minlength,'12');assert.equal(get('qpPassword').autocomplete,'new-password');
+ get('qpPassword').value='short';get('qpConfirmPassword').value='short';get('qpNickname').value='test';await vm.runInContext('authAction()',context);assert.equal(signups,0);assert.match(get('qpAuthMsg').textContent,/12자/);
+ get('qpPassword').value='long-password-01';get('qpConfirmPassword').value='long-password-01';const pending=vm.runInContext('authAction()',context);await vm.runInContext('authAction()',context);assert.equal(signups,1);assert.equal(get('qpAuthSubmit').disabled,true);resolve();await pending;assert.equal(get('qpPassword').value,'');assert.equal(get('qpConfirmPassword').value,'');assert.equal(get('qpAuthSubmit').disabled,false);
+ vm.runInContext("setAuthMode('login')",context);assert.equal(get('qpConfirmField').hidden,true);assert.equal(get('qpConfirmPassword').disabled,true);assert.equal(get('qpPassword').attrs.minlength,undefined);
+ get('qpPassword').value='legacy';await vm.runInContext('authAction()',context);assert.equal(logins,1);assert.equal(get('qpPassword').value,'');
+ context.preview=true;await vm.runInContext('authAction()',context);assert.equal(logins,1);assert.match(get('qpAuthMsg').textContent,/미리보기/);
+ console.log('PASS: signup validation, generic errors, duplicate submit lock, legacy login, secret clearing, preview isolation and truthful identity status');
+})().catch(e=>{console.error(e);process.exitCode=1});
