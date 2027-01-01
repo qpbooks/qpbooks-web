@@ -1,0 +1,4743 @@
+{
+  "verified_as_of": "2027-01-01",
+  "scope": "Published physical exam books only; 2026 and 2027 editions; titles with colliding names differentiated by publisher; ISBN13 checksum checked; sources retained; no inventory, prices, or cover images created.",
+  "books": [
+    {
+      "title": "2027 재정학 기출문제",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "세경북스",
+      "instructor": "정병열",
+      "aliases": [
+        "9791159735110",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "기출"
+      ],
+      "isbn": "9791159735110",
+      "published_on": "2026-06-05",
+      "source_url": "https://m.yes24.com/goods/detail/190214364"
+    },
+    {
+      "title": "2027 세무사 1차 재무회계 기출문제 연도별(2017-2026)",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "세경북스",
+      "instructor": "최재형",
+      "aliases": [
+        "9791159735257",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "기출"
+      ],
+      "isbn": "9791159735257",
+      "published_on": "2026-08-10",
+      "source_url": "https://m.yes24.com/goods/detail/194523230"
+    },
+    {
+      "title": "2026 세무사 1차시험 세법 기출문제집",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "가치산책컴퍼니",
+      "instructor": "김문철",
+      "aliases": [
+        "9791193961520",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "세법",
+        "기출"
+      ],
+      "isbn": "9791193961520",
+      "published_on": "2026-03-10",
+      "source_url": "https://m.yes24.com/goods/detail/181001543"
+    },
+    {
+      "title": "2027 시대에듀 세무사 1차 객관식 세법학개론",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대세무회계연구회",
+      "aliases": [
+        "9791143421166",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "세법",
+        "시대에듀"
+      ],
+      "isbn": "9791143421166",
+      "published_on": "2026-11-05",
+      "source_url": "https://www.yes24.com/product/goods/197316952"
+    },
+    {
+      "title": "2027 국세기본법 연도별 기출문제",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "세경북스",
+      "instructor": "정인국",
+      "aliases": [
+        "9791159735417",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "기출"
+      ],
+      "isbn": "9791159735417",
+      "published_on": "2026-12-10",
+      "source_url": "https://m.yes24.com/goods/detail/203149606"
+    },
+    {
+      "title": "2027 박문각 공인노무사 2차 유정수 율(律)노동법 기본서",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "유정수",
+      "aliases": [
+        "9791176495042",
+        "공인노무사",
+        "노무사",
+        "노동법",
+        "박문각"
+      ],
+      "isbn": "9791176495042",
+      "published_on": "2026-11-25",
+      "source_url": "https://m.yes24.com/goods/detail/199518221"
+    },
+    {
+      "title": "2027 한권으로 끝내는 사회보험법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "이패스코리아",
+      "instructor": "이주영",
+      "aliases": [
+        "9791172095277",
+        "공인노무사",
+        "노무사"
+      ],
+      "isbn": "9791172095277",
+      "published_on": "2026-07-28",
+      "source_url": "https://www.yes24.com/product/goods/194609017?ReviewYn=Y"
+    },
+    {
+      "title": "2027 시대에듀 공인노무사 2차 노동법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대에듀 교수진",
+      "aliases": [
+        "9791143425478",
+        "공인노무사",
+        "노무사",
+        "노동법",
+        "시대에듀"
+      ],
+      "isbn": "9791143425478",
+      "published_on": "2026-12-30",
+      "source_url": "https://m.yes24.com/goods/detail/203201242"
+    },
+    {
+      "title": "2027 박문각 공인노무사 1차 류호진 예나노동법 기본서",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "류호진",
+      "aliases": [
+        "9791176495011",
+        "공인노무사",
+        "노무사",
+        "노동법",
+        "박문각"
+      ],
+      "isbn": "9791176495011",
+      "published_on": "2026-11-25",
+      "source_url": "https://m.yes24.com/goods/detail/199107391"
+    },
+    {
+      "title": "2027 공인노무사 핵심정리 민법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "새흐름",
+      "instructor": "황보수정",
+      "aliases": [
+        "9791162938935",
+        "공인노무사",
+        "노무사",
+        "민법"
+      ],
+      "isbn": "9791162938935",
+      "published_on": "2026-10-30",
+      "source_url": "https://m.yes24.com/goods/detail/199440016"
+    },
+    {
+      "title": "2027 박문각 공인노무사 1차 김민권 민법 기본서",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "김민권",
+      "aliases": [
+        "9791176495004",
+        "공인노무사",
+        "노무사",
+        "민법",
+        "박문각"
+      ],
+      "isbn": "9791176495004",
+      "published_on": "2026-11-25",
+      "source_url": "https://m.yes24.com/goods/detail/199175400"
+    },
+    {
+      "title": "2027 공인노무사 한끝 노동법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "새흐름",
+      "instructor": "김소희",
+      "aliases": [
+        "9791162938881",
+        "공인노무사",
+        "노무사",
+        "노동법"
+      ],
+      "isbn": "9791162938881",
+      "published_on": "2026-09-15",
+      "source_url": "https://www.yes24.com/product/goods/195956420"
+    },
+    {
+      "title": "2027 WIN 노동법 기본서 판박이",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "법학사",
+      "instructor": "손승주",
+      "aliases": [
+        "9791124264843",
+        "공인노무사",
+        "노무사",
+        "노동법"
+      ],
+      "isbn": "9791124264843",
+      "published_on": "2026-09-16",
+      "source_url": "https://www.yes24.com/product/goods/196519477"
+    },
+    {
+      "title": "2027 가벼운 사회보험법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "새흐름",
+      "instructor": "김소희",
+      "aliases": [
+        "9791162938980",
+        "공인노무사",
+        "노무사"
+      ],
+      "isbn": "9791162938980",
+      "published_on": "2026-10-30",
+      "source_url": "https://m.yes24.com/goods/detail/199439955"
+    },
+    {
+      "title": "2027 공인노무사 기출·모의 지문사전 민법",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀비",
+      "instructor": "신정운",
+      "aliases": [
+        "9791171103362",
+        "공인노무사",
+        "노무사",
+        "민법",
+        "기출"
+      ],
+      "isbn": "9791171103362",
+      "published_on": "2026-06-22",
+      "source_url": "https://www.yes24.com/product/goods/192564674"
+    },
+    {
+      "title": "2027 시대에듀 변리사 1차 산업재산권법 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "정은석",
+      "aliases": [
+        "9791143413888",
+        "변리사",
+        "시대에듀"
+      ],
+      "isbn": "9791143413888",
+      "published_on": "2026-06-05",
+      "source_url": "https://www.yes24.com/product/goods/188618657"
+    },
+    {
+      "title": "2027 시대에듀 변리사 1차 민법개론 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "김동진",
+      "aliases": [
+        "9791143412096",
+        "변리사",
+        "민법",
+        "시대에듀"
+      ],
+      "isbn": "9791143412096",
+      "published_on": "2026-04-30",
+      "source_url": "https://www.yes24.com/product/goods/184475693?ReviewYn=Y"
+    },
+    {
+      "title": "2027 시대에듀 변리사 1차 자연과학개론 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "김학균",
+      "aliases": [
+        "9791143413536",
+        "변리사",
+        "시대에듀"
+      ],
+      "isbn": "9791143413536",
+      "published_on": "2026-05-15",
+      "source_url": "https://m.yes24.com/goods/detail/186659890"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 4개년 전과목 기출문제집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "백운정",
+      "aliases": [
+        "9791176491600",
+        "감정평가사",
+        "감평사",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791176491600",
+      "published_on": "2026-08-25",
+      "source_url": "https://www.yes24.com/product/goods/193847240"
+    },
+    {
+      "title": "2027 시대에듀 감정평가사 1차 부동산학원론 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "윤지현",
+      "aliases": [
+        "9791143418999",
+        "감정평가사",
+        "감평사",
+        "시대에듀"
+      ],
+      "isbn": "9791143418999",
+      "published_on": "2026-09-30",
+      "source_url": "https://www.yes24.com/product/goods/195434240"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 국승옥 부동산학원론 문제집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "박문각",
+      "instructor": "국승옥",
+      "aliases": [
+        "9791176494007",
+        "감정평가사",
+        "감평사",
+        "박문각"
+      ],
+      "isbn": "9791176494007",
+      "published_on": "2026-11-25",
+      "source_url": "https://www.yes24.com/product/goods/199461758"
+    },
+    {
+      "title": "2027 해커스 감정평가사(감평사) 송민 민법 1차 기본서 (감정평가사 1차 시험 대비)",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스 감정평가사",
+      "instructor": "송민",
+      "aliases": [
+        "9791176440424",
+        "감정평가사",
+        "감평사",
+        "민법",
+        "해커스"
+      ],
+      "isbn": "9791176440424",
+      "published_on": "2026-04-20",
+      "source_url": "https://www.yes24.com/product/goods/187022866"
+    },
+    {
+      "title": "2027 해커스 감정평가사(감평사) 민영기 부동산학원론 1차 기본서 (감정평가사 1차 시험 대비)",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스 감정평가사",
+      "instructor": "민영기",
+      "aliases": [
+        "9791176440233",
+        "감정평가사",
+        "감평사",
+        "해커스"
+      ],
+      "isbn": "9791176440233",
+      "published_on": "2026-04-27",
+      "source_url": "https://www.yes24.com/product/goods/188131567"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 백운정 민법 문제집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "박문각",
+      "instructor": "백운정",
+      "aliases": [
+        "9791176495424",
+        "감정평가사",
+        "감평사",
+        "민법",
+        "박문각"
+      ],
+      "isbn": "9791176495424",
+      "published_on": "2026-11-30",
+      "source_url": "https://m.yes24.com/goods/detail/199959896"
+    },
+    {
+      "title": "2027 해커스 감정평가사 민영기 부동산학원론 1차 핵심요약집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스감정평가사",
+      "instructor": "민영기",
+      "aliases": [
+        "9791176443968",
+        "감정평가사",
+        "감평사",
+        "해커스"
+      ],
+      "isbn": "9791176443968",
+      "published_on": "2026-10-08",
+      "source_url": "https://www.yes24.com/product/goods/197313369?ReviewYn=Y"
+    },
+    {
+      "title": "2027 관세사 내국소비세법",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "이패스코리아",
+      "instructor": "차지연",
+      "aliases": [
+        "9791172095055",
+        "관세사",
+        "세법"
+      ],
+      "isbn": "9791172095055",
+      "published_on": "2026-05-22",
+      "source_url": "https://www.yes24.com/product/goods/189524484"
+    },
+    {
+      "title": "2027 관세사 무역영어",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "이패스코리아",
+      "instructor": "김동엽",
+      "aliases": [
+        "9791172094874",
+        "관세사"
+      ],
+      "isbn": "9791172094874",
+      "published_on": "2026-04-24",
+      "source_url": "https://www.yes24.com/product/goods/188838134?ReviewYn=Y"
+    },
+    {
+      "title": "2027 관세사 관세법개론",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "이패스코리아",
+      "instructor": "김선화",
+      "aliases": [
+        "9791172095048",
+        "관세사",
+        "세법"
+      ],
+      "isbn": "9791172095048",
+      "published_on": "2026-05-22",
+      "source_url": "https://www.yes24.com/product/goods/189524372"
+    },
+    {
+      "title": "2027 해커스관세사 진민규 무역영어 1 핵심이론",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스관세사",
+      "instructor": "진민규",
+      "aliases": [
+        "9791176441131",
+        "관세사",
+        "해커스"
+      ],
+      "isbn": "9791176441131",
+      "published_on": "2026-05-29",
+      "source_url": "https://www.yes24.com/product/goods/189746770"
+    },
+    {
+      "title": "2027 객관식 내국소비세법",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "이패스코리아",
+      "instructor": "차지연",
+      "aliases": [
+        "9791172095673",
+        "관세사",
+        "세법"
+      ],
+      "isbn": "9791172095673",
+      "published_on": "2026-09-22",
+      "source_url": "https://www.yes24.com/product/goods/196359407?ReviewYn=Y"
+    },
+    {
+      "title": "2027 해커스관세사 한지우 내국소비세법",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스관세사",
+      "instructor": "한지우",
+      "aliases": [
+        "9791176441537",
+        "관세사",
+        "세법",
+        "해커스"
+      ],
+      "isbn": "9791176441537",
+      "published_on": "2026-05-26",
+      "source_url": "https://m.yes24.com/goods/detail/189850872"
+    },
+    {
+      "title": "2027 객관식 무역영어",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "이패스코리아",
+      "instructor": "김동엽",
+      "aliases": [
+        "9791172095680",
+        "관세사"
+      ],
+      "isbn": "9791172095680",
+      "published_on": "2026-09-15",
+      "source_url": "https://www.yes24.com/product/goods/196359641"
+    },
+    {
+      "title": "2027 김용원 무역영어 1",
+      "category": "국가고시",
+      "sub_category": "관세사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "FTA관세무역연구원",
+      "instructor": "김용원",
+      "aliases": [
+        "9791124104071",
+        "관세사"
+      ],
+      "isbn": "9791124104071",
+      "published_on": "2026-04-30",
+      "source_url": "https://www.yes24.com/product/goods/188234141"
+    },
+    {
+      "title": "2027 법무사 시험을 위한 상법전 - 조문 및 기출지문-",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "피앤씨미디어",
+      "instructor": "이상수",
+      "aliases": [
+        "9791174011428",
+        "법무사",
+        "기출"
+      ],
+      "isbn": "9791174011428",
+      "published_on": "2026-10-10",
+      "source_url": "https://m.yes24.com/goods/detail/197318168"
+    },
+    {
+      "title": "2027 박문각 법무사 1차 이혁준 민법 정리 기본강의",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "이혁준",
+      "aliases": [
+        "9791176494564",
+        "법무사",
+        "민법",
+        "박문각"
+      ],
+      "isbn": "9791176494564",
+      "published_on": "2026-10-20",
+      "source_url": "https://www.yes24.com/product/goods/196520035"
+    },
+    {
+      "title": "2026 민법 기출문제집(법원직/등기직)",
+      "category": "공무원",
+      "sub_category": "법원직",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "엑스퍼트원",
+      "instructor": "법원직시험연구진",
+      "aliases": [
+        "9791193137796",
+        "법원직",
+        "민법",
+        "기출"
+      ],
+      "isbn": "9791193137796",
+      "published_on": "2026-03-25",
+      "source_url": "https://www.yes24.com/product/goods/183816139"
+    },
+    {
+      "title": "2027 UNION 변호사시험 헌법 선택형 기출문제집 1. 기출편",
+      "category": "국가고시",
+      "sub_category": "변호사시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "인해",
+      "instructor": "백현관",
+      "aliases": [
+        "9791194788980",
+        "변호사시험",
+        "헌법",
+        "기출"
+      ],
+      "isbn": "9791194788980",
+      "published_on": "2026-03-02",
+      "source_url": "https://m.yes24.com/goods/detail/179606931"
+    },
+    {
+      "title": "2027 UNION 변호사시험 민법 선택형 기출문제집 1. 기출편",
+      "category": "국가고시",
+      "sub_category": "변호사시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "인해",
+      "instructor": "백현관",
+      "aliases": [
+        "9791124291030",
+        "변호사시험",
+        "민법",
+        "기출"
+      ],
+      "isbn": "9791124291030",
+      "published_on": "2026-03-02",
+      "source_url": "https://m.yes24.com/goods/detail/179720297"
+    },
+    {
+      "title": "2027 해커스변호사 민사법 선택형 핵심기출의 맥(脈) 1 민법",
+      "category": "국가고시",
+      "sub_category": "변호사시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스변호사",
+      "instructor": "윤동환",
+      "aliases": [
+        "9791176442473",
+        "변호사시험",
+        "민법",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176442473",
+      "published_on": "2026-06-18",
+      "source_url": "https://m.yes24.com/goods/detail/191888892"
+    },
+    {
+      "title": "2027 UNION 변호사시험 민소법 선택형 기출문제집 1. 기출편",
+      "category": "국가고시",
+      "sub_category": "변호사시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "인해",
+      "instructor": "백현관",
+      "aliases": [
+        "9791124291023",
+        "변호사시험",
+        "기출"
+      ],
+      "isbn": "9791124291023",
+      "published_on": "2026-03-02",
+      "source_url": "https://www.yes24.com/product/goods/179606925"
+    },
+    {
+      "title": "헌법 변호사시험 사례형 기출문제집",
+      "category": "국가고시",
+      "sub_category": "변호사시험",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "윌비스",
+      "instructor": "서창교",
+      "aliases": [
+        "9791175611245",
+        "변호사시험",
+        "헌법",
+        "기출"
+      ],
+      "isbn": "9791175611245",
+      "published_on": "2026-05-20",
+      "source_url": "https://www.yes24.com/product/goods/189520651"
+    },
+    {
+      "title": "2027 나두공 9급 공무원 교육행정직 [써머리]",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시스컴",
+      "instructor": "나두공 수험연구소",
+      "aliases": [
+        "9791169413329",
+        "9급 공채",
+        "교육행정직"
+      ],
+      "isbn": "9791169413329",
+      "published_on": "2026-10-05",
+      "source_url": "https://www.yes24.com/product/goods/196106973"
+    },
+    {
+      "title": "2027 해커스공무원 금나나 행정학 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스공무원",
+      "instructor": "금나나",
+      "aliases": [
+        "9791176444576",
+        "9급 공채",
+        "행정학",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176444576",
+      "published_on": "2026-11-17",
+      "source_url": "https://m.yes24.com/goods/detail/200812576"
+    },
+    {
+      "title": "2027 나두공 9급 공무원 교정직 [써머리]",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시스컴",
+      "instructor": "나두공 수험연구소",
+      "aliases": [
+        "9791169410922",
+        "9급 공채",
+        "교정직"
+      ],
+      "isbn": "9791169410922",
+      "published_on": "2026-10-05",
+      "source_url": "https://www.yes24.com/product/goods/196106994"
+    },
+    {
+      "title": "2027 시대에듀 9급 공무원 교정직 전과목 한권으로 다잡기",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대공무원시험연구소",
+      "aliases": [
+        "9791143411044",
+        "9급 공채",
+        "교정직",
+        "시대에듀"
+      ],
+      "isbn": "9791143411044",
+      "published_on": "2026-08-20",
+      "source_url": "https://www.yes24.com/product/goods/193468383?ReviewYn=Y"
+    },
+    {
+      "title": "2027 나두공 9급 공무원 사회복지직 [써머리]",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시스컴",
+      "instructor": "나두공 수험연구소",
+      "aliases": [
+        "9791169413336",
+        "9급 공채",
+        "사회복지직"
+      ],
+      "isbn": "9791169413336",
+      "published_on": "2026-10-05",
+      "source_url": "https://m.yes24.com/goods/detail/196106984"
+    },
+    {
+      "title": "2027 해커스공무원 홍대겸 헌법 기본서 1: 헌법총론·기본권론",
+      "category": "공무원",
+      "sub_category": "7급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스공무원",
+      "instructor": "홍대겸",
+      "aliases": [
+        "9791176448116",
+        "7급 공채",
+        "헌법",
+        "해커스"
+      ],
+      "isbn": "9791176448116",
+      "published_on": "2026-09-04",
+      "source_url": "https://m.yes24.com/goods/detail/195596318"
+    },
+    {
+      "title": "2027 해커스PSAT 7급(기본) 길규범 상황판단 기본서",
+      "category": "공무원",
+      "sub_category": "7급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스PSAT",
+      "instructor": "길규범",
+      "aliases": [
+        "9791176448130",
+        "7급 공채",
+        "PSAT",
+        "해커스"
+      ],
+      "isbn": "9791176448130",
+      "published_on": "2026-09-04",
+      "source_url": "https://m.yes24.com/goods/detail/195809393"
+    },
+    {
+      "title": "2027 공단기 7급 PSAT 하주응 상황판단 기본서",
+      "category": "공무원",
+      "sub_category": "7급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "공단기(에스티유니타스)",
+      "instructor": "하주응",
+      "aliases": [
+        "9791169666633",
+        "7급 공채",
+        "PSAT",
+        "공단기"
+      ],
+      "isbn": "9791169666633",
+      "published_on": "2026-08-30",
+      "source_url": "https://www.yes24.com/product/goods/195279896"
+    },
+    {
+      "title": "2027 박문각 공무원 정인영 쎄르파 헌법 단원별 기출문제(경찰·7급 I)",
+      "category": "공무원",
+      "sub_category": "7·9급 공통",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "정인영",
+      "aliases": [
+        "9791175196711",
+        "7·9급 공통",
+        "7급 공채",
+        "9급 공채",
+        "헌법",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791175196711",
+      "published_on": "2026-03-25",
+      "source_url": "https://m.yes24.com/goods/detail/181801977"
+    },
+    {
+      "title": "2027 해커스경찰 박철한 경찰헌법 기출문제집 (경찰공무원)",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스경찰",
+      "instructor": "박철한",
+      "aliases": [
+        "9791174048028",
+        "경찰",
+        "헌법",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791174048028",
+      "published_on": "2026-03-06",
+      "source_url": "https://www.yes24.com/product/goods/180954927"
+    },
+    {
+      "title": "2027 해커스경찰 김승봉 경찰헌법 기출문제집 (경찰공무원)",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스경찰",
+      "instructor": "김승봉",
+      "aliases": [
+        "9791174048974",
+        "경찰",
+        "헌법",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791174048974",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/183794024?ReviewYn=Y"
+    },
+    {
+      "title": "2027 경찰헌법 기출문제집",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "학연(수험서)",
+      "instructor": "문태환",
+      "aliases": [
+        "9791174951236",
+        "경찰",
+        "헌법",
+        "기출"
+      ],
+      "isbn": "9791174951236",
+      "published_on": "2026-11-13",
+      "source_url": "https://m.yes24.com/goods/detail/200924303"
+    },
+    {
+      "title": "2027 해커스경찰 갓대환 형사소송법 기출 1000제 세트",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스경찰",
+      "instructor": "김대환",
+      "aliases": [
+        "9791176448444",
+        "경찰",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176448444",
+      "published_on": "2026-09-14",
+      "source_url": "https://m.yes24.com/goods/detail/196261714"
+    },
+    {
+      "title": "2027 이진형 소방관계법규 기본서 v9.0",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "참다움",
+      "instructor": "이진형",
+      "aliases": [
+        "9791194588382",
+        "소방"
+      ],
+      "isbn": "9791194588382",
+      "published_on": "2026-05-22",
+      "source_url": "https://www.yes24.com/product/goods/189446280"
+    },
+    {
+      "title": "2027 해커스소방 김정희 소방관계법규 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스소방",
+      "instructor": "김정희",
+      "aliases": [
+        "9791176443616",
+        "소방",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176443616",
+      "published_on": "2026-09-03",
+      "source_url": "https://www.yes24.com/product/goods/195475125"
+    },
+    {
+      "title": "2027 해커스소방 김정희 소방학개론 기본서",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스소방",
+      "instructor": "김정희",
+      "aliases": [
+        "9791176440776",
+        "소방",
+        "소방학개론",
+        "해커스"
+      ],
+      "isbn": "9791176440776",
+      "published_on": "2026-04-29",
+      "source_url": "https://m.yes24.com/goods/detail/188600562"
+    },
+    {
+      "title": "2027 곽동진 소방관계법규 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "배움",
+      "instructor": "곽동진",
+      "aliases": [
+        "9791124262832",
+        "소방",
+        "기출"
+      ],
+      "isbn": "9791124262832",
+      "published_on": "2026-09-11",
+      "source_url": "https://m.yes24.com/goods/detail/196261151"
+    },
+    {
+      "title": "2027 정태화 소방학개론, 소방관계법규 FINAL 동형모의고사",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "실모·모의고사",
+      "academy": "박문각",
+      "instructor": "정태화",
+      "aliases": [
+        "9791175197626",
+        "소방",
+        "소방학개론"
+      ],
+      "isbn": "9791175197626",
+      "published_on": "2026-02-25",
+      "source_url": "https://www.yes24.com/product/goods/176128941"
+    },
+    {
+      "title": "2027 정태화 소방학개론 기출 900제",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "마이패스북스",
+      "instructor": "정태화",
+      "aliases": [
+        "9791194603368",
+        "소방",
+        "소방학개론",
+        "기출"
+      ],
+      "isbn": "9791194603368",
+      "published_on": "2026-04-13",
+      "source_url": "https://www.yes24.com/product/goods/185893602"
+    },
+    {
+      "title": "2027 이진형 소방관계법규 한 권으로 끝내는 기출완성",
+      "category": "공무원",
+      "sub_category": "소방",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "참다움",
+      "instructor": "이진형",
+      "aliases": [
+        "9791194588481",
+        "소방",
+        "기출"
+      ],
+      "isbn": "9791194588481",
+      "published_on": "2026-09-05",
+      "source_url": "https://www.yes24.com/product/goods/195860071?ReviewYn=Y"
+    },
+    {
+      "title": "2026 이기적 정보처리기사 필기+실기 올인원",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "고소현",
+      "aliases": [
+        "9788931479805",
+        "정보처리기사",
+        "정처기",
+        "필기",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931479805",
+      "published_on": "2025-09-01",
+      "source_url": "https://m.yes24.com/goods/detail/151161051"
+    },
+    {
+      "title": "2027 합격이지EASY 정보처리기사 필기",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "건기원",
+      "instructor": "남궁일주",
+      "aliases": [
+        "9791157679836",
+        "정보처리기사",
+        "정처기",
+        "필기"
+      ],
+      "isbn": "9791157679836",
+      "published_on": "2026-12-30",
+      "source_url": "https://m.yes24.com/goods/detail/204033261"
+    },
+    {
+      "title": "2026 시대에듀 전기기사·산업기사 필기 기출문제집 한권으로 끝내기",
+      "category": "자격증",
+      "sub_category": "전기기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "민병진",
+      "aliases": [
+        "9791143403834",
+        "전기기사",
+        "필기",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791143403834",
+      "published_on": "2026-01-05",
+      "source_url": "https://m.yes24.com/goods/detail/167769222"
+    },
+    {
+      "title": "2027 전기산업기사 실기 파이널+단답형",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "윤조",
+      "instructor": "김상훈",
+      "aliases": [
+        "9791194702917",
+        "전기산업기사",
+        "실기"
+      ],
+      "isbn": "9791194702917",
+      "published_on": "2027-01-01",
+      "source_url": "https://www.yes24.com/product/goods/206456813"
+    },
+    {
+      "title": "2027 전기산업기사 필기 2026~2020 7개년 기출문제",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "윤조",
+      "instructor": "김상훈",
+      "aliases": [
+        "9791194702542",
+        "전기산업기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791194702542",
+      "published_on": "2026-10-12",
+      "source_url": "https://www.yes24.com/product/goods/196266099?ReviewYn=Y"
+    },
+    {
+      "title": "2027 한 권으로 끝내는 전기기사 필기",
+      "category": "자격증",
+      "sub_category": "전기기사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "동일출판사",
+      "instructor": "검정연구회",
+      "aliases": [
+        "9788938118011",
+        "전기기사",
+        "필기"
+      ],
+      "isbn": "9788938118011",
+      "published_on": "2026-12-10",
+      "source_url": "https://m.yes24.com/goods/detail/198273797"
+    },
+    {
+      "title": "2027 에듀윌 산업안전기사 필기 한권끝장 (이론편+기출문제편)",
+      "category": "자격증",
+      "sub_category": "산업안전기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "최창률",
+      "aliases": [
+        "9791136044594",
+        "산업안전기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136044594",
+      "published_on": "2026-10-20",
+      "source_url": "https://www.yes24.com/product/goods/197809172"
+    },
+    {
+      "title": "2027 이기적 컴퓨터활용능력 1급 실기 기본서",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "박윤정",
+      "aliases": [
+        "9788931483468",
+        "컴퓨터활용능력",
+        "컴활",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931483468",
+      "published_on": "2026-09-07",
+      "source_url": "https://m.yes24.com/goods/detail/195098720"
+    },
+    {
+      "title": "2027 이기적 컴퓨터활용능력 1급 필기+실기 올인원",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "홍태성",
+      "aliases": [
+        "9788931483222",
+        "컴퓨터활용능력",
+        "컴활",
+        "필기",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931483222",
+      "published_on": "2026-09-21",
+      "source_url": "https://m.yes24.com/goods/detail/195436652"
+    },
+    {
+      "title": "2027 시나공 컴퓨터활용능력 1급 필기 총정리",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140721320",
+        "컴퓨터활용능력",
+        "컴활",
+        "필기",
+        "시나공"
+      ],
+      "isbn": "9791140721320",
+      "published_on": "2026-12-07",
+      "source_url": "https://m.yes24.com/goods/detail/201061566"
+    },
+    {
+      "title": "2027 김진원 사회복지사1급 9개년 회차별 기출문제집",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "오이코스북스",
+      "instructor": "김진원",
+      "aliases": [
+        "9791192648859",
+        "사회복지사 1급",
+        "기출"
+      ],
+      "isbn": "9791192648859",
+      "published_on": "2026-06-15",
+      "source_url": "https://www.yes24.com/product/goods/192164879"
+    },
+    {
+      "title": "2027 기분좋은 사회복지사 1급 영역별·회차별 기출문제집+무료특강",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "시대에듀",
+      "instructor": "한국복지문제연구소",
+      "aliases": [
+        "9791143414830",
+        "사회복지사 1급",
+        "기출"
+      ],
+      "isbn": "9791143414830",
+      "published_on": "2026-07-10",
+      "source_url": "https://www.yes24.com/product/goods/189032268"
+    },
+    {
+      "title": "2027 에듀윌 사회복지사 1급 단원별X회차별 기출문제집+무료특강",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "손용근",
+      "aliases": [
+        "9791136041869",
+        "사회복지사 1급",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136041869",
+      "published_on": "2026-03-31",
+      "source_url": "https://www.yes24.com/product/goods/183907574"
+    },
+    {
+      "title": "2027 시대에듀 사회복지사 1급 기출이 답이다 회차별 올인 기출문제집",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "이용석",
+      "aliases": [
+        "9791143412201",
+        "사회복지사 1급",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791143412201",
+      "published_on": "2026-06-10",
+      "source_url": "https://www.yes24.com/product/goods/185519533"
+    },
+    {
+      "title": "2027 해커스 사회복지사 1급 단원별·회차별 기출문제집+무료특강",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스사회복지사",
+      "instructor": "박정훈",
+      "aliases": [
+        "9791165401511",
+        "사회복지사 1급",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791165401511",
+      "published_on": "2026-04-30",
+      "source_url": "https://www.yes24.com/product/goods/188600581"
+    },
+    {
+      "title": "2027 해커스 한국사능력검정시험 심화(1·2·3급) 한능검 시대별 기출문제집",
+      "category": "자격증",
+      "sub_category": "한국사능력검정시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스한국사",
+      "instructor": "해커스 한국사연구소",
+      "aliases": [
+        "9788969658142",
+        "한국사능력검정시험",
+        "한능검",
+        "한국사",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9788969658142",
+      "published_on": "2026-12-03",
+      "source_url": "https://www.yes24.com/product/goods/202795901"
+    },
+    {
+      "title": "2027 큰별쌤 최태성 시대별 기출문제집 한국사능력검정시험 심화(1·2·3급)",
+      "category": "자격증",
+      "sub_category": "한국사능력검정시험",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "비상교육",
+      "instructor": "최태성",
+      "aliases": [
+        "9791176833417",
+        "한국사능력검정시험",
+        "한능검",
+        "한국사",
+        "기출"
+      ],
+      "isbn": "9791176833417",
+      "published_on": "2026-12-01",
+      "source_url": "https://m.yes24.com/goods/detail/202621795"
+    },
+    {
+      "title": "2027 해커스 한국사능력검정시험 심화(1∙2∙3급) 2주 합격",
+      "category": "자격증",
+      "sub_category": "한국사능력검정시험",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스한국사",
+      "instructor": "해커스 한국사연구소",
+      "aliases": [
+        "9788969658173",
+        "한국사능력검정시험",
+        "한능검",
+        "한국사",
+        "해커스"
+      ],
+      "isbn": "9788969658173",
+      "published_on": "2026-12-01",
+      "source_url": "https://m.yes24.com/goods/detail/202434218"
+    },
+    {
+      "title": "2027 김영북스 공부돼지 벼락치기 한능검 한국사능력검정시험 심화(1·2·3급)",
+      "category": "자격증",
+      "sub_category": "한국사능력검정시험",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "김영북스",
+      "instructor": "이루리",
+      "aliases": [
+        "9791173492396",
+        "한국사능력검정시험",
+        "한능검",
+        "한국사"
+      ],
+      "isbn": "9791173492396",
+      "published_on": "2026-05-11",
+      "source_url": "https://m.yes24.com/goods/detail/188707171"
+    },
+    {
+      "title": "2027 공단기 심우철 영기싹: 영어 기초 싹쓸이",
+      "category": "공무원",
+      "sub_category": "공통 과목",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "공단기(에스티유니타스)",
+      "instructor": "심우철",
+      "aliases": [
+        "9791169666060",
+        "공통 과목",
+        "공단기"
+      ],
+      "isbn": "9791169666060",
+      "published_on": "2026-04-10",
+      "source_url": "https://www.yes24.com/product/goods/185504502?ReviewYn=Y"
+    },
+    {
+      "title": "2027 공단기 심슨 독해",
+      "category": "공무원",
+      "sub_category": "공통 과목",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "공단기(에스티유니타스)",
+      "instructor": "심우철",
+      "aliases": [
+        "9791169666596",
+        "공통 과목",
+        "공단기"
+      ],
+      "isbn": "9791169666596",
+      "published_on": "2026-07-08",
+      "source_url": "https://www.yes24.com/product/goods/193160114"
+    },
+    {
+      "title": "2026 문동균 한국사 기출은 문동균",
+      "category": "공무원",
+      "sub_category": "공통 과목",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "공단기(에스티유니타스)",
+      "instructor": "문동균",
+      "aliases": [
+        "9791169664479",
+        "공통 과목",
+        "한국사",
+        "기출"
+      ],
+      "isbn": "9791169664479",
+      "published_on": "2025-08-13",
+      "source_url": "https://www.yes24.com/product/goods/150625889"
+    },
+    {
+      "title": "2027 박문각 공무원 최욱진 행정학 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "공통 과목",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "최욱진",
+      "aliases": [
+        "9791176496766",
+        "공통 과목",
+        "행정학",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791176496766",
+      "published_on": "2026-11-30",
+      "source_url": "https://m.yes24.com/goods/detail/201161075"
+    },
+    {
+      "title": "2027 해커스공무원 이언담 교정학 기본서 (교정직 승진, 교정직 9급·7급 공채)",
+      "category": "공무원",
+      "sub_category": "7·9급 공통",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스공무원",
+      "instructor": "이언담",
+      "aliases": [
+        "9791174048011",
+        "7·9급 공통",
+        "7급 공채",
+        "9급 공채",
+        "교정직",
+        "해커스"
+      ],
+      "isbn": "9791174048011",
+      "published_on": "2026-03-09",
+      "source_url": "https://www.yes24.com/product/goods/180954898"
+    },
+    {
+      "title": "2027 해커스공무원 노신 형사정책 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스공무원",
+      "instructor": "노신",
+      "aliases": [
+        "9791176447829",
+        "9급 공채",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176447829",
+      "published_on": "2026-08-18",
+      "source_url": "https://www.yes24.com/product/goods/195087979"
+    },
+    {
+      "title": "2027 해커스공무원 이훈엽 세법 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스공무원",
+      "instructor": "이훈엽",
+      "aliases": [
+        "9791176448161",
+        "9급 공채",
+        "세법",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791176448161",
+      "published_on": "2026-09-01",
+      "source_url": "https://www.yes24.com/product/goods/195475241"
+    },
+    {
+      "title": "2027 공단기 오정화 세법 - 세법1",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "올에듀케이션",
+      "instructor": "오정화",
+      "aliases": [
+        "9791124520093",
+        "9급 공채",
+        "세법",
+        "공단기"
+      ],
+      "isbn": "9791124520093",
+      "published_on": "2026-06-01",
+      "source_url": "https://www.yes24.com/product/goods/190212891?ReviewYn=Y"
+    },
+    {
+      "title": "2027 해커스공무원 이현준 세법 기본서(9급·7급 공무원)",
+      "category": "공무원",
+      "sub_category": "7·9급 공통",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스공무원",
+      "instructor": "이현준",
+      "aliases": [
+        "9791176441360",
+        "7·9급 공통",
+        "7급 공채",
+        "9급 공채",
+        "세법",
+        "해커스"
+      ],
+      "isbn": "9791176441360",
+      "published_on": "2026-05-08",
+      "source_url": "https://m.yes24.com/goods/detail/188921271"
+    },
+    {
+      "title": "2027 시대에듀 기본서가 필요 없는 코어 15개년 기출문제해설 공무원 세법",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대세무회계연구회",
+      "aliases": [
+        "9791143416032",
+        "9급 공채",
+        "세법",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791143416032",
+      "published_on": "2026-07-10",
+      "source_url": "https://www.yes24.com/product/goods/191305965?ReviewYn=Y"
+    },
+    {
+      "title": "2027 해커스공무원 정윤돈 회계학 재무회계 기본서",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스공무원",
+      "instructor": "정윤돈",
+      "aliases": [
+        "9791176442589",
+        "9급 공채",
+        "회계학",
+        "해커스"
+      ],
+      "isbn": "9791176442589",
+      "published_on": "2026-07-03",
+      "source_url": "https://www.yes24.com/product/goods/192491763"
+    },
+    {
+      "title": "2026 9급 공무원 전산직 기출문제 정복하기",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서원각",
+      "instructor": "공무원시험연구소",
+      "aliases": [
+        "9791125745952",
+        "9급 공채",
+        "전산직",
+        "기출"
+      ],
+      "isbn": "9791125745952",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/148830852"
+    },
+    {
+      "title": "2026 해커스공무원 곽후근 컴퓨터일반 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "해커스공무원",
+      "instructor": "곽후근",
+      "aliases": [
+        "9791174045751",
+        "9급 공채",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791174045751",
+      "published_on": "2025-10-24",
+      "source_url": "https://www.yes24.com/product/goods/159603949"
+    },
+    {
+      "title": "2026 해커스공무원 곽후근 정보보호론 단원별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "해커스공무원",
+      "instructor": "곽후근",
+      "aliases": [
+        "9791174045744",
+        "9급 공채",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791174045744",
+      "published_on": "2025-10-24",
+      "source_url": "https://www.yes24.com/product/goods/159604266"
+    },
+    {
+      "title": "2026 9급 공무원 기출문제 정복하기 : 교육학개론",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서원각",
+      "instructor": "공무원시험연구소",
+      "aliases": [
+        "9791125745891",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791125745891",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/148830677"
+    },
+    {
+      "title": "2026 강서연 교육학 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "미래가치",
+      "instructor": "강서연",
+      "aliases": [
+        "9791167736093",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791167736093",
+      "published_on": "2025-09-26",
+      "source_url": "https://m.yes24.com/goods/detail/154632625"
+    },
+    {
+      "title": "2026 9급 공무원 토목직 기출문제 정복하기",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서원각",
+      "instructor": "주한종",
+      "aliases": [
+        "9791125746393",
+        "9급 공채",
+        "토목직",
+        "기출"
+      ],
+      "isbn": "9791125746393",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/152844637"
+    },
+    {
+      "title": "2027 진승현 토목직 가벼운 응용역학 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "모두공북스",
+      "instructor": "진승현",
+      "aliases": [
+        "9791173604546",
+        "9급 공채",
+        "토목직",
+        "기출"
+      ],
+      "isbn": "9791173604546",
+      "published_on": "2026-09-30",
+      "source_url": "https://www.yes24.com/product/goods/196676593"
+    },
+    {
+      "title": "2026 9급 공무원 건축구조 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "소정미디어",
+      "instructor": "공무원연구소",
+      "aliases": [
+        "9788959694310",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9788959694310",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/153154875"
+    },
+    {
+      "title": "2026 9급 공무원 건축직 기출문제 정복하기",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서원각",
+      "instructor": "주한종",
+      "aliases": [
+        "9791125746188",
+        "9급 공채",
+        "건축직",
+        "기출"
+      ],
+      "isbn": "9791125746188",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/150373158"
+    },
+    {
+      "title": "2026 9급 공무원 건축계획 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "소정미디어",
+      "instructor": "공무원연구소",
+      "aliases": [
+        "9788959694303",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9788959694303",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/153154578"
+    },
+    {
+      "title": "2026 9급 공무원 기출문제 정복하기 사회복지학개론",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서원각",
+      "instructor": "공무원시험연구소",
+      "aliases": [
+        "9791125745907",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791125745907",
+      "published_on": "2026-01-09",
+      "source_url": "https://www.yes24.com/product/goods/148558778"
+    },
+    {
+      "title": "2027 김형준 사회복지학개론 뫼비우스 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "모두공북스",
+      "instructor": "김형준",
+      "aliases": [
+        "9791173604652",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791173604652",
+      "published_on": "2026-09-07",
+      "source_url": "https://www.yes24.com/product/goods/195428289"
+    },
+    {
+      "title": "2027 HUMAN 사회복지학개론 해설짱! 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "미래가치",
+      "instructor": "어대훈",
+      "aliases": [
+        "9791167737281",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791167737281",
+      "published_on": "2026-09-01",
+      "source_url": "https://www.yes24.com/product/goods/195386079"
+    },
+    {
+      "title": "2026 박정훈 사회복지학개론 단원별·회차별 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "두빛나래",
+      "instructor": "박정훈",
+      "aliases": [
+        "9791194425168",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791194425168",
+      "published_on": "2025-10-30",
+      "source_url": "https://m.yes24.com/goods/detail/160607081"
+    },
+    {
+      "title": "2026 김형준 사회복지학개론 뫼비우스 기출문제집",
+      "category": "공무원",
+      "sub_category": "9급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "넥스트스터디",
+      "instructor": "김형준",
+      "aliases": [
+        "9791173602344",
+        "9급 공채",
+        "기출"
+      ],
+      "isbn": "9791173602344",
+      "published_on": "2025-09-05",
+      "source_url": "https://www.yes24.com/product/goods/153042420"
+    },
+    {
+      "title": "2027 해커스PSAT 7급(기본) 조은정 언어논리 기본서",
+      "category": "공무원",
+      "sub_category": "7급 공채",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스PSAT",
+      "instructor": "조은정",
+      "aliases": [
+        "9791176448123",
+        "7급 공채",
+        "PSAT",
+        "해커스"
+      ],
+      "isbn": "9791176448123",
+      "published_on": "2026-09-04",
+      "source_url": "https://www.yes24.com/product/goods/195809466?ReviewYn=Y"
+    },
+    {
+      "title": "2026 5급 PSAT 5개년 기출문제집",
+      "category": "공무원",
+      "sub_category": "5급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "메가피셋",
+      "instructor": "메가피셋연구소",
+      "aliases": [
+        "9788966349029",
+        "5급 공채",
+        "PSAT",
+        "기출"
+      ],
+      "isbn": "9788966349029",
+      "published_on": "2025-05-19",
+      "source_url": "https://www.yes24.com/product/goods/146336771"
+    },
+    {
+      "title": "2027 UNION PSAT 기출문제집 언어논리 (5급공채)",
+      "category": "공무원",
+      "sub_category": "5급 공채",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "인해",
+      "instructor": "백현관",
+      "aliases": [
+        "9791124291429",
+        "5급 공채",
+        "PSAT",
+        "기출"
+      ],
+      "isbn": "9791124291429",
+      "published_on": "2026-09-02",
+      "source_url": "https://m.yes24.com/goods/detail/195812448"
+    },
+    {
+      "title": "2026 시대에듀 5급 PSAT 전과목 단기완성+필수기출 300제(언어논리·자료해석·상황판단)",
+      "category": "공무원",
+      "sub_category": "5급 공채",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "SD PSAT연구소",
+      "aliases": [
+        "9791138393508",
+        "5급 공채",
+        "PSAT",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791138393508",
+      "published_on": "2025-06-20",
+      "source_url": "https://www.yes24.com/product/goods/147035177"
+    },
+    {
+      "title": "2027 해커스경찰 김민철 경찰학 기본서",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스경찰",
+      "instructor": "김민철",
+      "aliases": [
+        "9791176448277",
+        "경찰",
+        "경찰학",
+        "해커스"
+      ],
+      "isbn": "9791176448277",
+      "published_on": "2026-09-07",
+      "source_url": "https://www.yes24.com/product/goods/195808164"
+    },
+    {
+      "title": "2027 김규대 폴리 경찰학 기본서",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "케이앤피트레이더스",
+      "instructor": "김규대",
+      "aliases": [
+        "9791193503348",
+        "경찰",
+        "경찰학"
+      ],
+      "isbn": "9791193503348",
+      "published_on": "2026-09-01",
+      "source_url": "https://m.yes24.com/goods/detail/195412034"
+    },
+    {
+      "title": "2027 김중근 형사법 컴팩트 기출문제집 PLUS 1 형법 총론",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "경찰단기김폴카",
+      "instructor": "김중근",
+      "aliases": [
+        "9791165236366",
+        "경찰",
+        "형사법",
+        "형법",
+        "기출"
+      ],
+      "isbn": "9791165236366",
+      "published_on": "2026-04-20",
+      "source_url": "https://m.yes24.com/goods/detail/186142060"
+    },
+    {
+      "title": "2027 백광훈 통합 기출문제집 형법",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "(주)박영사",
+      "instructor": "백광훈",
+      "aliases": [
+        "9791144226173",
+        "경찰",
+        "형법",
+        "기출"
+      ],
+      "isbn": "9791144226173",
+      "published_on": "2026-11-05",
+      "source_url": "https://m.yes24.com/goods/detail/199644656"
+    },
+    {
+      "title": "2027 신광은 형사법 기출총정리 (형사소송법 수사증거)",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "느루",
+      "instructor": "신광은",
+      "aliases": [
+        "9791194635673",
+        "경찰",
+        "형사법",
+        "기출"
+      ],
+      "isbn": "9791194635673",
+      "published_on": "2026-11-26",
+      "source_url": "https://www.yes24.com/product/goods/202619599"
+    },
+    {
+      "title": "2026 해커스경찰 허정 형사법 기출문제집 1권 형법총론(경찰공무원)",
+      "category": "공무원",
+      "sub_category": "경찰",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "해커스경찰",
+      "instructor": "이용배",
+      "aliases": [
+        "9791174048493",
+        "경찰",
+        "형사법",
+        "형법",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791174048493",
+      "published_on": "2026-03-19",
+      "source_url": "https://www.yes24.com/product/goods/182735455?ReviewYn=Y"
+    },
+    {
+      "title": "해커스 IFRS 정윤돈 객관식 재무회계",
+      "category": "국가고시",
+      "sub_category": "공인회계사(CPA)",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "해커스경영아카데미",
+      "instructor": "정윤돈",
+      "aliases": [
+        "9791176443890",
+        "공인회계사(CPA)",
+        "CPA",
+        "회계사",
+        "해커스"
+      ],
+      "isbn": "9791176443890",
+      "published_on": "2026-10-07",
+      "source_url": "https://www.yes24.com/product/goods/197156947"
+    },
+    {
+      "title": "해커스 객관식 윤(允)원가관리회계",
+      "category": "국가고시",
+      "sub_category": "공인회계사(CPA)",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "해커스경영아카데미",
+      "instructor": "엄윤",
+      "aliases": [
+        "9791176448680",
+        "공인회계사(CPA)",
+        "CPA",
+        "회계사",
+        "해커스"
+      ],
+      "isbn": "9791176448680",
+      "published_on": "2026-10-07",
+      "source_url": "https://www.yes24.com/product/goods/197313377"
+    },
+    {
+      "title": "2027 시대에듀 세무사 1차 객관식 재무회계",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대세무회계연구회",
+      "aliases": [
+        "9791143423412",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "시대에듀"
+      ],
+      "isbn": "9791143423412",
+      "published_on": "2026-11-30",
+      "source_url": "https://m.yes24.com/goods/detail/199966164"
+    },
+    {
+      "title": "2027 세법 말문제 OX",
+      "category": "국가고시",
+      "sub_category": "세무사(CTA)",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "스케치스",
+      "instructor": "양소영",
+      "aliases": [
+        "9791189985776",
+        "세무사(CTA)",
+        "CTA",
+        "세무사",
+        "세법"
+      ],
+      "isbn": "9791189985776",
+      "published_on": "2026-09-03",
+      "source_url": "https://www.yes24.com/product/goods/195496669"
+    },
+    {
+      "title": "손 디자인보호법 2차 기본서",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "ME:LAB(메가엠디)",
+      "instructor": "손민규",
+      "aliases": [
+        "9791176220521",
+        "변리사"
+      ],
+      "isbn": "9791176220521",
+      "published_on": "2026-03-31",
+      "source_url": "https://www.yes24.com/product/goods/184330280"
+    },
+    {
+      "title": "WK 디자인보호법 통합서브",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "윌비스",
+      "instructor": "김웅",
+      "aliases": [
+        "9791175611009",
+        "변리사"
+      ],
+      "isbn": "9791175611009",
+      "published_on": "2026-03-27",
+      "source_url": "https://www.yes24.com/product/goods/184397850"
+    },
+    {
+      "title": "테마 디자인보호법",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "ME:LAB(메가엠디)",
+      "instructor": "유시훈",
+      "aliases": [
+        "9791176220408",
+        "변리사"
+      ],
+      "isbn": "9791176220408",
+      "published_on": "2026-03-09",
+      "source_url": "https://www.yes24.com/product/goods/182037398"
+    },
+    {
+      "title": "상표법 통합 기본서",
+      "category": "국가고시",
+      "sub_category": "변리사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "윌비스",
+      "instructor": "김영남",
+      "aliases": [
+        "9791175611085",
+        "변리사"
+      ],
+      "isbn": "9791175611085",
+      "published_on": "2026-04-16",
+      "source_url": "https://www.yes24.com/product/goods/186693102"
+    },
+    {
+      "title": "2026 박문각 법무사 1차 부동산등기법 기본서",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "김기찬",
+      "aliases": [
+        "9791175195196",
+        "법무사",
+        "박문각"
+      ],
+      "isbn": "9791175195196",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/167498285"
+    },
+    {
+      "title": "2026 시대에듀 법무사 1차 부동산등기법·공탁법",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대법학연구소",
+      "aliases": [
+        "9791143406279",
+        "법무사",
+        "시대에듀"
+      ],
+      "isbn": "9791143406279",
+      "published_on": "2026-01-30",
+      "source_url": "https://www.yes24.com/product/goods/171018913"
+    },
+    {
+      "title": "2026 박문각 법무사 1차 이천교 공탁법 기본서",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "이천교",
+      "aliases": [
+        "9791175193727",
+        "법무사",
+        "박문각"
+      ],
+      "isbn": "9791175193727",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/167112232"
+    },
+    {
+      "title": "2026 시대에듀 법무사 1차 전과목 주요 최신판례 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "법무사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "박종화",
+      "aliases": [
+        "9791143410580",
+        "법무사",
+        "시대에듀"
+      ],
+      "isbn": "9791143410580",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/181208032"
+    },
+    {
+      "title": "2027 WIN 행정쟁송법 기본서 지필문",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "법학사",
+      "instructor": "손승주",
+      "aliases": [
+        "9791124264867",
+        "공인노무사",
+        "노무사"
+      ],
+      "isbn": "9791124264867",
+      "published_on": "2026-10-06",
+      "source_url": "https://www.yes24.com/product/goods/197213231"
+    },
+    {
+      "title": "2027 손승주 Win 객관식 노동법 법필문 2",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "법학사",
+      "instructor": "손승주",
+      "aliases": [
+        "9791124264676",
+        "공인노무사",
+        "노무사",
+        "노동법"
+      ],
+      "isbn": "9791124264676",
+      "published_on": "2026-08-03",
+      "source_url": "https://www.yes24.com/product/goods/194923695"
+    },
+    {
+      "title": "2027 노무사 행정쟁송법강의",
+      "category": "국가고시",
+      "sub_category": "공인노무사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "에듀비",
+      "instructor": "윤성봉",
+      "aliases": [
+        "9791171103775",
+        "공인노무사",
+        "노무사"
+      ],
+      "isbn": "9791171103775",
+      "published_on": "2026-10-20",
+      "source_url": "https://m.yes24.com/goods/detail/198893113"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 신은미 회계학 문제집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "박문각",
+      "instructor": "신은미",
+      "aliases": [
+        "9791176493994",
+        "감정평가사",
+        "감평사",
+        "회계학",
+        "박문각"
+      ],
+      "isbn": "9791176493994",
+      "published_on": "2026-11-20",
+      "source_url": "https://www.yes24.com/product/goods/198403969"
+    },
+    {
+      "title": "2027 시대에듀 감정평가사 1차 감정평가관계법규 한권으로 끝내기",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "시대법학연구소",
+      "aliases": [
+        "9791143416506",
+        "감정평가사",
+        "감평사",
+        "시대에듀"
+      ],
+      "isbn": "9791143416506",
+      "published_on": "2026-08-05",
+      "source_url": "https://www.yes24.com/product/goods/193352469?ReviewYn=Y"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 도승하 감정평가관계법규 문제집",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "박문각",
+      "instructor": "도승하",
+      "aliases": [
+        "9791176495431",
+        "감정평가사",
+        "감평사",
+        "박문각"
+      ],
+      "isbn": "9791176495431",
+      "published_on": "2026-12-05",
+      "source_url": "https://m.yes24.com/goods/detail/200719685"
+    },
+    {
+      "title": "2027 해커스 감정평가사(감평사) 양기백 감정평가관계법규 1차 기본서 (감정평가사 1차 시험 대비)",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스감정평가사",
+      "instructor": "양기백",
+      "aliases": [
+        "9791176440387",
+        "감정평가사",
+        "감평사",
+        "해커스"
+      ],
+      "isbn": "9791176440387",
+      "published_on": "2026-04-17",
+      "source_url": "https://www.yes24.com/product/goods/186621440?ReviewYn=Y"
+    },
+    {
+      "title": "2027 박문각 감정평가사 1차 김희상 명품 감정평가관계법규 기본서",
+      "category": "국가고시",
+      "sub_category": "감정평가사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "김희상",
+      "aliases": [
+        "9791176491259",
+        "감정평가사",
+        "감평사",
+        "박문각"
+      ],
+      "isbn": "9791176491259",
+      "published_on": "2026-06-30",
+      "source_url": "https://m.yes24.com/goods/detail/190215555"
+    },
+    {
+      "title": "2027 간호사 문제집 08.기본",
+      "category": "국가고시",
+      "sub_category": "간호사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽 학술편찬국",
+      "aliases": [
+        "9791194995302",
+        "간호사",
+        "간호사국시"
+      ],
+      "isbn": "9791194995302",
+      "published_on": "2026-03-20",
+      "source_url": "https://www.yes24.com/product/goods/182816886"
+    },
+    {
+      "title": "2027 간호사 문제집 06.정신",
+      "category": "국가고시",
+      "sub_category": "간호사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽 학술편찬국",
+      "aliases": [
+        "9791194995289",
+        "간호사",
+        "간호사국시"
+      ],
+      "isbn": "9791194995289",
+      "published_on": "2026-03-20",
+      "source_url": "https://m.yes24.com/goods/detail/182816878"
+    },
+    {
+      "title": "2027 퍼시픽 간호사 국시대비 문제집 9 보건의료법규",
+      "category": "국가고시",
+      "sub_category": "간호사",
+      "year_tag": "2027",
+      "book_type": "N제",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽 학술편찬국",
+      "aliases": [
+        "9791194995432",
+        "간호사",
+        "간호사국시"
+      ],
+      "isbn": "9791194995432",
+      "published_on": "2026-08-20",
+      "source_url": "https://m.yes24.com/goods/detail/195125922"
+    },
+    {
+      "title": "2027 Pacific 크믈레 11-소아과 총론",
+      "category": "국가고시",
+      "sub_category": "의사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽학술국",
+      "aliases": [
+        "9791158145415",
+        "의사",
+        "의사국시"
+      ],
+      "isbn": "9791158145415",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/184400054"
+    },
+    {
+      "title": "2027 Pacific 크믈레 12-소아과 각론 1",
+      "category": "국가고시",
+      "sub_category": "의사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽학술국",
+      "aliases": [
+        "9791158145422",
+        "의사",
+        "의사국시"
+      ],
+      "isbn": "9791158145422",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/184400056"
+    },
+    {
+      "title": "2027 Pacific 크믈레 08-외과 각론",
+      "category": "국가고시",
+      "sub_category": "의사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽학술국",
+      "aliases": [
+        "9791158145385",
+        "의사",
+        "의사국시"
+      ],
+      "isbn": "9791158145385",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/184399952"
+    },
+    {
+      "title": "2027 Pacific 크믈레 16-예방의학",
+      "category": "국가고시",
+      "sub_category": "의사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "퍼시픽북스",
+      "instructor": "퍼시픽학술국",
+      "aliases": [
+        "9791158145460",
+        "의사",
+        "의사국시"
+      ],
+      "isbn": "9791158145460",
+      "published_on": "2026-03-30",
+      "source_url": "https://www.yes24.com/product/goods/184400167"
+    },
+    {
+      "title": "2026 더 CORE FINAL 치과위생사 국가시험 예상문제집",
+      "category": "국가고시",
+      "sub_category": "치과위생사",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "나래출판사",
+      "instructor": "나래e러닝아카데미",
+      "aliases": [
+        "9791171332496",
+        "치과위생사"
+      ],
+      "isbn": "9791171332496",
+      "published_on": "2026-03-05",
+      "source_url": "https://m.yes24.com/goods/detail/180210128"
+    },
+    {
+      "title": "2026 시대에듀 무단뽀 산업안전기사 실기(필답형+작업형)",
+      "category": "자격증",
+      "sub_category": "산업안전기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "황정호",
+      "aliases": [
+        "9791143410924",
+        "산업안전기사",
+        "실기",
+        "시대에듀"
+      ],
+      "isbn": "9791143410924",
+      "published_on": "2026-04-10",
+      "source_url": "https://www.yes24.com/product/goods/181863080?ReviewYn=Y"
+    },
+    {
+      "title": "2026 산업안전기사 필기 (예문에듀)",
+      "category": "자격증",
+      "sub_category": "산업안전기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "예문에듀",
+      "instructor": "최현준",
+      "aliases": [
+        "9791163865254",
+        "산업안전기사",
+        "필기",
+        "2026 산업안전기사 필기"
+      ],
+      "isbn": "9791163865254",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/166808678"
+    },
+    {
+      "title": "2026 산업안전기사 필기 (세화(박룡))",
+      "category": "자격증",
+      "sub_category": "산업안전기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "세화(박룡)",
+      "instructor": "정재수",
+      "aliases": [
+        "9788931713381",
+        "산업안전기사",
+        "필기",
+        "2026 산업안전기사 필기"
+      ],
+      "isbn": "9788931713381",
+      "published_on": "2026-01-16",
+      "source_url": "https://www.yes24.com/product/goods/152310859"
+    },
+    {
+      "title": "2026 산업안전기사 필기 기출문제집(과목별 필수이론+14개년 기출)",
+      "category": "자격증",
+      "sub_category": "산업안전기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "강윤진",
+      "aliases": [
+        "9788931585568",
+        "산업안전기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788931585568",
+      "published_on": "2026-01-07",
+      "source_url": "https://m.yes24.com/goods/detail/161536336"
+    },
+    {
+      "title": "2026 시대에듀 기출이 답이다 산업안전산업기사 필기 10개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "산업안전산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "최광희",
+      "aliases": [
+        "9791143401830",
+        "산업안전산업기사",
+        "필기",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791143401830",
+      "published_on": "2026-01-05",
+      "source_url": "https://www.yes24.com/product/goods/164704868?ReviewYn=Y"
+    },
+    {
+      "title": "2026 박문각 산업안전산업기사 필기 8개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "산업안전산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "김용원",
+      "aliases": [
+        "9791175191716",
+        "산업안전산업기사",
+        "필기",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791175191716",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/153906456"
+    },
+    {
+      "title": "2026 나합격 산업안전산업기사 필기+무료특강+온라인 CBT 문제풀이",
+      "category": "자격증",
+      "sub_category": "산업안전산업기사",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "삼원북스",
+      "instructor": "김현우",
+      "aliases": [
+        "9791194997054",
+        "산업안전산업기사",
+        "필기",
+        "나합격"
+      ],
+      "isbn": "9791194997054",
+      "published_on": "2026-01-06",
+      "source_url": "https://www.yes24.com/product/goods/153261837"
+    },
+    {
+      "title": "2026 고시넷 산업안전산업기사 필기 10년간+a기출문제집",
+      "category": "자격증",
+      "sub_category": "산업안전산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "고시넷",
+      "instructor": "정권호",
+      "aliases": [
+        "9791156469421",
+        "산업안전산업기사",
+        "필기",
+        "기출",
+        "고시넷"
+      ],
+      "isbn": "9791156469421",
+      "published_on": "2026-01-05",
+      "source_url": "https://m.yes24.com/goods/detail/163584528"
+    },
+    {
+      "title": "2026 수제비 정보처리기사 실기 기본서",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "수제비",
+      "instructor": "윤영빈",
+      "aliases": [
+        "9791199551039",
+        "정보처리기사",
+        "정처기",
+        "실기"
+      ],
+      "isbn": "9791199551039",
+      "published_on": "2025-12-08",
+      "source_url": "https://m.yes24.com/goods/detail/169807895"
+    },
+    {
+      "title": "2026 시나공 정보처리기사 실기 기본서",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140717507",
+        "정보처리기사",
+        "정처기",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140717507",
+      "published_on": "2026-02-27",
+      "source_url": "https://m.yes24.com/goods/detail/177078745"
+    },
+    {
+      "title": "2026 시나공 정보처리기사 실기 총정리",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140717934",
+        "정보처리기사",
+        "정처기",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140717934",
+      "published_on": "2026-03-23",
+      "source_url": "https://www.yes24.com/product/goods/182139061"
+    },
+    {
+      "title": "2026 이기적 정보처리기사 실기 기출 600제",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "영진닷컴",
+      "instructor": "이성행",
+      "aliases": [
+        "9788931480405",
+        "정보처리기사",
+        "정처기",
+        "실기",
+        "기출",
+        "이기적"
+      ],
+      "isbn": "9788931480405",
+      "published_on": "2026-01-15",
+      "source_url": "https://m.yes24.com/goods/detail/170523207"
+    },
+    {
+      "title": "2026 시나공 정보처리기사 필기 기본서",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140716142",
+        "정보처리기사",
+        "정처기",
+        "필기",
+        "시나공"
+      ],
+      "isbn": "9791140716142",
+      "published_on": "2025-11-24",
+      "source_url": "https://m.yes24.com/goods/detail/159574278"
+    },
+    {
+      "title": "2026 수제비 정보처리기사 필기 기본서",
+      "category": "자격증",
+      "sub_category": "정보처리기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "수제비",
+      "instructor": "윤영빈",
+      "aliases": [
+        "9791198881076",
+        "정보처리기사",
+        "정처기",
+        "필기"
+      ],
+      "isbn": "9791198881076",
+      "published_on": "2025-10-13",
+      "source_url": "https://m.yes24.com/goods/detail/158721894"
+    },
+    {
+      "title": "2026 이기적 정보처리산업기사 필기 기본서",
+      "category": "자격증",
+      "sub_category": "정보처리산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "신면철",
+      "aliases": [
+        "9788931479751",
+        "정보처리산업기사",
+        "필기",
+        "이기적"
+      ],
+      "isbn": "9788931479751",
+      "published_on": "2026-01-15",
+      "source_url": "https://www.yes24.com/product/goods/167744273"
+    },
+    {
+      "title": "2027 이기적 정보처리산업기사 필기+실기 올인원",
+      "category": "자격증",
+      "sub_category": "정보처리산업기사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "정선아",
+      "aliases": [
+        "9788931483338",
+        "정보처리산업기사",
+        "필기",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931483338",
+      "published_on": "2026-08-21",
+      "source_url": "https://www.yes24.com/product/goods/194648338?ReviewYn=Y"
+    },
+    {
+      "title": "MASTER 정보처리산업기사",
+      "category": "자격증",
+      "sub_category": "정보처리산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "BOOKK(부크크)",
+      "instructor": "서용준",
+      "aliases": [
+        "9791112376640",
+        "정보처리산업기사"
+      ],
+      "isbn": "9791112376640",
+      "published_on": "2026-11-26",
+      "source_url": "https://m.yes24.com/goods/detail/203130437"
+    },
+    {
+      "title": "2026 전기기능사 필기",
+      "category": "자격증",
+      "sub_category": "전기기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "이재원",
+      "aliases": [
+        "9791169673471",
+        "전기기능사",
+        "필기"
+      ],
+      "isbn": "9791169673471",
+      "published_on": "2026-01-20",
+      "source_url": "https://m.yes24.com/goods/detail/167406146"
+    },
+    {
+      "title": "2026 전기기능사 필기 총정리",
+      "category": "자격증",
+      "sub_category": "전기기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "일진사",
+      "instructor": "김평식",
+      "aliases": [
+        "9788942920846",
+        "전기기능사",
+        "필기"
+      ],
+      "isbn": "9788942920846",
+      "published_on": "2026-02-15",
+      "source_url": "https://www.yes24.com/product/goods/177227741"
+    },
+    {
+      "title": "2026 전기기능사 필기 900제",
+      "category": "자격증",
+      "sub_category": "전기기능사",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "시스컴",
+      "instructor": "강성원",
+      "aliases": [
+        "9791169417846",
+        "전기기능사",
+        "필기"
+      ],
+      "isbn": "9791169417846",
+      "published_on": "2026-01-05",
+      "source_url": "https://www.yes24.com/product/goods/159520564"
+    },
+    {
+      "title": "2026 전기기능사 필기 최근7년간 기출문제",
+      "category": "자격증",
+      "sub_category": "전기기능사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "이재원",
+      "aliases": [
+        "9791169673488",
+        "전기기능사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791169673488",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/168226358"
+    },
+    {
+      "title": "2026 시대에듀 현직 교사 무료 강의가 있는 전기기능사 필기+실기 한권합격",
+      "category": "자격증",
+      "sub_category": "전기기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "김민우",
+      "aliases": [
+        "9791138397872",
+        "전기기능사",
+        "필기",
+        "실기",
+        "시대에듀"
+      ],
+      "isbn": "9791138397872",
+      "published_on": "2026-01-05",
+      "source_url": "https://www.yes24.com/product/goods/152372743?ReviewYn=Y"
+    },
+    {
+      "title": "2026 에듀윌 전기 전기기사 실기 20개년 기출문제집+무료특강",
+      "category": "자격증",
+      "sub_category": "전기기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "에듀윌 전기수험연구소",
+      "aliases": [
+        "9791136040749",
+        "전기기사",
+        "실기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136040749",
+      "published_on": "2026-01-05",
+      "source_url": "https://www.yes24.com/product/goods/170511400"
+    },
+    {
+      "title": "2027 에듀윌 전기기사 필기 7+3개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "전기기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "에듀윌 전기수험연구소",
+      "aliases": [
+        "9791136043566",
+        "전기기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136043566",
+      "published_on": "2026-09-01",
+      "source_url": "https://m.yes24.com/goods/detail/195475346"
+    },
+    {
+      "title": "2026 전기기사 필기 7개년 기출문제집+합격컷 통과플랜",
+      "category": "자격증",
+      "sub_category": "전기기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "김영북스",
+      "instructor": "전기기사 합격콘텐츠연구소",
+      "aliases": [
+        "9791173490958",
+        "전기기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791173490958",
+      "published_on": "2026-01-06",
+      "source_url": "https://m.yes24.com/goods/detail/171428428"
+    },
+    {
+      "title": "2026 전기산업기사 실기",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "윤조",
+      "instructor": "김상훈",
+      "aliases": [
+        "9791194702290",
+        "전기산업기사",
+        "실기"
+      ],
+      "isbn": "9791194702290",
+      "published_on": "2026-01-01",
+      "source_url": "https://www.yes24.com/product/goods/172825449"
+    },
+    {
+      "title": "2027 에듀윌 전기산업기사 필기 7개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "에듀윌 전기수험연구소",
+      "aliases": [
+        "9791136043573",
+        "전기산업기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136043573",
+      "published_on": "2026-09-01",
+      "source_url": "https://m.yes24.com/goods/detail/195475573"
+    },
+    {
+      "title": "2026 전기산업기사 필기 2025~2018",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "윤조",
+      "instructor": "김상훈",
+      "aliases": [
+        "9791194702139",
+        "전기산업기사",
+        "필기"
+      ],
+      "isbn": "9791194702139",
+      "published_on": "2025-10-01",
+      "source_url": "https://www.yes24.com/product/goods/154343441"
+    },
+    {
+      "title": "2026 핵담 전기산업기사 실기 출제유형별 기출문제집",
+      "category": "자격증",
+      "sub_category": "전기산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "전수기",
+      "aliases": [
+        "9788931514391",
+        "전기산업기사",
+        "실기",
+        "기출"
+      ],
+      "isbn": "9788931514391",
+      "published_on": "2026-03-25",
+      "source_url": "https://m.yes24.com/goods/detail/183756782"
+    },
+    {
+      "title": "2027 에듀윌 일반기계기사 필기 8개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "일반기계기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "이상복",
+      "aliases": [
+        "9791136044334",
+        "일반기계기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136044334",
+      "published_on": "2026-09-28",
+      "source_url": "https://www.yes24.com/product/goods/196904791"
+    },
+    {
+      "title": "2026 일반기계기사 필기",
+      "category": "자격증",
+      "sub_category": "일반기계기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "예문사",
+      "instructor": "박성일",
+      "aliases": [
+        "9788927459095",
+        "일반기계기사",
+        "필기"
+      ],
+      "isbn": "9788927459095",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/150166743"
+    },
+    {
+      "title": "2026 일반기계기사 필답형 실기",
+      "category": "자격증",
+      "sub_category": "일반기계기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "구민사",
+      "instructor": "김영기",
+      "aliases": [
+        "9791168756601",
+        "일반기계기사",
+        "실기"
+      ],
+      "isbn": "9791168756601",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/170369517"
+    },
+    {
+      "title": "2026 시대에듀 건축기사 필기 7개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "이문호",
+      "aliases": [
+        "9791143400307",
+        "건축기사",
+        "필기",
+        "기출",
+        "시대에듀"
+      ],
+      "isbn": "9791143400307",
+      "published_on": "2026-01-05",
+      "source_url": "https://www.yes24.com/product/goods/162971572"
+    },
+    {
+      "title": "2026 에듀윌 건축기사 10+2개년 필기 기출문제집",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "최하진",
+      "aliases": [
+        "9791136039620",
+        "건축기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136039620",
+      "published_on": "2025-10-16",
+      "source_url": "https://www.yes24.com/product/goods/159190279"
+    },
+    {
+      "title": "2026 스마트 10개년 과년도 건축기사 실기",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "안병관",
+      "aliases": [
+        "9788931512373",
+        "건축기사",
+        "실기"
+      ],
+      "isbn": "9788931512373",
+      "published_on": "2026-04-01",
+      "source_url": "https://www.yes24.com/product/goods/184317874"
+    },
+    {
+      "title": "2026 하이패스 건축기사 필기 기출문제집",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "서울고시각",
+      "instructor": "안남식",
+      "aliases": [
+        "9788952651303",
+        "건축기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788952651303",
+      "published_on": "2025-09-20",
+      "source_url": "https://www.yes24.com/product/goods/151789369"
+    },
+    {
+      "title": "2026 건축기사 실기 The Bible",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "한솔아카데미",
+      "instructor": "안광호",
+      "aliases": [
+        "9791166548161",
+        "건축기사",
+        "실기"
+      ],
+      "isbn": "9791166548161",
+      "published_on": "2026-01-29",
+      "source_url": "https://www.yes24.com/product/goods/174331927"
+    },
+    {
+      "title": "2027 하이패스 건축기사 필기 기출문제집",
+      "category": "자격증",
+      "sub_category": "건축기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "서울고시각",
+      "instructor": "안남식",
+      "aliases": [
+        "9788952653383",
+        "건축기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788952653383",
+      "published_on": "2026-09-10",
+      "source_url": "https://www.yes24.com/product/goods/191533325"
+    },
+    {
+      "title": "2026 토목기사 필기 최근 기출문제",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "세진북스",
+      "instructor": "손영선",
+      "aliases": [
+        "9791157458011",
+        "토목기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791157458011",
+      "published_on": "2026-01-15",
+      "source_url": "https://www.yes24.com/product/goods/171358380"
+    },
+    {
+      "title": "2026 토목기사 필기",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "세진북스",
+      "instructor": "손영선",
+      "aliases": [
+        "9791157458004",
+        "토목기사",
+        "필기"
+      ],
+      "isbn": "9791157458004",
+      "published_on": "2026-01-15",
+      "source_url": "https://www.yes24.com/product/goods/171357163"
+    },
+    {
+      "title": "2026 토목기사 실기",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "건기원",
+      "instructor": "박영태",
+      "aliases": [
+        "9791157679218",
+        "토목기사",
+        "실기"
+      ],
+      "isbn": "9791157679218",
+      "published_on": "2026-02-10",
+      "source_url": "https://www.yes24.com/product/goods/176455745"
+    },
+    {
+      "title": "2026 토목기사실기 14개년 과년도문제해설",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "한솔아카데미",
+      "instructor": "김태선",
+      "aliases": [
+        "9791166548703",
+        "토목기사",
+        "실기"
+      ],
+      "isbn": "9791166548703",
+      "published_on": "2026-03-19",
+      "source_url": "https://www.yes24.com/product/goods/183908363"
+    },
+    {
+      "title": "2026 토목기사 필기 과년도 10개년 문제풀이",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "예문사",
+      "instructor": "조준호",
+      "aliases": [
+        "9788927462088",
+        "토목기사",
+        "필기"
+      ],
+      "isbn": "9788927462088",
+      "published_on": "2026-04-10",
+      "source_url": "https://www.yes24.com/product/goods/184282837"
+    },
+    {
+      "title": "이승현 토목직 가벼운 상하수도 토목기사 기출문제집",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "탈탈토목",
+      "instructor": "이승현",
+      "aliases": [
+        "9791199817081",
+        "토목기사",
+        "토목직",
+        "기출"
+      ],
+      "isbn": "9791199817081",
+      "published_on": "2026-11-03",
+      "source_url": "https://m.yes24.com/goods/detail/201066637"
+    },
+    {
+      "title": "2026 토목기사실기+동영상교재",
+      "category": "자격증",
+      "sub_category": "토목기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "한솔아카데미",
+      "instructor": "김태선",
+      "aliases": [
+        "9791166548239",
+        "토목기사",
+        "실기"
+      ],
+      "isbn": "9791166548239",
+      "published_on": "2026-01-28",
+      "source_url": "https://www.yes24.com/product/goods/175172056"
+    },
+    {
+      "title": "2026 에듀윌 소방설비기사 전기 기출문제집 필기",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "손익희",
+      "aliases": [
+        "9791136037466",
+        "소방설비기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136037466",
+      "published_on": "2025-05-22",
+      "source_url": "https://www.yes24.com/product/goods/146854932"
+    },
+    {
+      "title": "2027 에듀윌 소방설비기사 필기 전기 8개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "손익희",
+      "aliases": [
+        "9791136042705",
+        "소방설비기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136042705",
+      "published_on": "2026-06-09",
+      "source_url": "https://m.yes24.com/goods/detail/191025626"
+    },
+    {
+      "title": "2026 찐합격 소방설비기사 실기 (기계4) 본문 및 13개년 과년도",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "공하성",
+      "aliases": [
+        "9788931514148",
+        "소방설비기사",
+        "실기"
+      ],
+      "isbn": "9788931514148",
+      "published_on": "2026-01-28",
+      "source_url": "https://www.yes24.com/product/goods/174728623"
+    },
+    {
+      "title": "2026 대해부 12개년 기출문제 소방설비기사 실기 전기",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "공하성",
+      "aliases": [
+        "9788931513844",
+        "소방설비기사",
+        "실기",
+        "기출"
+      ],
+      "isbn": "9788931513844",
+      "published_on": "2026-04-06",
+      "source_url": "https://m.yes24.com/goods/detail/184670915"
+    },
+    {
+      "title": "2026 에듀윌 소방설비기사 필기 전기×기계 (소방원론+소방관계법규)",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "에듀윌",
+      "instructor": "손익희",
+      "aliases": [
+        "9791136038012",
+        "소방설비기사",
+        "필기",
+        "에듀윌"
+      ],
+      "isbn": "9791136038012",
+      "published_on": "2025-09-15",
+      "source_url": "https://www.yes24.com/product/goods/153904062"
+    },
+    {
+      "title": "2027 초격차 소방설비기사 과년도 10+4개년 실기 전기",
+      "category": "자격증",
+      "sub_category": "소방설비기사",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "모아교육그룹",
+      "instructor": "황모아",
+      "aliases": [
+        "9791168047518",
+        "소방설비기사",
+        "실기"
+      ],
+      "isbn": "9791168047518",
+      "published_on": "2027-01-01",
+      "source_url": "https://m.yes24.com/goods/detail/202798261"
+    },
+    {
+      "title": "2026 위험물산업기사 필기 기출문제집+핵심이론 무료동영상",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "세화(박룡)",
+      "instructor": "김재호",
+      "aliases": [
+        "9788931713558",
+        "위험물산업기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788931713558",
+      "published_on": "2026-01-12",
+      "source_url": "https://m.yes24.com/goods/detail/160657990"
+    },
+    {
+      "title": "2026 위험물산업기사 실기시험문제",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "크라운출판사",
+      "instructor": "이보상",
+      "aliases": [
+        "9788940649329",
+        "위험물산업기사",
+        "실기"
+      ],
+      "isbn": "9788940649329",
+      "published_on": "2025-09-10",
+      "source_url": "https://www.yes24.com/product/goods/151685227"
+    },
+    {
+      "title": "2026 한번에 합격하는 위험물산업기사 기출문제집 필기",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "박수경",
+      "aliases": [
+        "9788931585285",
+        "위험물산업기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788931585285",
+      "published_on": "2026-01-07",
+      "source_url": "https://m.yes24.com/goods/detail/171019213"
+    },
+    {
+      "title": "위험물산업기사 필기 + 실기",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "세진북스",
+      "instructor": "강석민",
+      "aliases": [
+        "9791157458325",
+        "위험물산업기사",
+        "필기",
+        "실기"
+      ],
+      "isbn": "9791157458325",
+      "published_on": "2026-01-25",
+      "source_url": "https://www.yes24.com/product/goods/176912249"
+    },
+    {
+      "title": "2026 위험물산업기사 필기 최근10년간 기출문제",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "이덕수",
+      "aliases": [
+        "9791169673532",
+        "위험물산업기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791169673532",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/167406124"
+    },
+    {
+      "title": "2026 박문각 취밥러 위험물산업기사 필기 8개년 기출문제집",
+      "category": "자격증",
+      "sub_category": "위험물산업기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "김연진",
+      "aliases": [
+        "9791172629519",
+        "위험물산업기사",
+        "필기",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791172629519",
+      "published_on": "2025-07-30",
+      "source_url": "https://www.yes24.com/product/goods/149103733?ReviewYn=Y"
+    },
+    {
+      "title": "2026 고시넷 건설안전기사 필기 10년간+a 기출문제집",
+      "category": "자격증",
+      "sub_category": "건설안전기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "고시넷",
+      "instructor": "정권호",
+      "aliases": [
+        "9791156469513",
+        "건설안전기사",
+        "필기",
+        "기출",
+        "고시넷"
+      ],
+      "isbn": "9791156469513",
+      "published_on": "2026-01-26",
+      "source_url": "https://www.yes24.com/product/goods/168841521"
+    },
+    {
+      "title": "2026 한번에 합격하는 건설안전기사 기출문제집 필기",
+      "category": "자격증",
+      "sub_category": "건설안전기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "성안당",
+      "instructor": "강윤진",
+      "aliases": [
+        "9788931585575",
+        "건설안전기사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9788931585575",
+      "published_on": "2026-01-07",
+      "source_url": "https://m.yes24.com/goods/detail/168228371"
+    },
+    {
+      "title": "2026 에듀윌 건설안전기사 필기 기출문제집",
+      "category": "자격증",
+      "sub_category": "건설안전기사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "에듀윌",
+      "instructor": "김충민",
+      "aliases": [
+        "9791136039873",
+        "건설안전기사",
+        "필기",
+        "기출",
+        "에듀윌"
+      ],
+      "isbn": "9791136039873",
+      "published_on": "2025-10-30",
+      "source_url": "https://www.yes24.com/product/goods/161409178"
+    },
+    {
+      "title": "2026 가스산업기사 필기 (세진북스)",
+      "category": "자격증",
+      "sub_category": "가스산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "세진북스",
+      "instructor": "가스연구회",
+      "aliases": [
+        "9791157457748",
+        "가스산업기사",
+        "필기",
+        "2026 가스산업기사 필기"
+      ],
+      "isbn": "9791157457748",
+      "published_on": "2026-01-10",
+      "source_url": "https://www.yes24.com/product/goods/167452963"
+    },
+    {
+      "title": "2026 가스기사 필기",
+      "category": "자격증",
+      "sub_category": "가스기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "세진북스",
+      "instructor": "가스연구회",
+      "aliases": [
+        "9791157457700",
+        "가스기사",
+        "필기"
+      ],
+      "isbn": "9791157457700",
+      "published_on": "2026-01-10",
+      "source_url": "https://www.yes24.com/product/goods/167452953"
+    },
+    {
+      "title": "2026 가스산업기사 필기 (예문사 · 권오수)",
+      "category": "자격증",
+      "sub_category": "가스산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "예문사",
+      "instructor": "권오수",
+      "aliases": [
+        "9788927460145",
+        "가스산업기사",
+        "필기",
+        "2026 가스산업기사 필기"
+      ],
+      "isbn": "9788927460145",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/163146063"
+    },
+    {
+      "title": "2026 가스기사&산업기사 실기",
+      "category": "자격증",
+      "sub_category": "가스기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "일진사",
+      "instructor": "서상희",
+      "aliases": [
+        "9788942920792",
+        "가스기사",
+        "실기"
+      ],
+      "isbn": "9788942920792",
+      "published_on": "2026-01-25",
+      "source_url": "https://www.yes24.com/product/goods/176463949"
+    },
+    {
+      "title": "2026 더플러스 가스산업기사 실기",
+      "category": "자격증",
+      "sub_category": "가스산업기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "성안당",
+      "instructor": "양용석",
+      "aliases": [
+        "9788931585704",
+        "가스산업기사",
+        "실기"
+      ],
+      "isbn": "9788931585704",
+      "published_on": "2026-04-08",
+      "source_url": "https://www.yes24.com/product/goods/184670916"
+    },
+    {
+      "title": "2026 가스기사 실기",
+      "category": "자격증",
+      "sub_category": "가스기사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "일진사",
+      "instructor": "서상희",
+      "aliases": [
+        "9788942920815",
+        "가스기사",
+        "실기"
+      ],
+      "isbn": "9788942920815",
+      "published_on": "2026-02-25",
+      "source_url": "https://m.yes24.com/goods/detail/176523190"
+    },
+    {
+      "title": "2026 제과제빵기능사 실기 (종이향기)",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "종이향기",
+      "instructor": "김연진",
+      "aliases": [
+        "9791174910110",
+        "제과·제빵기능사",
+        "실기",
+        "2026 제과제빵기능사 실기"
+      ],
+      "isbn": "9791174910110",
+      "published_on": "2025-09-10",
+      "source_url": "https://www.yes24.com/product/goods/153910037"
+    },
+    {
+      "title": "2026 제과제빵기능사 실기 (신지원)",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "신지원",
+      "instructor": "신인희",
+      "aliases": [
+        "9791166336638",
+        "제과·제빵기능사",
+        "실기",
+        "2026 제과제빵기능사 실기"
+      ],
+      "isbn": "9791166336638",
+      "published_on": "2026-05-10",
+      "source_url": "https://www.yes24.com/product/goods/188912532"
+    },
+    {
+      "title": "2026 제과제빵기능사 필기 총정리문제",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "양혜영",
+      "aliases": [
+        "9791169672658",
+        "제과·제빵기능사",
+        "필기"
+      ],
+      "isbn": "9791169672658",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/161440411"
+    },
+    {
+      "title": "2026 원큐패스 제과제빵기능사 실기",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "다락원",
+      "instructor": "김성영",
+      "aliases": [
+        "9788927775140",
+        "제과·제빵기능사",
+        "실기"
+      ],
+      "isbn": "9788927775140",
+      "published_on": "2026-01-10",
+      "source_url": "https://m.yes24.com/goods/detail/173943523"
+    },
+    {
+      "title": "2026 제과제빵기능사 필기",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "제과제빵연구회",
+      "aliases": [
+        "9791169672634",
+        "제과·제빵기능사",
+        "필기"
+      ],
+      "isbn": "9791169672634",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/160310290"
+    },
+    {
+      "title": "2026 원큐패스 합격특강 제과제빵기능사 실기",
+      "category": "자격증",
+      "sub_category": "제과·제빵기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "다락원",
+      "instructor": "이지선",
+      "aliases": [
+        "9788927775171",
+        "제과·제빵기능사",
+        "실기"
+      ],
+      "isbn": "9788927775171",
+      "published_on": "2026-01-10",
+      "source_url": "https://www.yes24.com/product/goods/173943516"
+    },
+    {
+      "title": "2026 NCS 한식조리기능사 실기시험문제",
+      "category": "자격증",
+      "sub_category": "한식조리기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "크라운출판사",
+      "instructor": "노수정",
+      "aliases": [
+        "9788940649763",
+        "한식조리기능사",
+        "실기"
+      ],
+      "isbn": "9788940649763",
+      "published_on": "2026-01-10",
+      "source_url": "https://www.yes24.com/product/goods/168550514"
+    },
+    {
+      "title": "2026 한식조리기능사 실기시험문제",
+      "category": "자격증",
+      "sub_category": "한식조리기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "책과상상(행복한상상)",
+      "instructor": "이가희",
+      "aliases": [
+        "9791169672603",
+        "한식조리기능사",
+        "실기"
+      ],
+      "isbn": "9791169672603",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/173652868"
+    },
+    {
+      "title": "한식조리기능사 필기",
+      "category": "자격증",
+      "sub_category": "한식조리기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "백산출판사",
+      "instructor": "(사)한국식음료외식조리교육협회",
+      "aliases": [
+        "9791173853005",
+        "한식조리기능사",
+        "필기"
+      ],
+      "isbn": "9791173853005",
+      "published_on": "2026-10-30",
+      "source_url": "https://m.yes24.com/goods/detail/199843313"
+    },
+    {
+      "title": "2026 이기적 한식조리기능사 필기+실기 올인원",
+      "category": "자격증",
+      "sub_category": "한식조리기능사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "최경선",
+      "aliases": [
+        "9788931479515",
+        "한식조리기능사",
+        "필기",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931479515",
+      "published_on": "2026-02-13",
+      "source_url": "https://www.yes24.com/product/goods/175894130"
+    },
+    {
+      "title": "2027 한 권으로 끝내는 시나공 컴활 2급 필기+실기 (컴퓨터활용능력 2급)",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140720521",
+        "컴퓨터활용능력",
+        "컴활",
+        "필기",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140720521",
+      "published_on": "2026-10-12",
+      "source_url": "https://www.yes24.com/product/goods/196903954"
+    },
+    {
+      "title": "2026 시나공 컴퓨터활용능력 2급 필기 총정리",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140715107",
+        "컴퓨터활용능력",
+        "컴활",
+        "필기",
+        "시나공"
+      ],
+      "isbn": "9791140715107",
+      "published_on": "2025-08-04",
+      "source_url": "https://m.yes24.com/goods/detail/149874853"
+    },
+    {
+      "title": "2026 시나공 컴퓨터활용능력2급 실기 기본서",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140714933",
+        "컴퓨터활용능력",
+        "컴활",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140714933",
+      "published_on": "2025-07-21",
+      "source_url": "https://m.yes24.com/goods/detail/149142924"
+    },
+    {
+      "title": "2026 한 권으로 끝내는 시나공 컴활 2급 필기+실기 (컴퓨터활용능력 2급)",
+      "category": "자격증",
+      "sub_category": "컴퓨터활용능력",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140715886",
+        "컴퓨터활용능력",
+        "컴활",
+        "필기",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140715886",
+      "published_on": "2025-10-15",
+      "source_url": "https://www.yes24.com/product/goods/155514750"
+    },
+    {
+      "title": "2026 이기적 워드프로세서 실기 기본서",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "송재현",
+      "aliases": [
+        "9788931479591",
+        "워드프로세서",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931479591",
+      "published_on": "2025-08-29",
+      "source_url": "https://www.yes24.com/product/goods/150633837"
+    },
+    {
+      "title": "2027 이기적 워드프로세서 필기+실기 올인원",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "송재현",
+      "aliases": [
+        "9788931483628",
+        "워드프로세서",
+        "필기",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931483628",
+      "published_on": "2026-09-14",
+      "source_url": "https://www.yes24.com/product/goods/195413175"
+    },
+    {
+      "title": "2026 이기적 워드프로세서 필기 기본서",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "이상미",
+      "aliases": [
+        "9788931479614",
+        "워드프로세서",
+        "필기",
+        "이기적"
+      ],
+      "isbn": "9788931479614",
+      "published_on": "2025-09-26",
+      "source_url": "https://www.yes24.com/product/goods/152946761"
+    },
+    {
+      "title": "2026 시나공 워드프로세서 필기 기본서",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140713707",
+        "워드프로세서",
+        "필기",
+        "시나공"
+      ],
+      "isbn": "9791140713707",
+      "published_on": "2025-06-16",
+      "source_url": "https://www.yes24.com/product/goods/147562303"
+    },
+    {
+      "title": "2026 이기적 워드프로세서 필기 최신문제집",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2026",
+      "book_type": "N제",
+      "academy": "영진닷컴",
+      "instructor": "김옥남",
+      "aliases": [
+        "9788931479584",
+        "워드프로세서",
+        "필기",
+        "이기적"
+      ],
+      "isbn": "9788931479584",
+      "published_on": "2025-07-25",
+      "source_url": "https://www.yes24.com/product/goods/148412856?ReviewYn=Y"
+    },
+    {
+      "title": "2026 이기적 워드프로세서 실기 기본서 (스프링)",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "영진닷컴",
+      "instructor": "송재현",
+      "aliases": [
+        "9788931479607",
+        "워드프로세서",
+        "실기",
+        "이기적"
+      ],
+      "isbn": "9788931479607",
+      "published_on": "2025-08-29",
+      "source_url": "https://www.yes24.com/product/goods/151161053"
+    },
+    {
+      "title": "2027 한 권으로 끝내는 시나공 워드 필기+실기 (워드프로세서)",
+      "category": "자격증",
+      "sub_category": "워드프로세서",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "길벗",
+      "instructor": "길벗알앤디",
+      "aliases": [
+        "9791140720804",
+        "워드프로세서",
+        "필기",
+        "실기",
+        "시나공"
+      ],
+      "isbn": "9791140720804",
+      "published_on": "2026-11-02",
+      "source_url": "https://m.yes24.com/goods/detail/198966750"
+    },
+    {
+      "title": "이지패스 2026 SQLD SQL 개발자",
+      "category": "자격증",
+      "sub_category": "SQLD",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "위키북스",
+      "instructor": "전용문",
+      "aliases": [
+        "9791158396589",
+        "SQLD",
+        "SQL 개발자"
+      ],
+      "isbn": "9791158396589",
+      "published_on": "2026-01-16",
+      "source_url": "https://www.yes24.com/product/goods/172737488"
+    },
+    {
+      "title": "2026 아이리포 SQL 개발자 SQLD 모든 것",
+      "category": "자격증",
+      "sub_category": "SQLD",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "아이리포",
+      "instructor": "조용학",
+      "aliases": [
+        "9791193747094",
+        "SQLD",
+        "SQL 개발자"
+      ],
+      "isbn": "9791193747094",
+      "published_on": "2026-01-02",
+      "source_url": "https://m.yes24.com/goods/detail/169416471"
+    },
+    {
+      "title": "2027 이기적 SQLD SQL 개발자 이론+기출문제",
+      "category": "자격증",
+      "sub_category": "SQLD",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "영진닷컴",
+      "instructor": "강태우",
+      "aliases": [
+        "9788931483000",
+        "SQLD",
+        "SQL 개발자",
+        "기출",
+        "이기적"
+      ],
+      "isbn": "9788931483000",
+      "published_on": "2026-10-12",
+      "source_url": "https://www.yes24.com/product/goods/196521682"
+    },
+    {
+      "title": "2026 에듀윌 SQLD SQL 개발자 2주끝장+무료특강",
+      "category": "자격증",
+      "sub_category": "SQLD",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "에듀윌",
+      "instructor": "김남규",
+      "aliases": [
+        "9791136040596",
+        "SQLD",
+        "SQL 개발자",
+        "에듀윌"
+      ],
+      "isbn": "9791136040596",
+      "published_on": "2026-02-11",
+      "source_url": "https://www.yes24.com/product/goods/172870448"
+    },
+    {
+      "title": "2026 박문각 SQL 개발자 SQLD 기출원스톱 400제+무료특강",
+      "category": "자격증",
+      "sub_category": "SQLD",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "박문각",
+      "instructor": "윤소정",
+      "aliases": [
+        "9791175194540",
+        "SQLD",
+        "SQL 개발자",
+        "기출",
+        "박문각"
+      ],
+      "isbn": "9791175194540",
+      "published_on": "2026-02-10",
+      "source_url": "https://m.yes24.com/goods/detail/169483185"
+    },
+    {
+      "title": "2026 최신개정 ADsP 데이터분석 준전문가",
+      "category": "자격증",
+      "sub_category": "ADsP",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "데이터에듀",
+      "instructor": "윤종식",
+      "aliases": [
+        "9791193672389",
+        "ADsP",
+        "데이터분석 준전문가"
+      ],
+      "isbn": "9791193672389",
+      "published_on": "2025-12-26",
+      "source_url": "https://m.yes24.com/goods/detail/169670506"
+    },
+    {
+      "title": "이지패스 2026 ADsP 데이터분석 준전문가",
+      "category": "자격증",
+      "sub_category": "ADsP",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "위키북스",
+      "instructor": "박현민",
+      "aliases": [
+        "9791158396510",
+        "ADsP",
+        "데이터분석 준전문가"
+      ],
+      "isbn": "9791158396510",
+      "published_on": "2026-01-02",
+      "source_url": "https://www.yes24.com/product/goods/167744276"
+    },
+    {
+      "title": "2026 에듀윌 ADsP 데이터분석 준전문가 2주끝장",
+      "category": "자격증",
+      "sub_category": "ADsP",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "에듀윌",
+      "instructor": "윤소영",
+      "aliases": [
+        "9791136040121",
+        "ADsP",
+        "데이터분석 준전문가",
+        "에듀윌"
+      ],
+      "isbn": "9791136040121",
+      "published_on": "2026-01-11",
+      "source_url": "https://www.yes24.com/product/goods/170512159"
+    },
+    {
+      "title": "알고보면 쉬운 ADsP",
+      "category": "자격증",
+      "sub_category": "ADsP",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "알고북스",
+      "instructor": "데이터코드연구소",
+      "aliases": [
+        "9791199269033",
+        "ADsP",
+        "데이터분석 준전문가"
+      ],
+      "isbn": "9791199269033",
+      "published_on": "2026-11-30",
+      "source_url": "https://www.yes24.com/product/goods/196822752"
+    },
+    {
+      "title": "2026 CLASS 전산회계 2급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "나눔클래스",
+      "instructor": "손현삼",
+      "aliases": [
+        "9791194800095",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9791194800095",
+      "published_on": "2026-01-23",
+      "source_url": "https://www.yes24.com/product/goods/177702139"
+    },
+    {
+      "title": "2026 LOGIN 전산회계 2급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "어울림(수험서)",
+      "instructor": "김영철",
+      "aliases": [
+        "9788962399875",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9788962399875",
+      "published_on": "2026-01-02",
+      "source_url": "https://www.yes24.com/product/goods/167463536"
+    },
+    {
+      "title": "2026 이패스 전산세무 2급 (이론+실무+최신기출)",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "이패스코리아",
+      "instructor": "차지연",
+      "aliases": [
+        "9791172094355",
+        "전산세무회계",
+        "전산회계",
+        "전산세무",
+        "기출"
+      ],
+      "isbn": "9791172094355",
+      "published_on": "2026-03-19",
+      "source_url": "https://www.yes24.com/product/goods/182997405"
+    },
+    {
+      "title": "2026 PERFECT 전산회계 1급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "도서출판배움",
+      "instructor": "황향숙",
+      "aliases": [
+        "9791189986674",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9791189986674",
+      "published_on": "2026-01-19",
+      "source_url": "https://m.yes24.com/goods/detail/175311961"
+    },
+    {
+      "title": "2026 LOGIN 전산세무 2급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "어울림(수험서)",
+      "instructor": "김영철",
+      "aliases": [
+        "9791176160025",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9791176160025",
+      "published_on": "2026-01-30",
+      "source_url": "https://www.yes24.com/product/goods/176442199"
+    },
+    {
+      "title": "2026 전산회계 2급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "나눔A&T",
+      "instructor": "이상엽",
+      "aliases": [
+        "9788968914461",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9788968914461",
+      "published_on": "2026-01-20",
+      "source_url": "https://www.yes24.com/product/goods/176128943"
+    },
+    {
+      "title": "2026 CLASS 전산회계 1급",
+      "category": "자격증",
+      "sub_category": "전산세무회계",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "나눔클래스",
+      "instructor": "손현삼",
+      "aliases": [
+        "9791194800088",
+        "전산세무회계",
+        "전산회계",
+        "전산세무"
+      ],
+      "isbn": "9791194800088",
+      "published_on": "2026-01-19",
+      "source_url": "https://www.yes24.com/product/goods/177702135"
+    },
+    {
+      "title": "2026 직업상담사 2급 필기 기출문제집",
+      "category": "자격증",
+      "sub_category": "직업상담사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "나눔book",
+      "instructor": "김형준",
+      "aliases": [
+        "9791191871685",
+        "직업상담사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791191871685",
+      "published_on": "2025-12-04",
+      "source_url": "https://www.yes24.com/product/goods/168378692"
+    },
+    {
+      "title": "2026 직업상담사 2급 1차 필기 한권끝장 기출문제집 100%무료강의",
+      "category": "자격증",
+      "sub_category": "직업상담사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "종이향기",
+      "instructor": "신의손",
+      "aliases": [
+        "9791174910516",
+        "직업상담사",
+        "필기",
+        "기출"
+      ],
+      "isbn": "9791174910516",
+      "published_on": "2026-01-02",
+      "source_url": "https://www.yes24.com/product/goods/167893321"
+    },
+    {
+      "title": "2026 직업상담사 2급 실기 기출문제집",
+      "category": "자격증",
+      "sub_category": "직업상담사",
+      "year_tag": "2026",
+      "book_type": "기출",
+      "academy": "나눔book",
+      "instructor": "김형준",
+      "aliases": [
+        "9791191871715",
+        "직업상담사",
+        "실기",
+        "기출"
+      ],
+      "isbn": "9791191871715",
+      "published_on": "2025-12-31",
+      "source_url": "https://www.yes24.com/product/goods/171801547"
+    },
+    {
+      "title": "2026 직업상담사 2급 [2차 실기]",
+      "category": "자격증",
+      "sub_category": "직업상담사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "서원각",
+      "instructor": "박선주",
+      "aliases": [
+        "9791125746171",
+        "직업상담사",
+        "실기"
+      ],
+      "isbn": "9791125746171",
+      "published_on": "2026-01-30",
+      "source_url": "https://www.yes24.com/product/goods/174331482"
+    },
+    {
+      "title": "2026 한 달 완성 직업상담사 2급",
+      "category": "자격증",
+      "sub_category": "직업상담사",
+      "year_tag": "2026",
+      "book_type": "개념서",
+      "academy": "합격공방",
+      "instructor": "이정직",
+      "aliases": [
+        "9791199670600",
+        "직업상담사"
+      ],
+      "isbn": "9791199670600",
+      "published_on": "2026-04-10",
+      "source_url": "https://www.yes24.com/product/goods/188859252"
+    },
+    {
+      "title": "2027 에듀윌 주택관리사 2차 기본서 주택관리관계법규",
+      "category": "자격증",
+      "sub_category": "주택관리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "에듀윌",
+      "instructor": "윤동섭",
+      "aliases": [
+        "9791136044235",
+        "주택관리사",
+        "에듀윌"
+      ],
+      "isbn": "9791136044235",
+      "published_on": "2026-10-26",
+      "source_url": "https://www.yes24.com/product/goods/199438818"
+    },
+    {
+      "title": "2027 해커스 주택관리사 1차 기본서 민법",
+      "category": "자격증",
+      "sub_category": "주택관리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스주택관리사",
+      "instructor": "정동섭",
+      "aliases": [
+        "9791176447553",
+        "주택관리사",
+        "민법",
+        "해커스"
+      ],
+      "isbn": "9791176447553",
+      "published_on": "2026-08-19",
+      "source_url": "https://www.yes24.com/product/goods/195087925"
+    },
+    {
+      "title": "2027 해커스 주택관리사 1차 기본서 회계원리",
+      "category": "자격증",
+      "sub_category": "주택관리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스주택관리사",
+      "instructor": "강양구",
+      "aliases": [
+        "9791176447539",
+        "주택관리사",
+        "회계원리",
+        "해커스"
+      ],
+      "isbn": "9791176447539",
+      "published_on": "2026-08-19",
+      "source_url": "https://www.yes24.com/product/goods/195087865"
+    },
+    {
+      "title": "2027 EBS 랜드하나 주택관리사 기본서 1차 세트",
+      "category": "자격증",
+      "sub_category": "주택관리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "랜드하나",
+      "instructor": "랜드하나 수험연구소",
+      "aliases": [
+        "9791124572245",
+        "주택관리사"
+      ],
+      "isbn": "9791124572245",
+      "published_on": "2026-09-30",
+      "source_url": "https://m.yes24.com/goods/detail/197656246"
+    },
+    {
+      "title": "2027 해커스 주택관리사 1차 기본서 공동주택시설개론",
+      "category": "자격증",
+      "sub_category": "주택관리사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "해커스주택관리사",
+      "instructor": "이강일",
+      "aliases": [
+        "9791176447546",
+        "주택관리사",
+        "해커스"
+      ],
+      "isbn": "9791176447546",
+      "published_on": "2026-08-19",
+      "source_url": "https://m.yes24.com/goods/detail/195087889"
+    },
+    {
+      "title": "2027 에듀윌 공인중개사 2차 기초입문서",
+      "category": "자격증",
+      "sub_category": "공인중개사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "에듀윌",
+      "instructor": "임선정",
+      "aliases": [
+        "9791136043931",
+        "공인중개사",
+        "에듀윌"
+      ],
+      "isbn": "9791136043931",
+      "published_on": "2026-09-28",
+      "source_url": "https://www.yes24.com/product/goods/196791308?ReviewYn=Y"
+    },
+    {
+      "title": "2027 박문각 공인중개사 2차 기본서 세트",
+      "category": "자격증",
+      "sub_category": "공인중개사",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "박문각",
+      "instructor": "김희상",
+      "aliases": [
+        "9791176495608",
+        "공인중개사",
+        "박문각"
+      ],
+      "isbn": "9791176495608",
+      "published_on": "2026-11-04",
+      "source_url": "https://www.yes24.com/product/goods/201061529"
+    },
+    {
+      "title": "2027 한 권으로 끝내는 사회복지사 1급 핵심요약집+무료동영상",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "예문사",
+      "instructor": "노민래",
+      "aliases": [
+        "9788927462521",
+        "사회복지사 1급"
+      ],
+      "isbn": "9788927462521",
+      "published_on": "2026-06-10",
+      "source_url": "https://m.yes24.com/goods/detail/189753435"
+    },
+    {
+      "title": "2027 시대에듀 20일 만에 끝내는 사회복지사 1급 핵심요약집",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시대고시기획 시대교육",
+      "instructor": "사회복지사 수험연구소",
+      "aliases": [
+        "9791143413680",
+        "사회복지사 1급",
+        "시대에듀"
+      ],
+      "isbn": "9791143413680",
+      "published_on": "2026-07-10",
+      "source_url": "https://www.yes24.com/product/goods/189032638"
+    },
+    {
+      "title": "2027 해커스 사회복지사 1급 핵심요약집+무료특강(8영역 핵심이론+기출 OX)",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "기출",
+      "academy": "해커스사회복지사",
+      "instructor": "박정훈",
+      "aliases": [
+        "9791165401528",
+        "사회복지사 1급",
+        "기출",
+        "해커스"
+      ],
+      "isbn": "9791165401528",
+      "published_on": "2026-04-30",
+      "source_url": "https://www.yes24.com/product/goods/188600575"
+    },
+    {
+      "title": "2027 김형준 사회복지사 1급 찐 합격 핵심요약집",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "나눔book",
+      "instructor": "김형준",
+      "aliases": [
+        "9791174911056",
+        "사회복지사 1급"
+      ],
+      "isbn": "9791174911056",
+      "published_on": "2026-03-13",
+      "source_url": "https://www.yes24.com/product/goods/182511344"
+    },
+    {
+      "title": "2027 사회복지사 1급 핵심요약+적중문제",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "시스컴",
+      "instructor": "김광현",
+      "aliases": [
+        "9791169419079",
+        "사회복지사 1급"
+      ],
+      "isbn": "9791169419079",
+      "published_on": "2026-02-05",
+      "source_url": "https://www.yes24.com/product/goods/174322112?ReviewYn=Y"
+    },
+    {
+      "title": "2027 나눔의집 사회복지사1급 기본개념과정 사회복지조사론",
+      "category": "자격증",
+      "sub_category": "사회복지사 1급",
+      "year_tag": "2027",
+      "book_type": "개념서",
+      "academy": "나눔의집",
+      "instructor": "사회복지교육연구센터",
+      "aliases": [
+        "9788958105275",
+        "사회복지사 1급"
+      ],
+      "isbn": "9788958105275",
+      "published_on": "2026-03-31",
+      "source_url": "https://www.yes24.com/product/goods/182526853"
+    }
+  ]
+}
