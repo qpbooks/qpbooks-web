@@ -433,6 +433,7 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
 .catalog-pagination button:disabled{opacity:.4;cursor:not-allowed}.catalog-pagination button:focus-visible{outline:2px solid #008d41;outline-offset:2px}
 .catalog-range{font-size:12px;font-weight:500;color:#606b64;margin-left:8px;white-space:nowrap}
 @media(max-width:720px){.catalog-pagination{gap:6px;margin:18px 0}.catalog-pagination button{min-width:36px;padding:7px 10px}}
+.launch-notice{background:#f0f9f3;border-bottom:1px solid #d2e9da;color:#245b37}.launch-notice .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding-top:7px;padding-bottom:7px;font-size:12px;line-height:1.45;flex-wrap:wrap}.launch-notice strong{color:#087537;white-space:nowrap;font-weight:800}.launch-notice button{color:#086e33;text-decoration:underline;text-underline-offset:2px;font-weight:700;white-space:nowrap;min-height:24px}.detail-share{display:flex;align-items:center;gap:8px;margin:4px 0 10px;flex-wrap:wrap}.detail-share button{border:1px solid #d5dfd8;border-radius:4px;padding:8px 12px;font-size:12px;font-weight:700;color:#087537;background:#fff;min-height:36px}.detail-share button:hover{background:#f0f9f3}.detail-share input{min-width:0;width:100%;padding:8px;font-size:12px;border:1px solid #b6cfbe;border-radius:4px}.detail-share p{font-size:12px;color:#45554a;line-height:1.45}.detail-beta-note{color:#345c41;font-size:12px;line-height:1.45;margin:6px 0 10px}.detail-share input[hidden],.detail-share p[hidden]{display:none!important}@media(max-width:720px){.launch-notice .wrap{justify-content:flex-start;gap:4px 8px;font-size:11px}.detail-share button{min-height:44px}.detail-share input{font-size:16px}}
 </style>
 <link rel="stylesheet" href="/trade-policy.css?v=20270102"><script src="/grade-policy.js?v=20270102"></script>
 <link rel="stylesheet" href="/trade-notifications.css">
@@ -475,6 +476,7 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
 <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 거래소 메뉴"><button onclick="openCategory('수능')">수능</button><button onclick="openCategory('국가고시')">국가고시</button><button onclick="openCategory('공무원')">공무원</button><button onclick="openCategory('자격증')">자격증</button><button onclick="openCategory('전체')">전체 교재</button><button onclick="navigate('sell')">판매하기</button><button onclick="navigate('guide')">거래 안내</button><button onclick="navigate('mypage')">마이페이지</button></nav>
 </header>
 <div id="previewNote" class="preview-note hidden">로컬 미리보기 · 예시 교재 4권 · 실제 거래 및 결제는 연결되지 않았습니다</div>
+<div class="launch-notice" aria-label="서비스 이용 안내"><div class="wrap"><strong>베타 테스트</strong><span>실제 결제·정산·택배 발송은 진행되지 않습니다.</span><button type="button" onclick="navigate('guide')">거래 안내</button></div></div>
 <main>
 <section id="view-home">
   <div class="portal"><div class="wrap">
@@ -667,6 +669,7 @@ body{color:var(--ink);background:#fff;letter-spacing:-.018em}
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const preview=location.protocol==='file:'||new URLSearchParams(location.search).get('preview')==='1';
+let pendingSharedBook=null;
 let books=[]; // Single catalog source; keep historical BOOKS name as a dynamic alias.
 Object.defineProperty(window,'BOOKS',{get:()=>books, configurable:true});
 let currentSort='title',selectedCategory='전체',selectedSubCategory='전체',selectedYear='전체',selectedType='전체',selectedAcademy='전체',selectedInstructor='전체',searchQuery='',currentBookId=null,currentGrade='S',currentBinding='original',currentView='home',loadState='loading',member=null;
@@ -696,11 +699,16 @@ const MARKET_INFO={
 };
 const VIEW_PATHS={home:'/',sell:'/sell',guide:'/guide',mypage:'/mypage'};
 function routePath(){return currentView==='explore'?MARKET_INFO[selectedCategory].path:VIEW_PATHS[currentView]}
-function updateRoute(){const path=routePath();if(location.protocol==='file:'){if(location.hash!=='#'+path)location.hash=path;return}if(location.pathname!==path)history.pushState({},'',path+location.search)}
-function syncRoute(){const path=location.protocol==='file:'?(location.hash.slice(1)||'/'):location.pathname.replace(/\/$/,'')||'/';const category=Object.keys(MARKET_INFO).find(key=>MARKET_INFO[key].path===path);if(category){openCategory(category,false);return}const view=Object.keys(VIEW_PATHS).find(key=>VIEW_PATHS[key]===path);navigate(view||'home',false)}
+function withoutBookParams(search){const params=new URLSearchParams(search);for(const key of ['book','grade','binding'])params.delete(key);return params.toString()}
+function readSharedBook(search){const params=new URLSearchParams(search),id=params.get('book');if(!id||id.length>128||!/^[A-Za-z0-9_-]+$/.test(id))return null;const grade=params.get('grade'),binding=params.get('binding');return {id,grade:['S','A','B'].includes(grade)?grade:'S',binding:binding==='split'?'split':'original'}}
+function bookShareUrl(book,grade,binding,base=location.href,isPreview=preview){const url=new URL(base);if(url.protocol==='file:')url.href='https://qpbooks-web.vercel.app/';const market=Object.hasOwn(MARKET_INFO,book.category)?MARKET_INFO[book.category]:MARKET_INFO['전체'];url.pathname=market.path;url.search='';url.hash='';if(isPreview)url.searchParams.set('preview','1');url.searchParams.set('book',book.id);url.searchParams.set('grade',['S','A','B'].includes(grade)?grade:'S');url.searchParams.set('binding',binding==='split'?'split':'original');return url.href}
+function updateRoute(){const path=routePath();if(location.protocol==='file:'){if(location.hash!=='#'+path)location.hash=path;return}const query=withoutBookParams(location.search),target=path+(query?'?'+query:'');if(location.pathname+location.search!==target)history.pushState({},'',target)}
+function clearSharedSelection(){pendingSharedBook=null;if(location.protocol==='file:')return;const query=withoutBookParams(location.search),target=location.pathname+(query?'?'+query:'');if(location.pathname+location.search!==target)history.replaceState({},'',target)}
+function syncRoute(){const path=location.protocol==='file:'?(location.hash.slice(1)||'/'):location.pathname.replace(/\/$/,'')||'/';const category=Object.keys(MARKET_INFO).find(key=>MARKET_INFO[key].path===path);pendingSharedBook=category?readSharedBook(location.search):null;if(category){openCategory(category,false);return}const view=Object.keys(VIEW_PATHS).find(key=>VIEW_PATHS[key]===path);navigate(view||'home',false)}
 window.addEventListener('popstate',syncRoute);
 if(location.protocol==='file:')window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==routePath())syncRoute()});
 function navigate(view,push=true){
+  if(push)pendingSharedBook=null;
   if($('financeDialog').open&&view!=='mypage')closeFinance(true);if($('shippingDialog').open&&view!=='mypage')closeShipping(true);if($('sellerPhotoDialog').open&&view!=='mypage')resetSellerPhoto(true);currentView=view;for(const v of ['home','explore','sell','guide','mypage'])$('view-'+v).classList.toggle('hidden',v!==view);
   document.querySelectorAll('[data-page]').forEach(b=>{const active=b.dataset.page===view;b.classList.toggle('active',active);if(b.closest('.bottom-nav')){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
   $('mobileMenu').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');closeHeaderSearch();
@@ -721,8 +729,8 @@ function submitHeaderSearch(source='appSearchInput'){if(currentView!=='explore')
 document.addEventListener('click',e=>{const panel=$('headerSearchPanel');if(!panel.hidden&&!panel.contains(e.target)&&!$('headerSearchToggle').contains(e.target))closeHeaderSearch()});
 function cleanFilters(){selectedSubCategory=selectedYear=selectedType=selectedAcademy=selectedInstructor='전체';currentSort='title'}
 function openCategory(cat,push=true){if(!MARKET_INFO[cat])cat='전체';selectedCategory=cat;cleanFilters();currentBookId=null;currentGrade='S';currentBinding='original';searchQuery='';navigate('explore',push)}
-function handleSearch(val){searchQuery=String(val??'').trim();$('appSearchInput').value=$('desktopSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
-function resetFilters(){cleanFilters();searchQuery='';$('appSearchInput').value=$('desktopSearch').value=$('exploreSearch').value='';renderExplore()}
+function handleSearch(val){clearSharedSelection();searchQuery=String(val??'').trim();$('appSearchInput').value=$('desktopSearch').value=val;if(currentView!=='explore'){selectedCategory='전체';cleanFilters();navigate('explore')}else renderExplore()}
+function resetFilters(){clearSharedSelection();cleanFilters();searchQuery='';$('appSearchInput').value=$('desktopSearch').value=$('exploreSearch').value='';renderExplore()}
 function uniq(a){return [...new Set(a.filter(Boolean))]}
 // Preserve explicitly assigned exam subjects. Older catalog rows sometimes have only a broad
 // classification; infer specific subjects from the actual title/search aliases, not the broad tag.
@@ -748,7 +756,7 @@ function matchesSubcategory(book,selected){
 function filterSelect(label,values,current,onChange,allLabel=label){
   const wrap=el('label');const select=el('select',current==='전체'?'':'active');select.setAttribute('aria-label',label);
   for(const val of ['전체',...uniq(values).filter(v=>v!=='전체').sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}))]){const opt=el('option','',val==='전체'?allLabel:val);opt.value=val;select.append(opt)}
-  select.value=current;select.onchange=()=>{onChange(select.value);renderExplore();const next=[...$('filters').querySelectorAll('select')].find(n=>n.getAttribute('aria-label')===label);next?.focus()};wrap.append(select);return wrap;
+  select.value=current;select.onchange=()=>{clearSharedSelection();onChange(select.value);renderExplore();const next=[...$('filters').querySelectorAll('select')].find(n=>n.getAttribute('aria-label')===label);next?.focus()};wrap.append(select);return wrap;
 }
 // Catalog pagination keeps the rendered grid bounded as the catalog grows.
 const CATALOG_PAGE_SIZE=24;
@@ -790,7 +798,7 @@ function renderCatalogPage(){
  if(loadState==='ready'&&!items.length){const link=el('a','secondary','찾는 교재 등록 요청');link.href='/support.html?category=catalog'+(preview?'&preview=1':'');link.style.cssText='display:inline-block;text-decoration:none;margin-top:10px';$('exploreGrid').append(link)}
  nav.hidden=loadState!=='ready'||info.pages<=1;
  if(!nav.hidden){
-  function button(label,target,disabled=false,current=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',typeof label==='number'?label+' 페이지':String(label));if(current)b.setAttribute('aria-current','page');b.onclick=()=>{catalogPage=target;currentBookId=null;currentGrade='S';currentBinding='original';renderCatalogPage();$('marketTitle').scrollIntoView({block:'start'});const active=nav.querySelector('[aria-current="page"]');active?.focus({preventScroll:true})};return b}
+  function button(label,target,disabled=false,current=false){const b=el('button','',label);b.type='button';b.disabled=disabled;b.setAttribute('aria-label',typeof label==='number'?label+' 페이지':String(label));if(current)b.setAttribute('aria-current','page');b.onclick=()=>{clearSharedSelection();catalogPage=target;currentBookId=null;currentGrade='S';currentBinding='original';renderCatalogPage();$('marketTitle').scrollIntoView({block:'start'});const active=nav.querySelector('[aria-current="page"]');active?.focus({preventScroll:true})};return b}
   nav.append(button('이전',info.current-1,info.current===1));
   for(const n of catalogPageButtons(info.current,info.pages))nav.append(button(n,n,false,n===info.current));
   nav.append(button('다음',info.current+1,info.current===info.pages));
@@ -804,18 +812,27 @@ function renderExplore(){
   const tabs=$('marketTabs');tabs.replaceChildren();
   const categories=selectedCategory==='전체'?['전체',...MAIN_CATEGORIES]:uniq(['전체',...(SUB_CATEGORIES[selectedCategory]||[]),...scope.map(b=>b.subCategory)]);
   const active=selectedCategory==='전체'?'전체':selectedSubCategory;
-  for(const val of categories){const btn=el('button','market-tab',val);btn.type='button';btn.setAttribute('aria-pressed',String(active===val));btn.onclick=()=>{if(selectedCategory==='전체'&&val!=='전체'){openCategory(val);return}selectedSubCategory=val;renderExplore();[...tabs.children].find(x=>x.textContent===val)?.focus()};tabs.append(btn)}
+  for(const val of categories){const btn=el('button','market-tab',val);btn.type='button';btn.setAttribute('aria-pressed',String(active===val));btn.onclick=()=>{if(selectedCategory==='전체'&&val!=='전체'){openCategory(val);return}clearSharedSelection();selectedSubCategory=val;renderExplore();[...tabs.children].find(x=>x.textContent===val)?.focus()};tabs.append(btn)}
   const f=$('filters');
   f.replaceChildren(filterSelect('교재 유형',scope.map(b=>b.typeTag),selectedType,v=>selectedType=v),filterSelect('출판사·학원',scope.map(b=>b.academy),selectedAcademy,v=>selectedAcademy=v),filterSelect('강사·저자',scope.map(b=>b.instructor),selectedInstructor,v=>selectedInstructor=v),filterSelect('연도',scope.map(b=>b.yearTag),selectedYear,v=>selectedYear=v));
-  const sort=el('select');sort.setAttribute('aria-label','정렬');for(const [value,label] of [['title','교재명순'],['title-desc','교재명 역순']]){const option=el('option','',label);option.value=value;sort.append(option)}sort.value=currentSort;sort.onchange=()=>{currentSort=sort.value;renderExplore();$('filters').querySelector('[aria-label="정렬"]')?.focus()};f.append(sort);
+  const sort=el('select');sort.setAttribute('aria-label','정렬');for(const [value,label] of [['title','교재명순'],['title-desc','교재명 역순']]){const option=el('option','',label);option.value=value;sort.append(option)}sort.value=currentSort;sort.onchange=()=>{clearSharedSelection();currentSort=sort.value;renderExplore();$('filters').querySelector('[aria-label="정렬"]')?.focus()};f.append(sort);
   const terms=catalogSearchTerms(searchQuery),match=(a,v)=>a==='전체'||a===v;
   const key=JSON.stringify([selectedCategory,selectedSubCategory,selectedYear,selectedType,selectedAcademy,selectedInstructor,currentSort,searchQuery]);
   if(key!==catalogFilterKey){catalogFilterKey=key;catalogPage=1}
   catalogResult=scope.filter(b=>matchesSubcategory(b,selectedSubCategory)&&match(selectedYear,b.yearTag)&&match(selectedType,b.typeTag)&&match(selectedAcademy,b.academy)&&match(selectedInstructor,b.instructor)&&catalogMatches(b,terms)).sort((a,b)=>{const n=a.title.localeCompare(b.title,'ko')||a.id.localeCompare(b.id);return currentSort==='title-desc'?-n:n});
-  $('exploreCount').textContent=catalogResult.length;renderCatalogPage();
+  $('exploreCount').textContent=catalogResult.length;
+  let shared=null;
+  if(pendingSharedBook&&loadState==='ready'){
+    const requested=pendingSharedBook;pendingSharedBook=null;const i=catalogResult.findIndex(b=>b.id===requested.id);
+    if(i>=0){shared=requested;currentBookId=shared.id;currentGrade=shared.grade;currentBinding=shared.binding;catalogPage=Math.floor(i/CATALOG_PAGE_SIZE)+1}
+    else{clearSharedSelection();showToast('공유된 교재를 찾을 수 없습니다. 교재 목록을 확인해 주세요.')}
+  }
+  renderCatalogPage();
+  if(shared&&!desktopDetail()){renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+
 }
 const desktopDetail=()=>window.matchMedia('(min-width:721px)').matches&&currentView==='explore';
-function openOrderbook(id){currentBookId=String(id);currentGrade='S';currentBinding='original';renderMarketDetail();if(desktopDetail()){return}renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
+function openOrderbook(id){clearSharedSelection();currentBookId=String(id);currentGrade='S';currentBinding='original';renderMarketDetail();if(desktopDetail()){return}renderOrderbookModal();$('orderbookModal').classList.remove('hidden');document.body.style.overflow='hidden'}
 function renderMarketDetail(){
   document.querySelectorAll('#exploreGrid .book-card').forEach(c=>{const selected=c.dataset.bookId===currentBookId;c.classList.toggle('is-selected',selected);c.setAttribute('aria-pressed',String(selected))});
   renderBookDetail($('marketDetail'),true);refreshOrderbook()
@@ -827,9 +844,10 @@ function renderBookDetail(root,inline){
   if(!b){root.append(el('h2','','상품 상세'),el('p','detail-empty','교재를 선택하면 상태 등급과 호가 정보를 확인할 수 있습니다.'));return}
   const grid=el('div','detail-grid'),cover=el('div','detail-cover'),info=el('div');
   cover.append(coverFor(b,Math.max(books.indexOf(b),0)));info.append(el('div','book-meta',[b.category,b.subCategory,b.yearTag,b.academy].filter(Boolean).join(' · ')),el('h2','detail-title',b.title),el('div','book-meta','상태 등급 선택'));
+  const share=el('div','detail-share'),copy=el('button','','현재 호가 링크 복사'),manual=el('input'),hint=el('p','','링크를 직접 선택해 복사하세요.');copy.type='button';manual.type='text';manual.readOnly=true;manual.hidden=true;manual.setAttribute('aria-label','공유할 교재 링크');hint.hidden=true;copy.onclick=async()=>{const url=bookShareUrl(b,currentGrade,currentBinding);try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(url);showToast('교재 호가 링크를 복사했습니다.')}catch{manual.value=url;manual.hidden=false;hint.hidden=false;manual.focus();manual.select()}};share.append(copy,manual,hint);info.insertBefore(share,info.lastChild);
   const grades=el('div','grade-row');for(const g of ['S','A','B']){const btn=el('button','policy-grade-button'+(currentGrade===g?' active':''));btn.append(el('b','',g+'등급'),el('small','',TRADE_GRADES[g].label));btn.type='button';btn.setAttribute('aria-label',g+'등급 '+TRADE_GRADES[g].label);btn.setAttribute('aria-pressed',String(currentGrade===g));btn.onclick=()=>{currentGrade=g;renderMarketDetail();if(!inline)renderOrderbookModal()};grades.append(btn)}info.append(grades);const gradeSummary=el('div','policy-detail-summary');gradeSummary.append(el('strong','',currentGrade+'등급 · '+TRADE_GRADES[currentGrade].label),el('p','',TRADE_GRADES[currentGrade].description));info.append(gradeSummary);
   info.append(el('div','book-meta','제본 형태 선택'));const bindings=el('div','qp-binding-row');for(const v of ['original','split']){const btn=el('button','policy-grade-button'+(currentBinding===v?' active':''));btn.type='button';btn.append(el('b','',v==='split'?'분권·분철':'원본 교재'),el('small','',v==='split'?'개인 분권·스프링':'출판사 자체 분권 포함'));btn.setAttribute('aria-pressed',String(currentBinding===v));btn.onclick=()=>{currentBinding=v;renderMarketDetail();if(!inline)renderOrderbookModal()};bindings.append(btn)}info.append(bindings);const heading=el('h3','detail-heading','호가창 · '+(currentBinding==='split'?'분권·분철':'원본'));const placeholder=el('div','order-live');placeholder.dataset.orderbook=marketOrderKey();
-  const rules=el('details','policy-detail-fold');rules.append(el('summary','','검수 기준 · 배송비 안내'),$('detailPolicyTemplate').content.cloneNode(true));info.append(heading,placeholder,rules);grid.append(cover,info);root.append(grid);paintOrderbooks()
+  const rules=el('details','policy-detail-fold');rules.append(el('summary','','검수 기준 · 배송비 안내'),$('detailPolicyTemplate').content.cloneNode(true));info.append(heading,el('p','detail-beta-note','테스트 호가창 · 실제 결제 및 발송 없음'),placeholder,rules);grid.append(cover,info);root.append(grid);paintOrderbooks()
 }
 function closeOrderbook(){$('orderbookModal').classList.add('hidden');document.body.style.overflow=''}
 function showToast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
