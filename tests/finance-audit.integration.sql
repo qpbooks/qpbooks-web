@@ -1,4 +1,6 @@
 -- QP BOOKS: transaction-only end-to-end RPC and RLS smoke test.
+-- S-grade lifecycle uses split binding; A-grade refund exercises legacy original binding.
+-- Run while preview finance has no existing trades: reconciliation asserts all three fixture trades.
 -- Creates uniquely identified synthetic fixtures inside an exception subtransaction.
 -- Photo rows are temporary storage metadata fixtures, NOT actual image uploads.
 -- No actual file, shipment, payment, refund, transfer or member change is performed.
@@ -32,19 +34,19 @@ begin
    (hidden,'QP-E2E-HIDDEN-'||tag,'수능','수학','2027','기출','QP TEST',false);
   execute 'set local role authenticated';
   perform set_config('request.jwt.claim.sub',u::text,true);
-  begin perform public.qp_place_preview_order(bk,'S','buy',25000,gen_random_uuid());raise exception 'unverified user allowed';exception when insufficient_privilege then null;end;
+  begin perform public.qp_place_bound_preview_order(bk,'S','buy',25000,gen_random_uuid(),'split');raise exception 'unverified user allowed';exception when insufficient_privilege then null;end;
   perform set_config('request.jwt.claim.sub',s::text,true);
-  d:=public.qp_place_preview_order(bk,'S','sell',25000,ask_s);
+  d:=public.qp_place_bound_preview_order(bk,'S','sell',25000,ask_s,'split');
   if d->>'status' is distinct from 'open' then raise exception 'open sell failed %',d;end if;
-  d:=public.qp_place_preview_order(bk,'S','sell',25000,ask_s);
+  d:=public.qp_place_bound_preview_order(bk,'S','sell',25000,ask_s,'split');
   if d->>'id' is distinct from ask_s::text or d->>'status' is distinct from 'open' then raise exception 'open retry failed';end if;
   d:=public.qp_place_preview_order(bk,'A','sell',19000,ask_a);
   perform set_config('request.jwt.claim.sub',x::text,true);
-  d:=public.qp_place_preview_order(bk,'S','sell',27000,ask_x);
+  d:=public.qp_place_bound_preview_order(bk,'S','sell',27000,ask_x,'split');
   -- A public book exposes only aggregated price/quantity, not user identities.
   execute 'reset role';execute 'set local role anon';
-  if (select quantity from public.preview_orderbook_levels where book_id=bk and grade='S' and side='sell' and price=25000) is distinct from 1 then raise exception 'public aggregate missing';end if;
-  begin perform public.qp_place_preview_order(bk,'S','buy',26000,gen_random_uuid());raise exception 'anon order allowed';exception when insufficient_privilege then null;end;
+  if (select quantity from public.preview_orderbook_levels where book_id=bk and grade='S' and binding='split' and side='sell' and price=25000) is distinct from 1 then raise exception 'public aggregate missing';end if;
+  begin perform public.qp_place_bound_preview_order(bk,'S','buy',26000,gen_random_uuid(),'split');raise exception 'anon order allowed';exception when insufficient_privilege then null;end;
   execute 'reset role';execute 'set local role authenticated';perform set_config('request.jwt.claim.sub',b::text,true);
   if exists(select 1 from public.orders where id in(ask_s,ask_x,ask_a)) then raise exception 'seller orders visible to buyer';end if;
   d:=public.qp_place_preview_order(bk,'B','sell',12000,own_ask);
@@ -53,14 +55,14 @@ begin
   d:=public.qp_cancel_order(own_bid);if d->>'status' is distinct from 'cancelled' then raise exception 'cancel open order failed';end if;
   d:=public.qp_cancel_order(own_ask);
   begin perform public.qp_cancel_order(ask_s);raise exception 'cancel other seller allowed';exception when insufficient_privilege then null;end;
-  d:=public.qp_place_preview_order(bk,'S','buy',28000,bid_s);
+  d:=public.qp_place_bound_preview_order(bk,'S','buy',28000,bid_s,'split');
   tid:=(d->>'trade_id')::uuid;
   if d->>'status' is distinct from 'matched' or tid is null or (d->>'trade_price')::int is distinct from 25000 then raise exception 'price priority or cross-grade match failed %',d;end if;
-  d:=public.qp_place_preview_order(bk,'S','buy',28000,bid_s);
+  d:=public.qp_place_bound_preview_order(bk,'S','buy',28000,bid_s,'split');
   if d->>'trade_id' is distinct from tid::text then raise exception 'matched retry failed';end if;
   begin perform public.qp_cancel_order(bid_s);raise exception 'matched order cancelled';exception when invalid_parameter_value then null;end;
-  if exists(select 1 from public.preview_orderbook_levels where book_id=bk and grade='S' and side='sell' and price=25000) then raise exception 'matched ask remains in book';end if;
-  if (select quantity from public.preview_orderbook_levels where book_id=bk and grade='S' and side='sell' and price=27000) is distinct from 1 then raise exception 'other ask incorrectly removed';end if;
+  if exists(select 1 from public.preview_orderbook_levels where book_id=bk and grade='S' and binding='split' and side='sell' and price=25000) then raise exception 'matched ask remains in book';end if;
+  if (select quantity from public.preview_orderbook_levels where book_id=bk and grade='S' and binding='split' and side='sell' and price=27000) is distinct from 1 then raise exception 'other ask incorrectly removed';end if;
   expected_buyer:=25000+p.buyer_lt_30000+p.buyer_shipping_fee;expected_seller:=25000-case when p.beta_mode then 0 else least(25000,p.seller_lt_30000) end;
   d:=public.qp_my_trade_finance(tid);
   if d->>'payment_status' is distinct from 'awaiting_payment' or (d->>'buyer_total')::bigint is distinct from expected_buyer or d ? 'seller_total' then raise exception 'buyer fee snapshot incorrect %',d;end if;
@@ -152,7 +154,7 @@ begin
   if d->>'settlement_status' is distinct from 'recorded' or (d->>'settled_amount')::bigint is distinct from expected_seller or d ? 'buyer_total' then raise exception 'seller settlement projection failed';end if;
   perform set_config('request.jwt.claim.sub',b::text,true);
   d:=public.qp_my_preview_trades();
-  if not exists(select 1 from jsonb_array_elements(d) r where r->>'id'=tid::text and r->>'settlement_status'='recorded' and r->>'inspection_status'='delivered' and r->>'payment_status'='paid') then raise exception 'buyer trade history incorrect %',d;end if;
+  if not exists(select 1 from jsonb_array_elements(d) r where r->>'id'=tid::text and r->>'settlement_status'='recorded' and r->>'binding'='split' and r->>'inspection_status'='delivered' and r->>'payment_status'='paid') then raise exception 'buyer trade history incorrect %',d;end if;
   begin perform public.qp_act_trade_finance(tid,4,11,'request_refund','TEST');raise exception 'post-delivery refund allowed';exception when invalid_parameter_value then null;end;
   -- A second real match is refunded. A third real match is cancelled before payment.
   d:=public.qp_place_preview_order(bk,'A','buy',20000,bid_a);refund_tid:=(d->>'trade_id')::uuid;
@@ -166,7 +168,7 @@ begin
   if d->>'payment_status' is distinct from 'refunded' or (d->>'refund_amount')::bigint is distinct from 19000+p.buyer_lt_30000+p.buyer_shipping_fee then raise exception 'full refund incorrect %',d;end if;
   begin perform public.qp_operator_transition(refund_tid,0,'hold',null,'TEST');raise exception 'refunded workflow continued';exception when invalid_parameter_value then null;end;
   perform set_config('request.jwt.claim.sub',b::text,true);
-  d:=public.qp_place_preview_order(bk,'S','buy',28000,bid_x);cancel_tid:=(d->>'trade_id')::uuid;
+  d:=public.qp_place_bound_preview_order(bk,'S','buy',28000,bid_x,'split');cancel_tid:=(d->>'trade_id')::uuid;
   if cancel_tid is null or d->>'trade_price' is distinct from '27000' then raise exception 'next ask matching failed';end if;
   d:=public.qp_act_trade_finance(cancel_tid,0,0,'cancel_unpaid',null);
   if d->>'payment_status' is distinct from 'cancelled' then raise exception 'unpaid cancellation failed';end if;
@@ -191,10 +193,11 @@ begin
   execute 'reset role';
   update public.books set catalog_visible=false where id=bk;
   execute 'set local role authenticated';perform set_config('request.jwt.claim.sub',b::text,true);
-  d:=public.qp_place_preview_order(bk,'S','buy',28000,bid_s);
+  d:=public.qp_place_bound_preview_order(bk,'S','buy',28000,bid_s,'split');
   if d->>'trade_id' is distinct from tid::text then raise exception 'previous retry after hide failed';end if;
   begin perform public.qp_place_preview_order(bk,'A','buy',10000,gen_random_uuid());raise exception 'new order accepted after hide';exception when invalid_parameter_value then null;end;
   execute 'reset role';
+  if (select count(*) from public.trades where id in(tid,cancel_tid) and binding='split')<>2 then raise exception 'split binding not preserved';end if;
   if (select count(*) from public.trades where book_id=bk) is distinct from 3::bigint then raise exception 'duplicate or missing matches';end if;
   -- Test reconciliation against actual event chains before introducing intentional drift.
   execute 'set local role anon';
@@ -291,5 +294,5 @@ begin
  -- Other concurrent users could change global counts; assert only fixture identities in live DB.
  raise notice 'Initial: %, final: %',initial_counts,final_counts;
 end $$;
-select 'PASS: operator-only reconciliation, totals, injected amount/event/revision mismatches, privacy; isolated alerts, role-specific events, read/retry, paging, read boundary, rollback; 3 matched trades (delivered+settled, refunded, unpaid cancelled); price/grade/idempotency, anonymity, photo metadata/RLS & revision, inspection hold/resume, shipping gates, refund hold, rollback; hidden book gate; operator financial queue and pagination' result,
+select 'PASS: split binding delivery and cancellation; original A refund; operator-only reconciliation, totals, injected amount/event/revision mismatches, privacy; isolated alerts, role-specific events, read/retry, paging, read boundary, rollback; 3 matched trades (delivered+settled, refunded, unpaid cancelled); price/grade/idempotency, anonymity, photo metadata/RLS & revision, inspection hold/resume, shipping gates, refund hold, rollback; hidden book gate; operator financial queue and pagination' result,
  (select count(*) from public.books) books,(select count(*) from public.orders) orders,(select count(*) from public.trades) trades,(select count(*) from qp_private.trade_finance) finance_rows,(select count(*) from storage.objects where bucket_id='qp-trade-photos') photo_objects;
