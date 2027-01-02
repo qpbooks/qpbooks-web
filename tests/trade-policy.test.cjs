@@ -23,7 +23,7 @@ assert.throws(()=>memo('pass_inspection','B','',true,true),/일치/);
 assert.throws(()=>memo('pass_inspection','A','x'.repeat(500),true,true),/500/);
 assert.match(memo('pass_inspection','A','확인 완료',true,true),/정품.*체결 등급 일치 \(A\)\n확인 완료/);
 assert.equal(memo('hold','B','비정품 의심',false,false),'비정품 의심');
-assert.ok(a.includes('passing&&(!authenticCheck.checked||!completeCheck.checked||grade.value!==row.grade)'));
+assert.ok(a.includes('passing&&(!authenticCheck.checked||!completeCheck.checked||grade.value!==row.grade||!bindingMatches)'));
 assert.ok(a.includes('apiTransition(row,action.value,grade.value,finalMemo)'));
 const nodes=new Map(),get=id=>{if(!nodes.has(id)) nodes.set(id,{});return nodes.get(id)};
 const c=vm.createContext({$:get,entry:{side:'sell',grade:'A'}});
